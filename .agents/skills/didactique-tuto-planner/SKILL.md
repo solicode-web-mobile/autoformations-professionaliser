@@ -17,7 +17,7 @@ Expert du niveau **Micro (Tutoriels & Progression)** opérant de façon généri
 3. **Découper la transformation $E_{n-1} \to E_n$ :** Transformer le départ vers le livrable final en paliers élémentaires continus sans rupture cognitive.
 4. **Titrage technique équilibré :** Formuler des titres H3 purement techniques sans entités métier du cas exemple.
 5. **Alignement référentiel Jekyll :** Créer ou synchroniser les fiches (`_sessions/`, `_domaines/`, `_uas/`) directement depuis `data-n3/4.uas-n3/sprint-0[X]/` (`ua-lab-non_guidee` et `ua-tache`), sans lire `data-n3/6.tutos-n3/` tant que la maturité `Tuto` n'est pas activée.
-6. **Initialisation et rédaction des fiches `_tutos/` :** Créer ou mettre à jour chaque fichier sous `_tutos/[Domaine]/[UA]/[Code]/[slug].md` avec `maturite:`, `type:`, `etape:` renseigné et `en_construction: false` lorsque le contenu apprenant est rédigé.
+6. **Initialisation et rédaction des fiches `_tutos/` :** Créer ou mettre à jour chaque fichier sous `_tutos/sprint-0[X]/[Domaine]/[UA]/[Code]/[slug].md` avec `maturite:`, `type:`, `etape:` renseigné et `en_construction: false` lorsque le contenu apprenant est rédigé.
 
 ## 2. Principes Directeurs Inviolables
 1. **Continuité Cognitive ($E_{n-1} \to E_n$) :** L'état initial du tutoriel $N$ correspond strictement à l'état final de $N-1$. Zéro présupposé implicite.
@@ -32,9 +32,9 @@ Expert du niveau **Micro (Tutoriels & Progression)** opérant de façon généri
 1. **Entités Jekyll :** Créer les entités manquantes à partir des templates dans `resources/` :
    - Fiche session : `_sessions/S[X].md` (`gabarit-session.md`).
    - Domaine : `_domaines/D.XXX.Y.[mini-code].md` (`gabarit-domaine.md`).
-   - Unité d'Apprentissage : `_uas/[domaine]/UA.XXX.YY.md` (`gabarit-ua.md`).
-2. **Fichiers Stubs dans `_tutos/` :** Chaque tutoriel planifié doit être matérialisé immédiatement par un fichier stub réservant la route Jekyll :
-   - Emplacement : `_tutos/[Domaine]/[UA]/[Code-Tuto]/[slug].md`.
+   - Unité d'Apprentissage : `_uas/sprint-0[X]/[domaine]/UA.XXX.YY.md` (`gabarit-ua.md`).
+2. **Fichiers Stubs dans `_tutos/` :** Chaque tutoriel planifié doit être matérialisé immédiatement par un fichier réservant la route Jekyll :
+   - Emplacement : `_tutos/sprint-0[X]/[Domaine]/[UA]/[Code-Tuto]/[slug].md`.
    - Frontmatter complet : `layout: tuto`, `tuto_id:`, `ua:`, `type:`, `simplified: true`, `en_construction: true` (sans bloc `livrables:` fictif tant que non réalisé). Corps vierge.
 3. **Contrat avec `tuto-writer` :** `didactique-tuto-planner` livre la structure fermée et les stubs ; `tuto-writer` n'a plus qu'à rédiger le contenu sans jamais créer les entités.
 
