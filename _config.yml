@@ -184,3 +184,5 @@ defaults:
     values:
       nav_exclude: true
 
+exclude:
+  - data-n3/

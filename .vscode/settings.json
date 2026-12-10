@@ -12,7 +12,6 @@
         "Gemfile.lock": true,
         "Gemfile": true,
         "autoformations-web.code-workspace": true,
-        ".gitignore": true,
         ".jekyll-cache": true,
         "_site": true,
         ".github": true
