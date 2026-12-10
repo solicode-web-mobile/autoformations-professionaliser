@@ -15,7 +15,7 @@
         ".gitignore": true,
         ".jekyll-cache": true,
         "_site": true,
-        ".github": true,
+        ".github": true
     },
     "hide-files.files": [],
     "folder-color.pathColors": [
