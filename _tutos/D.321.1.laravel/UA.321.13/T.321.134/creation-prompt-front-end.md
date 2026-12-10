@@ -7,7 +7,7 @@ slug_domaine: "laravel"
 slug_ua: "tranche-verticale"
 permalink: /tutos/prompt-frontend/
 tuto_id: "T.321.134"
-version: "normal"
+version: "archive"
 ua: "UA.321.13"
 maturite: "lab"
 type: "tuto-atelier"

@@ -6,5 +6,5 @@ mini-code: "scrum"
 slug: "scrum"
 competence: "C.351"
 capacite_finale: >
-  Installer la gouvernance agile d'une équipe produit, animer les rituels Scrum, concevoir et prioriser un Product Backlog selon le standard INVEST et la méthode MoSCoW, et faire respecter la Definition of Done.
+  Acquérir les fondamentaux du cadre Scrum et piloter un projet de développement Web sous gouvernance agile (valeurs, rôles, cérémonies, vision produit et Product Backlog).
 ---

@@ -6,6 +6,5 @@ mini-code: "spa"
 slug: "spa"
 competence: "C.322"
 capacite_finale: >
-  Développer une interface frontend Single Page Application (SPA) réactive et fluide avec Alpine.js, consommant de façon asynchrone les APIs REST Laravel sans rechargement de page.
+  Concevoir une interface Single Page Application réactive avec Alpine.js consommant les flux JSON d'une API REST sans rechargement de page.
 ---
-

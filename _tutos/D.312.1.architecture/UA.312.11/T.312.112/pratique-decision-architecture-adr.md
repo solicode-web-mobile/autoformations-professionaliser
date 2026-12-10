@@ -1,60 +1,51 @@
 ---
 layout: tuto
-title: "Pratique : Décision d'architecture (ADR-01) & Diagramme de séquence"
-sous_titre: "Formaliser le choix d'architecture 2 couches avec persistance CSV et modéliser le flux HTTP sous Mermaid"
-slug: "decision-adr-sequence"
+title: "Rédiger l'ADR-01 et les schémas d'architecture du Blog"
+sous_titre: "Formaliser l'architecture 2 couches, le modèle erDiagram et la séquence HTTP 200/404"
+slug: "pratique-decision-architecture-adr"
 slug_domaine: "architecture"
-slug_ua: "deux-couches"
-permalink: /tutos/decision-adr-sequence/
+slug_ua: "architecture-deux-couches-adr"
+permalink: /tutos/pratique-decision-architecture-adr/
 tuto_id: "T.312.112"
 version: "normal"
 ua: "UA.312.11"
-maturite: "lab"
-type: "tuto-atelier"
+maturite: "projet"
+type: "tuto-tache"
+etape: 1002
 nav_order: 2
 simplified: true
 en_construction: false
 branche: "sprint1"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
+statut_realisation: "a_realiser"
 ---
 
-## 1. Travail à faire
-Formaliser la décision stratégique d'architecture logicielle pour le premier sprint du *Blog des Lauréats* sous le formalisme standardisé ADR-01, et modéliser le parcours complet de la requête HTTP en syntaxe déclarative Mermaid.js (`sequenceDiagram`).
+## 1. Prérequis
+- **Base requise :** Architecture 2 couches (Contrôleur ➔ Service ➔ Eloquent), format ADR, syntaxe Mermaid (`erDiagram`, `sequenceDiagram`).
+- **Prérequis de projet :** Socle Laravel du **Blog des Lauréats** fonctionnel sur la branche `sprint1`.
 
-Vous devez concevoir :
-1. Le document d'architecture opposable : `adr-01-architecture-2-couches.md`.
-2. Le fichier source Mermaid de séquence HTTP : `sequence-http.mmd`.
-3. Le diaporama Marp de restitution technique : `presentation-decision-adr-sequence.md`.
+## 2. Travail à Faire
+Formalisez les choix d'architecture du Sprint 1 dans `docs/architecture/adr-01-architecture-couches.md` et modélisez la table `articles` ainsi que le flux HTTP complet (200 et 404) dans `docs/architecture/schema-donnees.md`.
 
-## 2. Consignes & Spécifications de Réalisation
+## 3. Étapes de Réalisation
+1. **Étape 1 — Créer les fichiers d'architecture :**
+   Créez le dossier `docs/architecture` et les deux fichiers cibles depuis PowerShell :
 
-1. **Étape 1 — Rédaction de l'ADR-01 :**  
-   Rédigez l'Architecture Decision Record en appliquant la structure canonique à 6 sections :
-   - *Titre :* ADR-01 — Architecture découplée en 2 couches et persistance tabulaire transitoire CSV.
-   - *Statut :* Accepté.
-   - *Contexte :* Objectif d'amorçage rapide du Sprint 1, livraison prioritaire de la consultation sans dépendance d'infrastructure SGBD.
-   - *Décision :* Découplage strict entre `ArticleController` (orchestrateur HTTP mince) et `ArticleService` (extraction des données depuis `database/data/articles.csv`).
-   - *Conséquences :* Testabilité unitaire immédiate, légèreté du projet, absence de migrations relationnelles en S1, transition transparente vers MySQL au Sprint 2.
-   - *Alternatives écartées :* Justification de l'abandon du modèle monolithique ("Fat Controller") et de l'installation prématurée d'une base MySQL.
+```bash
+mkdir -Force docs/architecture
+echo "" > docs/architecture/adr-01-architecture-couches.md
+echo "" > docs/architecture/schema-donnees.md
+```
 
-2. **Étape 2 — Modélisation du Flux HTTP en Diagramme de Séquence :**  
-   En syntaxe déclarative Mermaid `sequenceDiagram`, modélisez les deux scénarios d'exécution :
-   - *Scénario nominal (HTTP 200) :* Navigateur $\to$ `routes/web.php` $\to$ `ArticleController::show($id)` $\to$ `ArticleService::find($id)` $\to$ lecture CSV $\to$ retour tableau associatif $\to$ contrôleur instancie la vue Blade $\to$ retour page HTML 200 au navigateur.
-   - *Scénario d'exception (HTTP 404) :* `ArticleService::find($id)` renvoie `null` $\to$ `ArticleController` déclenche `abort(404)` $\to$ Kernel intercepte l'exception $\to$ rendu de `errors/404.blade.php` $\to$ réponse HTTP 404 au navigateur.
+2. **Étape 2 — Rédiger `adr-01-architecture-couches.md` :**
+   Documentez le Contexte, la Décision (Contrôleur mince IoC ➔ `ArticleService` ➔ `Article` Eloquent sous MySQL), les Conséquences et les Alternatives écartées.
+3. **Étape 3 — Modéliser `schema-donnees.md` en Mermaid :**
+   Ajoutez un bloc `erDiagram` décrivant tous les champs de la table `articles` (`id`, `title`, `slug`, `excerpt`, `content`, `author_name`, `reading_time`, `is_published`, `published_at`, `created_at`, `updated_at`) et un `sequenceDiagram` retraçant le flux HTTP nominal (200) et l'erreur 404.
 
-3. **Étape 3 — Restitution Marp :**  
-   Concevez `presentation-decision-adr-sequence.md` au format Marp Markdown pour présenter oralement l'arbitrage architectural et le diagramme de séquence aux parties prenantes.
-
-## 3. Livrables & Critères de validation
+## 4. Livrables & Critères de Validation
 - **Livrables attendus :**
-  - Document ADR : `ua-lab/architecture/deux-couches/decision-adr-sequence/adr-01-architecture-2-couches.md` sur la branche `sprint1`.
-  - Diagramme Mermaid : `ua-lab/architecture/deux-couches/decision-adr-sequence/sequence-http.mmd` sur la branche `sprint1`.
-  - Diaporama Marp : `ua-lab/architecture/deux-couches/decision-adr-sequence/presentation-decision-adr-sequence.md` sur la branche `sprint1`.
+  - `docs/architecture/adr-01-architecture-couches.md`
+  - `docs/architecture/schema-donnees.md`
 - **Critères de validation :**
-  - [ ] Le document ADR-01 respecte la structure à 6 sections sans omission.
-  - [ ] Le diagramme de séquence Mermaid compile sans avertissement et explicite le cas nominal ainsi que l'interception de l'erreur 404.
-  - [ ] L'isolation entre le contrôleur mince et la classe service est formellement démontrée.
-  - [ ] Le diaporama Marp respecte les règles didactiques (zéro tableau Markdown).
+  - [ ] L'ADR-01 expose le contexte, la décision en 2 couches et les conséquences.
+  - [ ] Le `erDiagram` liste tous les champs de `articles` avec leurs types.
+  - [ ] Le `sequenceDiagram` couvre le cas nominal (200) et le cas introuvable (404).

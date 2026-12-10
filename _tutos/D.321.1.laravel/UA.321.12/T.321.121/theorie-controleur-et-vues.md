@@ -1,49 +1,52 @@
 ---
 layout: tuto
-title: "Théorie : Contrôleur et Vues dynamiques"
-sous_titre: "Comprendre le rôle du contrôleur HTTP dans l'architecture MVC et les directives de boucle Blade"
-slug: "requete-action-http"
+title: "Persistance MySQL : Migration, Eloquent, Factory & Seeder"
+sous_titre: "Manipuler Artisan pour modéliser une table, protéger les attributs et peupler la base"
+slug: "theorie-controleur-et-vues"
 slug_domaine: "laravel"
-slug_ua: "controleur-vue"
-permalink: /tutos/requete-action-http/
+slug_ua: "eloquent-migrations-seeder"
+permalink: /tutos/theorie-controleur-et-vues/
 tuto_id: "T.321.121"
 version: "normal"
 ua: "UA.321.12"
 maturite: "lab"
 type: "tuto-atelier"
+etape: 1005
 nav_order: 1
 simplified: true
 en_construction: false
 branche: "sprint1"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
+statut_realisation: "a_realiser"
 ---
 
-## 1. Travail à faire
-Effectuer les recherches documentaires nécessaires, concevoir une fiche de synthèse personnelle et préparer un diaporama de restitution Marp expliquant le rôle coordinateur du contrôleur HTTP dans le modèle MVC, les avantages d'extraire la logique de traitement hors des fichiers de routes, la commande de génération Artisan et la restitution dynamique de collections de données via les directives itératives Blade.
+## 1. Contexte & Enjeux
+Pour stocker et manipuler des données en base MySQL sans écrire de requêtes SQL manuelles répétitives, Laravel propose les **migrations** (versionnement du schéma), l'ORM **Eloquent** (modèles objet), les **Factories** (génération de données de test) et les **Seeders** (peuplement initial).
 
-## 2. Notions fondamentales
-- **Rôle du Contrôleur HTTP dans l'Architecture MVC :**
-  - Le contrôleur agit comme un chef d'orchestre : il réceptionne la requête entrante (`Request`), orchestre les actions requises, prépare les données et retourne une réponse (`Response` ou vue).
-  - Il élimine les closures anonymes complexes dans `routes/web.php` pour garantir la lisibilité et la testabilité du code.
-- **Génération par la CLI Artisan :**
-  - Commande standard de scaffolding : `php artisan make:controller Public/ArticleController`.
-  - La classe générée hérite de `App\Http\Controllers\Controller` et prend place sous `app/Http/Controllers/Public/`.
-- **Transmission de Données vers la Vue Blade :**
-  - Utilisation du helper `view('articles.index', compact('articles'))` ou transmission par tableau associatif `view('articles.index', ['articles' => $articles])`.
-  - La variable `$articles` devient immédiatement accessible dans le gabarit Blade correspondant sous `resources/views/articles/index.blade.php`.
-- **Directives de Boucle Blade :**
-  - Directive `@foreach ($articles as $article) ... @endforeach` pour itérer sur une collection.
-  - Directive résiliente `@forelse ($articles as $article) ... @empty ... @endforelse` : affiche automatiquement le bloc alternatif `@empty` lorsqu'aucun élément n'est présent dans la collection, évitant les erreurs de variables indéfinies.
+Cet atelier vous fait découvrir ces quatre briques essentielles de la persistance sous Laravel.
 
-## 3. Recherches à effectuer
-- Analyser la différence conceptuelle entre un contrôleur conventionnel à actions multiples et un contrôleur à action unique (*Single Action Controller* implémentant la méthode magique `__invoke`).
-- Étudier les méthodes utilitaires de la classe `Illuminate\Support\Collection` de Laravel pour trier, filtrer et transformer des données tabulaires avant transmission à la vue.
-- Examiner comment passer des paramètres d'URL nommés aux actions de contrôleur.
+## 2. Ce que vous devez apprendre
+- Définir une table et ses contraintes (`unique()`, `boolean()`, `timestamp()`) dans une migration (`up()` / `down()`).
+- Protéger l'affectation de masse sur un modèle Eloquent (`#[Fillable]` ou `$fillable`) et configurer les `casts`.
+- Générer des jeux de données réalistes et reproductibles avec une **Factory** (Faker) et un **Seeder**.
+- Réinitialiser et peupler la base avec `php artisan migrate:fresh --seed`.
 
-## 4. Livrable attendu
-- **Fiche technique de synthèse :** `ua-lab/laravel/controleur-vue/requete-action-http/requete-action-http.md` sur la branche `sprint1`.
-- **Diaporama Marp de restitution :** `ua-lab/laravel/controleur-vue/requete-action-http/presentation-requete-action-http.md` sur la branche `sprint1`.
-- **Contenu attendu :** Synthèse personnelle structurée reprenant les notions fondamentales (contrôleurs MVC, Artisan make:controller, directives Blade `@forelse`) et les réponses argumentées aux recherches à effectuer.
+## 3. Travail à faire
+Effectuez les recherches nécessaires et produisez une fiche de synthèse ainsi qu'un diaporama **Marp** expliquant le cycle complet Migration ➔ Modèle Eloquent ➔ Factory ➔ Seeder.
+
+Ancrez vos exemples de tables et de modèles sur le sujet de votre **Projet Technique individuel**.
+
+## 4. Pistes de recherche active
+- Quelle commande Artisan génère simultanément un modèle, sa migration, sa factory et son seeder ?
+- Comment fonctionne l'attribut `#[Fillable]` dans Laravel pour sécuriser le *mass assignment* ?
+- À quoi servent les `casts` (ex : `boolean`, `datetime`) sur un modèle Eloquent ?
+- Quelle est la différence entre `php artisan migrate` et `php artisan migrate:fresh --seed` ?
+
+## 5. Livrables attendus & Critères de validation
+- **Livrables attendus (sur votre dépôt, sous `tutoriels/laravel/eloquent-migrations-seeder/theorie-controleur-et-vues/`) :**
+  - Fiche de synthèse Markdown (`theorie-controleur-et-vues.md`).
+  - Diaporama Marp (`presentation-theorie-controleur-et-vues.md`).
+  - Journal des commandes CLI (`theorie-controleur-et-vues.command.md`) sans commandes Git.
+- **Critères de validation :**
+  - [ ] Le rôle de chaque brique (Migration, Modèle, Factory, Seeder) est expliqué.
+  - [ ] La protection `#[Fillable]` et les `casts` sont illustrés.
+  - [ ] Les exemples sont ancrés sur votre Projet Technique individuel.

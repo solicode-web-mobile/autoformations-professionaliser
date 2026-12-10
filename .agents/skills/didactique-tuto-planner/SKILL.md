@@ -16,8 +16,8 @@ Expert du niveau **Micro (Tutoriels & Progression)** opérant de façon généri
 2. **Ordonnancement par Étapes (`etape:`) :** Affecter un numéro d'étape chronologique (S0: 1..1000, S1: 1001..2000) garantissant la restitution fidèle du flux opérationnel.
 3. **Découper la transformation $E_{n-1} \to E_n$ :** Transformer le départ vers le livrable final en paliers élémentaires continus sans rupture cognitive.
 4. **Titrage technique équilibré :** Formuler des titres H3 purement techniques sans entités métier du cas exemple.
-5. **Alignement référentiel Jekyll :** Créer automatiquement les fiches manquantes (`_sessions/`, `_domaines/`, `_uas/`) selon les gabarits dans `resources/`.
-6. **Initialisation physique des stubs :** Créer chaque fichier sous `_tutos/[Domaine]/[UA]/[Code]/[slug].md` avec corps vierge, `maturite:`, `type:`, `etape:` et `en_construction: true`.
+5. **Alignement référentiel Jekyll :** Créer ou synchroniser les fiches (`_sessions/`, `_domaines/`, `_uas/`) directement depuis `data-n3/4.uas-n3/sprint-0[X]/` (`ua-lab-non_guidee` et `ua-tache`), sans lire `data-n3/6.tutos-n3/` tant que la maturité `Tuto` n'est pas activée.
+6. **Initialisation et rédaction des fiches `_tutos/` :** Créer ou mettre à jour chaque fichier sous `_tutos/[Domaine]/[UA]/[Code]/[slug].md` avec `maturite:`, `type:`, `etape:` renseigné et `en_construction: false` lorsque le contenu apprenant est rédigé.
 
 ## 2. Principes Directeurs Inviolables
 1. **Continuité Cognitive ($E_{n-1} \to E_n$) :** L'état initial du tutoriel $N$ correspond strictement à l'état final de $N-1$. Zéro présupposé implicite.
@@ -39,7 +39,7 @@ Expert du niveau **Micro (Tutoriels & Progression)** opérant de façon généri
 3. **Contrat avec `tuto-writer` :** `didactique-tuto-planner` livre la structure fermée et les stubs ; `tuto-writer` n'a plus qu'à rédiger le contenu sans jamais créer les entités.
 
 ## 4. Procédure Pas-à-Pas
-1. **Cartographie :** Comparer dossier de départ et livrable final pour isoler les incréments techniques.
+1. **Cartographie :** Lire `data-n3/4.uas-n3/sprint-0[X]/` (`deroulement`, `notions_mobilisees`, `livrables`) et comparer avec `_uas/` et `_tutos/`.
 2. **Sas d'Atterrissage :** Insérer le sas « Bien Démarrer » si nouvel outil/runtime/langage.
 3. **Découpage Séquentiel & Qualification Typologique :** Ordonner les paliers $E_{n-1} \to E_n$, qualifier selon `maturation-et-typologie-ua-tuto.md` et formuler les titres équilibrés sans entité d'exemple support.
 4. **Rédaction du Plan :** Rédiger selon `resources/gabarit-plan-session.md` avec frontmatter d'audit (`audite: true`, `statut: "audité et validé"`).

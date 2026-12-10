@@ -1,26 +1,23 @@
 ---
-title: "Contrôleur, Classe Service et Vue détaillée"
+title: "Couches Applicatives : Services, Contrôleurs Minces, Blade & Erreur 404"
 layout: ua
 code: "UA.321.13"
-slug: "tranche-verticale"
-maturite: "ua-lab"
-ordre: 11
+slug: "services-controleurs-vues-blade"
+maturite: "ua-lab-non_guidee"
+ordre: 4
 competence: "C.321"
 domaine: "D.321.1"
-duree: 32
 objectif: >
-  Livrer la fonctionnalité centrale de consultation détaillée d'un article du Blog des Lauréats en implémentant une architecture découplée en deux couches (contrôleur mince IoC et classe service sur persistance tabulaire) avec gestion sécurisée de l'erreur 404.
+  Implémenter le service métier ArticleService, développer les contrôleurs minces HomeController et ArticleController avec injection de dépendances IoC, déclarer les routes publiques nommées, structurer le layout maître Blade sous Tailwind v4 / Preline UI et gérer proprement l'erreur HTTP 404.
 description: >
-  Point culminant de la réalisation logicielle du Sprint 1, cette unité livre la tranche verticale complète de l'application sur le Projet d'imitation. L'apprenant professionnalise son code en encapsulant la lecture CSV dans une classe Service injectée automatiquement par le conteneur IoC, conçoit les deux prompts d'automatisation (Back-End et Front-End) et s'entraîne intensivement à l'épreuve de Live Coding (40 min).
+  Mise en œuvre d'un service métier injecté dans un contrôleur mince et héritage de vues Blade, puis réalisation complète de la page d'accueil dynamique et de la page de détail d'un article du Blog des Lauréats.
 notions:
-  - "Routes paramétrées dynamiques : paramètres d'URL Route::get('/articles/{id}', ...), contraintes whereNumber('id'), routes nommées name('articles.show')"
-  - "Injection de dépendances IoC : déclaration du service dans le constructeur de ArticleController pour résolution automatique par le conteneur Laravel"
-  - "Classe Service découplée : classe ArticleService dans app/Services/, méthode find(int $id), extraction et parsing des données tabulaires CSV (fgetcsv())"
-  - "Gestion d'erreurs et résilience HTTP : interception d'absence d'article via abort(404), gabarit personnalisé resources/views/errors/404.blade.php"
-  - "Héritage de gabarit maître Blade : structure maître resources/views/layouts/app.blade.php avec @yield('content'), héritage par @extends('layouts.app') et @section('content')"
-  - "Composants d'interface partagés : barre de navigation (navbar), pied de page (footer) et bouton de retour consultation"
+  - "Contrôleurs HTTP et scaffolding Artisan (HomeController, ArticleController)"
+  - "Gabarits Blade et directives de présentation (@foreach, @forelse, interpolation sécurisée)"
+  - "Héritage de gabarit maître et composants d'interface (layouts/app.blade.php, @extends, @yield, @section)"
+  - "Injection de dépendances et conteneur IoC (résolution d'ArticleService)"
 livrable: >
-  Tranche verticale complète (routes/web.php, app/Services/ArticleService.php, app/Http/Controllers/Public/ArticleController.php, resources/views/layouts/app.blade.php, resources/views/articles/show.blade.php, resources/views/errors/404.blade.php) et les deux prompts réutilisables (prompt-back-end.prompt.md, prompt-front-end.prompt.md) sur la branche sprint1.
+  ArticleService.php, HomeController.php, ArticleController.php, routes/web.php, layouts/app.blade.php, home.blade.php, articles/show.blade.php et errors/404.blade.php.
 travail_a_faire: >
-  Développer la tranche verticale 2 couches sur le Blog des Lauréats, concevoir les prompts prompt-back-end et prompt-front-end, et réussir l'épreuve de Live Coding 40 min en totale autonomie.
+  Créer ArticleService, injecter le service dans HomeController et ArticleController, déclarer les routes nommées, construire le layout maître et les vues Blade sous Tailwind CSS / Preline UI avec page 404 personnalisée.
 ---

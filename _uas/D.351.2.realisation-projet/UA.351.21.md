@@ -1,23 +1,21 @@
 ---
-title: "Application Projet : Dépôt, Cadrage et Stack Technique"
+title: "Application Projet : Dépôt, Cadrage et Stack Technique (Sprint 0)"
 layout: ua
 code: "UA.351.21"
 slug: "cadrage-initial"
-maturite: "projet"
+maturite: "ua-tache"
 ordre: 1
 competence: "C.351"
 domaine: "D.351.2"
-duree: 8
 objectif: >
-  Initialiser l'espace de développement et le dépôt Git du projet, cadrer le périmètre d'intervention In-Scope / Out-of-Scope et justifier rigoureusement le choix de la stack technologique (Laravel & NativePHP).
+  Initialiser et structurer le dépôt d'ingénierie logicielle officiel du projet sous gouvernance Git, justifier la stack technique (PHP 8.5, Laravel 13, MySQL 8.0, Tailwind v4, Alpine.js), paramétrer le tableau Kanban du Sprint Backlog et rédiger la fiche d'engagement du Sprint 0.
 description: >
-  Bloc d'ingénierie projet initiale du Sprint 0. L'équipe configure le dépôt officiel sous Windows PowerShell avec son .gitignore et son README vitrine, délimite les frontières fonctionnelles du premier sprint (note de cadrage) et valide les choix d'architecture logicielle (stack technique Laravel & NativePHP).
+  Mise en place de l'infrastructure de développement et du suivi opérationnel pour le Blog des Lauréats : création du dépôt Git officiel avec README.md, .gitignore et justification de la stack technique, isolation de PHP 8.5 en terminal, rédaction de la fiche d'engagement sprints/sprint-0.md et initialisation du tableau Kanban.
 notions:
-  - "Organisation standard d'un dépôt d'ingénierie logicielle et gouvernance Git"
-  - "Note de cadrage opérationnelle : objectifs SMART et matrice In-Scope / Out-of-Scope"
-  - "Justification et validation de la stack technologique (Laravel & NativePHP)"
+  - "Gestion du Sprint Backlog et tableau Kanban : découpage des User Stories en tâches techniques et suivi To Do / In Progress / Done"
+  - "Organisation standard d'un dépôt d'ingénierie logicielle : gouvernance Git, branches, .gitignore et documentation vitrine"
 livrable: >
-  Livrables d'ingénierie initiaux : README.md, docs/cadrage/note-cadrage.md et docs/cadrage/stack-technique.md sur la branche sprint0.
+  Justification de la stack technique (docs/cadrage/stack-technique.md) et fiche d'engagement du Sprint 0 (sprints/sprint-0.md).
 travail_a_faire: >
-  Créer le dépôt Git avec l'organisation standard, rédiger la documentation vitrine, délimiter le périmètre opérationnel dans la note de cadrage et argumenter le choix de la stack technique.
+  Créer le dépôt Git officiel du Blog des Lauréats avec README.md et .gitignore, isoler PHP 8.5 en terminal, rédiger docs/cadrage/stack-technique.md et sprints/sprint-0.md, et initialiser le tableau Kanban.
 ---

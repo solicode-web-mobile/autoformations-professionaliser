@@ -6,5 +6,5 @@ mini-code: "realisation-projet"
 slug: "realisation-projet"
 competence: "C.351"
 capacite_finale: >
-  Conduire et exécuter les étapes opérationnelles d'un projet logiciel sous cadre Scrum : initialisation et cadrage, validation de l'environnement, pitch, planification de sprint, démonstration live, rétrospective réflexive et débriefing de progression.
+  Exécuter les sprints opérationnels d'un projet d'équipe technique : gestion du Sprint Backlog sur tableau Kanban, animation des rituels et tenue de la Definition of Done.
 ---

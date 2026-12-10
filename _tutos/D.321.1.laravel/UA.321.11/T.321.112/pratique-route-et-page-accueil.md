@@ -1,78 +1,80 @@
 ---
 layout: tuto
-title: "Pratique : Route et page d'accueil"
-sous_titre: "Déclarer la route racine et créer la vue de bienvenue du Blog des Lauréats avec Tailwind CSS"
-slug: "route-accueil-blade"
+title: "Installer le socle Laravel, MySQL et la route /hello"
+sous_titre: "Créer l'application dans src/, configurer MySQL et livrer la page Hello World"
+slug: "pratique-route-et-page-accueil"
 slug_domaine: "laravel"
-slug_ua: "hello-world"
-permalink: /tutos/route-accueil-blade/
+slug_ua: "installation-hello-world-laravel"
+permalink: /tutos/pratique-route-et-page-accueil/
 tuto_id: "T.321.112"
 version: "normal"
 ua: "UA.321.11"
-maturite: "lab"
-type: "tuto-atelier"
+maturite: "projet"
+type: "tuto-tache"
+etape: 15
 nav_order: 2
 simplified: true
 en_construction: false
-branche: "sprint1"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
+branche: "sprint0"
+statut_realisation: "a_realiser"
 ---
 
-## 1. Travail à faire
-Configurer le premier incrément visible de l'application *Blog des Lauréats* sous Laravel : lancer le serveur de test local, déclarer la route GET racine dans `src/routes/web.php` et composer la vue d'accueil `src/resources/views/welcome.blade.php` avec une mise en page responsive stylisée sous Tailwind CSS.
+## 1. Prérequis
+- **Base requise :** PHP, Composer et MySQL actifs sur votre poste Windows (PowerShell).
+- **Prérequis de projet :** Dépôt du **Blog des Lauréats** initialisé sur la branche `sprint0` avec la maquette HTML validée dans `docs/conception/maquettes/index.html`.
 
-Vous devez concevoir :
-1. La route racine déclarative dans `src/routes/web.php`.
-2. Le gabarit d'accueil dans `src/resources/views/welcome.blade.php`.
-3. Le compte-rendu technique de vérification : `route-accueil-blade.md`.
-4. Le diaporama Marp de restitution : `presentation-route-accueil-blade.md`.
-5. Le journal des commandes exécutées : `route-accueil-blade.command.md`.
+## 2. Travail à Faire
+Installez le socle **Laravel** dans le dossier `src/` du Blog des Lauréats, configurez les deux bases MySQL (`blog_laureats` et `blog_laureats_test`), exécutez les migrations par défaut et créez la route `/hello` avec `HelloWorldController` et la vue `hello.blade.php`.
 
-## 2. Consignes & Spécifications de Réalisation
-
-1. **Étape 1 — Démarrage de l'Environnement Local :**  
-   Déplacez-vous dans le dossier de l'application Laravel (`src/`) et lancez le serveur de développement local :
+## 3. Étapes de Réalisation
+1. **Étape 1 — Créer le projet Laravel dans `src/` :**
+   Ouvrez PowerShell à la racine du dépôt et lancez l'installation dans `src/` :
 
 ```bash
+composer create-project laravel/laravel src
 cd src
+php -v
+php artisan --version
+```
+
+2. **Étape 2 — Configurer les deux bases MySQL (`.env` et `.env.testing`) :**
+   Créez les bases `blog_laureats` et `blog_laureats_test` dans MySQL, puis configurez `src/.env` (`DB_CONNECTION=mysql`, `DB_DATABASE=blog_laureats`) et créez `src/.env.testing` (`DB_DATABASE=blog_laureats_test`).
+
+```bash
+php artisan migrate
+php artisan migrate --env=testing
+```
+
+3. **Étape 3 — Créer le contrôleur `HelloWorldController` :**
+   Générez le contrôleur et implémentez la méthode `index()` qui vérifie la connexion MySQL (`DB::connection()->getPdo()`) et passe les versions PHP/Laravel à la vue :
+
+```bash
+php artisan make:controller HelloWorldController
+```
+
+4. **Étape 4 — Déclarer la route et la vue `hello.blade.php` :**
+   Déclarez la route nommée dans `src/routes/web.php` et créez `src/resources/views/hello.blade.php` avec Tailwind CSS :
+
+```php
+use App\Http\Controllers\HelloWorldController;
+
+Route::get('/hello', [HelloWorldController::class, 'index'])->name('hello');
+```
+
+5. **Étape 5 — Vérifier le rendu dans le navigateur :**
+   Démarrez le serveur local et ouvrez `http://127.0.0.1:8000/hello` :
+
+```bash
 php artisan serve
 ```
 
-   Vérifiez que le serveur écoute correctement sur `http://127.0.0.1:8000`.
-
-2. **Étape 2 — Configuration de la Route Racine :**  
-   Dans le fichier de routage `src/routes/web.php`, déclarez la route GET sur l'URI racine `/` retournant la vue `welcome` :
-   - Utilisez la façade `Route::get('/', function () { return view('welcome'); });`.
-   - Attribuez un nom explicite à la route avec la méthode `->name('home')`.
-
-3. **Étape 3 — Composition du Gabarit Blade Responsive :**  
-   Dans `src/resources/views/welcome.blade.php`, composez la page de bienvenue du *Blog des Lauréats* :
-   - Intégrez la structure HTML5 complète avec la balise viewport pour le responsive design.
-   - Ajoutez le lien CDN Tailwind CSS ou la directive de build des assets.
-   - Composez une bannière d'en-tête percutante valorisant les lauréats de Solicode.
-   - Intégrez un bouton d'action invitant à découvrir les articles publiés.
-   - *Garde-fou :* Interdiction formelle de CSS inline (`style="..."`). Utilisez exclusivement les classes utilitaires Tailwind CSS (`flex`, `grid`, `text-center`, `p-6`, `rounded-lg`).
-
-4. **Étape 4 — Validation Navigateur & Journalisation :**  
-   Accédez à `http://127.0.0.1:8000/` depuis votre navigateur et contrôlez le bon affichage sur écran desktop et mobile (outils de développement F12).  
-   Consignez les commandes exécutées dans `ua-lab/laravel/hello-world/route-accueil-blade/route-accueil-blade.command.md` :
-
-```bash
-cd src
-php artisan serve
-```
-
-## 3. Livrables & Critères de validation
+## 4. Livrables & Critères de Validation
 - **Livrables attendus :**
-  - Fichiers de code source : `src/routes/web.php` et `src/resources/views/welcome.blade.php` sur la branche `sprint1`.
-  - Compte-rendu technique : `ua-lab/laravel/hello-world/route-accueil-blade/route-accueil-blade.md` sur la branche `sprint1`.
-  - Diaporama Marp : `ua-lab/laravel/hello-world/route-accueil-blade/presentation-route-accueil-blade.md` sur la branche `sprint1`.
-  - Journal des commandes : `ua-lab/laravel/hello-world/route-accueil-blade/route-accueil-blade.command.md` sur la branche `sprint1`.
+  - `src/app/Http/Controllers/HelloWorldController.php`
+  - `src/routes/web.php`
+  - `src/resources/views/hello.blade.php`
+  - `src/.env.testing`
 - **Critères de validation :**
-  - [ ] Le serveur local répond avec un code HTTP 200 sur `http://127.0.0.1:8000/`.
-  - [ ] La vue `welcome.blade.php` est responsive et exempte de CSS inline.
-  - [ ] La route est nommée et déclarée de manière propre dans `src/routes/web.php`.
-  - [ ] Le journal `route-accueil-blade.command.md` consigne fidèlement les commandes.
+  - [ ] La route `/hello` répond avec un statut HTTP 200.
+  - [ ] La page affiche les versions PHP, Laravel et l'état de connexion MySQL.
+  - [ ] Les migrations s'exécutent sans erreur sur `blog_laureats` et `blog_laureats_test`.

@@ -3,23 +3,21 @@ title: "Design Thinking : Démarche Globale et Immersion Empathique"
 layout: ua
 code: "UA.311.11"
 slug: "design-thinking-empathie"
-maturite: "ua-lab"
+maturite: "ua-lab-non_guidee"
 ordre: 3
 competence: "C.311"
 domaine: "D.311.1"
-duree: 8
 objectif: >
-  Comprendre la démarche globale de conception centrée utilisateur en 5 phases (Design Thinking) et le modèle du Double Diamant, conduire l'immersion usagers, élaborer des cartes d'empathie et formaliser les fiches Personas pour ancrer les fonctionnalités dans des besoins réels.
+  Conduire la phase d'immersion utilisateur selon la démarche du Double Diamant, analyser les besoins réels sans biais d'observation, synthétiser les données via des cartes d'empathie et modéliser les fiches Personas canoniques du Blog des Lauréats.
 description: >
-  Atelier pratique guidé de conception centrée utilisateur. L'apprenant assimile la philosophie du Design Thinking (Empathie, Définition, Idéation, Prototypage, Test) et le modèle du Double Diamant. Il pratique l'immersion usagers sans biais sur le cas Todo List, puis applique la démarche au Blog des Lauréats en formalisant la Carte d'Empathie et les Personas représentatifs pour guider le découpage fonctionnel.
+  Assimilation de la philosophie du Design Thinking (5 phases), du modèle Double Diamant et des entretiens semi-directifs neutres, puis immersion terrain et formalisation des cartes d'empathie et des fiches Personas représentatives du Blog des Lauréats.
 notions:
-  - "Conception centrée utilisateur (UCD) et 5 phases itératives du Design Thinking"
-  - "Modèle du Double Diamant : divergence (explorer) et convergence (décider)"
-  - "Techniques d'observation et d'entretien terrain semi-directif sans biais"
-  - "Élaboration d'une carte d'empathie à 4 quadrants (Dit, Fait, Pense, Ressent)"
-  - "Structure canonique d'une fiche Persona : identité, motivations, pain points et scénarios d'usage"
+  - "Démarche globale du Design Thinking et modèle du Double Diamant (divergence / convergence)"
+  - "Techniques d'observation et entretiens utilisateurs semi-directifs sans biais"
+  - "Carte d'empathie à 4 quadrants (Dit, Fait, Pense, Ressent)"
+  - "Persona et scénarios d'usage (identité, motivations, pain points, critères de succès)"
 livrable: >
-  Fiches d'atelier sous ua-lab/ (TodoList), livrables d'analyse d'empathie et personas du Blog (docs/analyse/empathie.md, docs/analyse/personas.md), et fiches de transposition dans tutoriels/design/design-thinking/.
+  Cartes d'empathie (docs/analyse/empathie.md) et fiches Personas du Blog des Lauréats (docs/analyse/personas.md).
 travail_a_faire: >
-  Assimiler le modèle du Double Diamant, élaborer les cartes d'empathie sur le cas support, puis conduire l'immersion et formaliser les fiches Personas du Blog des Lauréats.
+  Découvrir les 5 phases du Design Thinking, élaborer une carte d'empathie sur cas d'étude, puis conduire l'immersion et rédiger les fiches Personas du Blog des Lauréats.
 ---

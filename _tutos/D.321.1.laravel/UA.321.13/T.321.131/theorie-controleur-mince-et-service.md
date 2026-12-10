@@ -1,50 +1,51 @@
 ---
 layout: tuto
-title: "Théorie : Injection de dépendances et Classe Service"
-sous_titre: "Comprendre le conteneur IoC, l'injection par le constructeur, la résilience 404 et le layout maître Blade"
-slug: "service-csv-ioc"
+title: "Services, Contrôleurs minces, Blade & Erreur 404"
+sous_titre: "Structurer les couches applicatives, l'héritage de gabarits Blade et la gestion 404"
+slug: "theorie-controleur-mince-et-service"
 slug_domaine: "laravel"
-slug_ua: "tranche-verticale"
-permalink: /tutos/service-csv-ioc/
+slug_ua: "services-controleurs-vues-blade"
+permalink: /tutos/theorie-controleur-mince-et-service/
 tuto_id: "T.321.131"
 version: "normal"
 ua: "UA.321.13"
 maturite: "lab"
 type: "tuto-atelier"
+etape: 1007
 nav_order: 1
 simplified: true
 en_construction: false
 branche: "sprint1"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
+statut_realisation: "a_realiser"
 ---
 
-## 1. Travail à faire
-Effectuer les recherches documentaires nécessaires, concevoir une fiche de synthèse personnelle et préparer un diaporama de restitution Marp expliquant le fonctionnement du conteneur d'inversion de contrôle (IoC Container) de Laravel, l'injection de dépendances par le constructeur, le rôle d'encapsulation de la classe Service pour la persistance des données, la gestion des erreurs d'absence de ressource via l'exception HTTP 404 et le patron d'héritage de gabarit maître sous Blade.
+## 1. Contexte & Enjeux
+Une fois les données stockées en base, l'application doit les lire via un **Service métier**, les transmettre à un **Contrôleur mince** grâce à l'injection de dépendances (IoC), puis les afficher dans des vues **Blade** partageant un gabarit maître (`layouts/app.blade.php`) et une page d'erreur `404` personnalisée.
 
-## 2. Notions fondamentales
-- **Le Conteneur d'Inversion de Contrôle (IoC Container & Auto-wiring) :**
-  - Cœur de l'architecture Laravel : il inspecte le typage des paramètres déclarés dans le constructeur d'un contrôleur et injecte automatiquement l'instance requise (`public function __construct(ArticleService $articleService)`).
-  - Évite l'instanciation manuelle (`new ArticleService()`) et facilite grandement le remplacement de composants pour les tests unitaires.
-- **La Classe Service Découplée :**
-  - Classe PHP pure située sous `app/Services/` (ex: `ArticleService.php`), totalement indépendante de la couche HTTP (ne manipule ni `Request` ni `Response`).
-  - Fournit des méthodes métier claires : `find(int $id): ?array` et `all(): array`.
-  - En Sprint 1, elle abstrait l'ouverture et le parsing du fichier tabulaire `articles.csv` via la fonction native `fgetcsv()`.
-- **Gestion Résiliente de l'Erreur HTTP 404 :**
-  - Lorsque la méthode `find($id)` renvoie `null`, le contrôleur interrompt immédiatement l'exécution via la fonction d'assistance `abort(404)`.
-  - Laravel capture l'exception `NotFoundHttpException` et restitue automatiquement la vue d'erreur personnalisée située dans `resources/views/errors/404.blade.php`.
-- **Héritage de Layout Maître Blade :**
-  - Gabarit maître (`resources/views/layouts/app.blade.php`) définissant la coquille HTML5, la barre de navigation, le pied de page et le point d'injection dynamique `@yield('content')`.
-  - Vues enfants (`resources/views/articles/show.blade.php`) déclarant `@extends('layouts.app')` et encapsulant leur contenu propre dans `@section('content') ... @endsection`.
+Cet atelier vous prépare à assembler ces couches proprement sous Laravel.
 
-## 3. Recherches à effectuer
-- Analyser la mécanique de résolution de dépendance par réflexion (*PHP Reflection API*) utilisée en coulisse par le conteneur IoC de Laravel.
-- Étudier comment créer et enregistrer un `ServiceProvider` pour lier une interface abstraite à une implémentation concrète de service.
-- Examiner la directive Blade `@yield` face aux nouveaux composants anonymes Blade (`<x-layout>`) introduits dans les versions récentes de Laravel.
+## 2. Ce que vous devez apprendre
+- Isoler les requêtes Eloquent dans une classe **Service** (`app/Services/`).
+- Injecter le Service dans le constructeur d'un contrôleur mince.
+- Organiser les vues avec un layout maître Blade (`@extends`, `@yield`, `@section`, `@forelse`).
+- Déclencher et personnaliser une erreur HTTP `404` (`abort(404)` ou `firstOrFail()`, vue `resources/views/errors/404.blade.php`).
 
-## 4. Livrable attendu
-- **Fiche technique de synthèse :** `ua-lab/laravel/tranche-verticale/service-csv-ioc/service-csv-ioc.md` sur la branche `sprint1`.
-- **Diaporama Marp de restitution :** `ua-lab/laravel/tranche-verticale/service-csv-ioc/presentation-service-csv-ioc.md` sur la branche `sprint1`.
-- **Contenu attendu :** Synthèse personnelle structurée reprenant les notions fondamentales (IoC, Classe Service, gestion 404, layout maître Blade) et les réponses documentées aux recherches à effectuer.
+## 3. Travail à faire
+Effectuez les recherches nécessaires et rédigez une fiche de synthèse ainsi qu'un diaporama **Marp** illustrant l'injection d'un Service dans un contrôleur mince, l'héritage Blade et la personnalisation de l'erreur 404.
+
+Ancrez vos exemples sur le sujet de votre **Projet Technique individuel**.
+
+## 4. Pistes de recherche active
+- Comment déclarer un constructeur avec injection de dépendance en PHP moderne dans un contrôleur Laravel ?
+- Quelle est la différence entre `@foreach` et `@forelse` dans Blade pour gérer une liste vide ?
+- Comment Laravel détecte-t-il automatiquement la vue `resources/views/errors/404.blade.php` ?
+- Comment retourner une erreur 404 si un article est à l'état brouillon (`is_published === false`) ?
+
+## 5. Livrables attendus & Critères de validation
+- **Livrables attendus (sur votre dépôt, sous `tutoriels/laravel/services-controleurs-vues-blade/theorie-controleur-mince-et-service/`) :**
+  - Fiche de synthèse Markdown (`theorie-controleur-mince-et-service.md`).
+  - Diaporama Marp (`presentation-theorie-controleur-mince-et-service.md`).
+- **Critères de validation :**
+  - [ ] L'injection du Service dans le contrôleur mince est démontrée.
+  - [ ] L'héritage de layout Blade (`@extends` / `@section`) et la vue `errors/404.blade.php` sont expliqués.
+  - [ ] Les exemples sont ancrés sur votre Projet Technique individuel.

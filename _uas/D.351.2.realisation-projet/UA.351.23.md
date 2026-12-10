@@ -1,24 +1,23 @@
 ---
-title: "Cadrage du périmètre du projet (Sprint 1)"
+title: "Application Projet : Planning, Suivi DoD, Discovery S2 et Clôture (Sprint 1)"
 layout: ua
 code: "UA.351.23"
-slug: "cadrage"
-maturite: "projet"
-ordre: 10
+slug: "cadrage-execution-sprint1"
+maturite: "ua-tache"
+ordre: 7
 competence: "C.351"
 domaine: "D.351.2"
-duree: 2
 objectif: >
-  Définir la vision du Blog des Lauréats, identifier les acteurs cibles (Lauréat et Apprenant/Visiteur), délimiter le périmètre In-Scope vs Out-of-Scope du Sprint 1 et contractualiser la feuille de route dans sprints/sprints.md sur la branche sprint1.
+  Planifier et lancer le Sprint 1 à partir de la User Story prioritaire US-01, piloter l'avancement quotidien et la Definition of Done, préparer le raffinement du Sprint 2 (Discovery S2) et clôturer le Sprint 1 par la Sprint Review et la Rétrospective.
 description: >
-  Cadrer le périmètre fonctionnel du projet sur le Blog des Lauréats. L'apprenant explicite la vision produit, caractérise les acteurs clés (Lauréat et Apprenant/Visiteur), isole les exigences fonctionnelles incluses (In-Scope : consultation publique d'un article) et exclues (Out-of-Scope : authentification, SGBD relationnel) pour le premier sprint, contractualise la feuille de route dans sprints/sprints.md en déclarant le Sprint 1 en statut Actif et rédige le guide méthodologique sprints/README.md.
+  Conduite complète du cycle agile du Sprint 1 sur le Blog des Lauréats : rédaction de la fiche d'engagement sprint-1.md et analyse de US-01, contrôle qualité DoD, préparation du Sprint 2 (backlog-refinement-s2.md) et clôture en Sprint Review 1 et Rétrospective 1.
 notions:
-  - "Vision produit et personas cibles : Lauréat (valorisation des travaux) et Apprenant/Visiteur (consultation des réalisations)"
-  - "Délimitation stricte du périmètre In-Scope (consultation publique sous Laravel) vs Out-of-Scope (zéro authentification, zéro SGBD MySQL en S1)"
-  - "Gouvernance de sprint et source unique de vérité (sprints/sprints.md)"
-  - "Guide méthodologique et règles de gestion des sprints (sprints/README.md)"
+  - "Animation du Daily Scrum et suivi d'avancement"
+  - "Gestion du Sprint Backlog et tableau Kanban (découpage de US-01 en tâches techniques)"
+  - "Revue de code contradictoire et intégration continue (contrôle de conformité DoD)"
+  - "Revue de sprint et démonstration de l'incrément produit"
 livrable: >
-  Dossier de gouvernance sprints/ : feuille de route sprints/sprints.md (Sprint 1 Actif), guide sprints/README.md et journal des commandes dans tutoriels/realisation-projet/cadrage/perimetre-produit/perimetre-produit.command.md sur la branche sprint1.
+  sprints/sprint-1.md, docs/qualite/rapport-dod-sprint-1.md et scrum/backlog-refinement-s2.md.
 travail_a_faire: >
-  Définir la vision et les acteurs du Blog des Lauréats, délimiter le périmètre In-Scope et Out-of-Scope du premier sprint, initialiser le guide sprints/README.md, formaliser la feuille de route dans sprints/sprints.md en déclarant le Sprint 1 en statut Actif et consigner les commandes opérationnelles.
+  Rédiger sprints/sprint-1.md autour de US-01, valider la conformité DoD dans docs/qualite/rapport-dod-sprint-1.md, préparer scrum/backlog-refinement-s2.md et animer la Sprint Review 1 et la Rétrospective 1.
 ---

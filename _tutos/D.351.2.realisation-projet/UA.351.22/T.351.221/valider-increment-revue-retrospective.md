@@ -10,7 +10,7 @@ tuto_id: "T.351.221"
 version: "normal"
 ua: "UA.351.22"
 type: "tuto-tache"
-etape: 15
+etape: 20
 nav_order: 1
 simplified: true
 en_construction: false
@@ -26,8 +26,8 @@ livrables:
 
 ## 1. Travail à faire
 Clôturez officiellement le Sprint 0 en animant les deux cérémonies majeures de fin de sprint :
-1. **Étape 1 — Préparer la démonstration contradictoire :** Rassemblez l'ensemble des livrables de cadrage du Sprint 0 (note de cadrage, stack technique, vision produit, personas, backlog initial, UI Kit et maquette de la page d'accueil).
-2. **Étape 2 — Animer la Sprint Review 0 :** Présentez la maquette interactive de la page d'accueil et les choix d'ingénierie devant le **Groupe 1** (Product Owner) et les parties prenantes. Recueillez leurs critiques, validations et retours d'ergonomie.
+1. **Étape 1 — Préparer la démonstration contradictoire :** Rassemblez l'ensemble des livrables de cadrage et du socle technique du Sprint 0 (note de cadrage, stack technique, vision produit, personas, backlog initial, UI Kit, maquette de la page d'accueil et page `/hello` Laravel/Alpine.js testée sous PHPUnit).
+2. **Étape 2 — Animer la Sprint Review 0 :** Présentez la maquette interactive de la page d'accueil, le diagnostic `/hello` et les choix d'ingénierie devant le **Groupe 1** (Product Owner) et les parties prenantes. Recueillez leurs critiques, validations et retours d'ergonomie.
 3. **Étape 3 — Prononcer la décision Go/No-Go :** Procédez à l'arbitrage formel :
    - Si les critères de la Definition of Done de cadrage sont respectés ➔ Décision **Go** autorisant le passage au Sprint 1 (Delivery applicatif).
    - En cas d'écart bloquant ➔ Décision **No-Go** avec liste des actions correctives impératives.

@@ -1,50 +1,51 @@
 ---
 layout: tuto
-title: "Théorie : Architecture 2 couches & ADR"
-sous_titre: "Comprendre le découpage architectural en deux couches, les principes SOLID et la formalisation des choix techniques"
+title: "Architecture 2 couches (MVC + Service) et ADR"
+sous_titre: "Comprendre la séparation des responsabilités, l'injection IoC et la rédaction d'un ADR"
 slug: "separation-responsabilites"
 slug_domaine: "architecture"
-slug_ua: "deux-couches"
+slug_ua: "architecture-deux-couches-adr"
 permalink: /tutos/separation-responsabilites/
 tuto_id: "T.312.111"
 version: "normal"
 ua: "UA.312.11"
 maturite: "lab"
 type: "tuto-atelier"
+etape: 1001
 nav_order: 1
 simplified: true
 en_construction: false
 branche: "sprint1"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
+statut_realisation: "a_realiser"
 ---
 
-## 1. Travail à faire
-Effectuer les recherches documentaires nécessaires, concevoir une fiche de synthèse personnelle et préparer un diaporama de restitution Marp expliquant le principe de séparation des responsabilités (SoC), les risques de dette technique liés aux « contrôleurs obèses » (*Fat Controllers*), l'intérêt du patron Classe Service pour découpler l'accès aux données de l'orchestration HTTP, et la méthode de traçabilité des décisions stratégiques par les ADRs (*Architecture Decision Records*).
+## 1. Contexte & Enjeux
+Mettre des requêtes SQL ou Eloquent directement dans un contrôleur rend le code difficile à tester et à maintenir. Pour garder une application claire, on sépare l'orchestration HTTP (**Contrôleur mince**) de la logique métier et d'accès aux données (**Classe Service** ➔ **Modèle Eloquent**).
 
-## 2. Notions fondamentales
-- **Le Patron Architectural en 2 Couches :**
-  - **Couche Présentation (Contrôleur HTTP mince) :** Réceptionne la requête entrante, valide les paramètres élémentaires, délègue immédiatement le traitement métier à la couche Service et retourne la réponse (vue Blade ou redirection). Il ne contient aucun code SQL, aucun algorithme de calcul lourd, ni accès direct au système de fichiers.
-  - **Couche Métier & Abstraction des Données (Classe Service) :** Encapsule l'accès aux données et applique les règles métier. En Sprint 1, elle abstrait la lecture du fichier tabulaire `articles.csv` pour permettre une transition transparente vers un ORM/SGBD relationnel au sprint suivant sans impacter le contrôleur.
-- **Principe de Séparation des Responsabilités (SoC / Single Responsibility Principle) :**
-  - Chaque classe et chaque couche logicielle doit avoir une responsabilité unique et un seul motif de changement.
-  - Le découplage permet de tester unitairement la logique métier sans dépendre de l'environnement HTTP (requêtes, sessions, cookies).
-- **Structure Canonique d'un ADR (Architecture Decision Record) :**
-  - *Titre :* ADR-01 — Choix d'une architecture en deux couches avec persistance transitoire CSV.
-  - *Statut :* Proposé / Accepté / Remplacé.
-  - *Contexte :* Problématique technique et contraintes de démarrage du premier sprint.
-  - *Décision :* Solution technique retenue et règles d'implémentation.
-  - *Conséquences :* Bénéfices obtenus (simplicité, rapidité d'amorce, testabilité) et compromis acceptés (absence de transactions relationnelles).
-  - *Alternatives écartées :* Pourquoi l'installation immédiate d'un SGBD MySQL a été reportée au Sprint 2.
+Cet atelier vous apprend à concevoir cette architecture en 2 couches et à documenter vos choix techniques dans un **ADR** (*Architecture Decision Record*).
 
-## 3. Recherches à effectuer
-- Analyser les risques de couplage fort et de régression logicielle provoqués par les *Fat Controllers* en milieu professionnel.
-- Étudier les différences entre le patron Classe Service et le patron Repository dans l'écosystème Laravel.
-- Comparer les avantages et inconvénients d'un amorçage rapide par source de données tabulaire CSV face à un schéma relationnel avec migrations.
+## 2. Ce que vous devez apprendre
+- Comparer un contrôleur obèse (*Fat Controller*) et un contrôleur mince déléguant à un Service.
+- Comprendre l'inversion de contrôle (IoC) et l'injection de dépendances dans Laravel.
+- Structurer un **ADR** (Contexte, Décision, Conséquences, Alternatives).
+- Modéliser un schéma relationnel (`erDiagram`) et un flux HTTP (statut 200 et erreur 404) avec `sequenceDiagram` en **Mermaid**.
 
-## 4. Livrable attendu
-- **Fiche technique de synthèse :** `ua-lab/architecture/deux-couches/separation-responsabilites/separation-responsabilites.md` sur la branche `sprint1`.
-- **Diaporama Marp de restitution :** `ua-lab/architecture/deux-couches/separation-responsabilites/presentation-separation-responsabilites.md` sur la branche `sprint1`.
-- **Contenu attendu :** Synthèse personnelle structurée reprenant les notions fondamentales (découpage 2 couches, SoC, formalisme ADR) et les réponses argumentées aux recherches à effectuer.
+## 3. Travail à faire
+Effectuez les recherches nécessaires et réalisez une fiche de synthèse ainsi qu'un diaporama **Marp** expliquant le découpage en 2 couches (Contrôleur ➔ Service ➔ Eloquent), l'injection IoC et la structure d'un ADR.
+
+Ancrez vos illustrations et votre exemple d'ADR sur le sujet de votre **Projet Technique individuel**.
+
+## 4. Pistes de recherche active
+- Pourquoi faut-il éviter d'écrire des requêtes Eloquent directement dans un contrôleur ?
+- Comment Laravel résout-il automatiquement une classe Service passée dans le constructeur d'un contrôleur ?
+- Quelles sont les 4 sections clés d'un ADR ?
+- Comment représenter une branche alternative (`alt` 200 vs 404) dans un `sequenceDiagram` Mermaid ?
+
+## 5. Livrables attendus & Critères de validation
+- **Livrables attendus (sur votre dépôt, sous `tutoriels/architecture/architecture-deux-couches-adr/separation-responsabilites/`) :**
+  - Fiche de synthèse Markdown (`separation-responsabilites.md`).
+  - Diaporama Marp (`presentation-separation-responsabilites.md`).
+- **Critères de validation :**
+  - [ ] La séparation Contrôleur mince ➔ Service ➔ Modèle Eloquent est clairement expliquée.
+  - [ ] La structure d'un ADR et un `sequenceDiagram` Mermaid valide sont présentés.
+  - [ ] Les exemples sont ancrés sur votre Projet Technique individuel.

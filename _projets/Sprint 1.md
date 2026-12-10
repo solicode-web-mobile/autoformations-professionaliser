@@ -1,25 +1,19 @@
 ---
-title: "Application Métier — Transposition et automatisation par Agent IA (Méthode RIO)"
+title: "Projet Fil Rouge — Plateforme Cinéma : Architecture 2 Couches & Liste des Films"
 layout: projet-fil-rouge
 code: "Sprint 1"
 session: "S1"
 
 travail_a_faire: >
-  Transposer l'intégralité de la démarche méthodologique et technique du sprint vers l'application métier choisie (ex : Plateforme Cinéma)
-  à travers l'instrumentation de l'IA : appropriation des principes du Prompt Engineering et du Context Engineering (méthode RIO),
-  conception d'un méta-prompt générateur d'instructions, et rédaction systématique de la suite de prompts d'ingénierie réutilisables (`*.prompt.md`)
-  dans `livrables/ia/prompts/` instrumentant le LLM pour générer les artefacts du cycle de sprint (cadrage, modélisation de contexte, use cases,
-  backlog INVEST, architecture logicielle découplée, tranche verticale applicative et traitement des erreurs).
-  *(L'application Fil Rouge n'est pas codée manuellement en session)*.
+  Transposer en autonomie par rédaction de **prompts d'ingénierie structurés** les acquis du Sprint 1 sur votre Projet Fil Rouge (**Plateforme Cinéma**) :
+
+  1. **Prompts de Modélisation & Architecture :** Rédiger les prompts pour générer le diagramme de contexte, les cas d'utilisation Mermaid, l'ADR-01 et le schéma de données (`erDiagram` et séquence HTTP) de la plateforme cinéma.
+
+  2. **Prompts d'Architecture 2 Couches & Persistance :** Rédiger les prompts structurés pour générer l'architecture 2 couches de la page d'accueil cinéma : migration et modèle Eloquent `Film`, `FilmService`, contrôleur mince, vues Blade sous Tailwind CSS / Preline UI, gestion 404 et suite de tests PHPUnit associée.
 
 livrable:
-  - "Guide méthodologique d'ingénierie de prompt RIO (`livrables/ia/README.md`)"
-  - "Méta-prompt réutilisable de génération de prompts (`prompt-creator.prompt.md`)"
-  - "Prompt de cadrage et gouvernance agile (`prompt-scrum.prompt.md`)"
-  - "Prompt de modélisation de contexte et acteurs (`prompt-diagramme-contexte.prompt.md`)"
-  - "Prompt de cas d'utilisation macro (`prompt-use-cases-macro.prompt.md`)"
-  - "Prompt de formalisation du Product Backlog INVEST (`prompt-product-backlog.prompt.md`)"
-  - "Prompt de conception d'architecture 2 couches et ADR (`prompt-architecture.prompt.md`)"
-  - "Prompt d'implémentation de la tranche verticale et service (`prompt-service-detail.prompt.md`)"
-  - "Rapport d'évaluation critique et validation docimologique des artefacts générés par l'IA"
+  - "Prompts de modélisation UML (contexte, cas d'utilisation) et ADR-01 pour la Plateforme Cinéma"
+  - "Prompts de génération de la persistance MySQL (modèle Eloquent `Film`, migration, Factory, Seeder)"
+  - "Prompts d'implémentation de l'architecture 2 couches (`FilmService`, contrôleur mince, vues Blade, 404)"
+  - "Prompts de génération des tests PHPUnit (Unit et Feature)"
 ---

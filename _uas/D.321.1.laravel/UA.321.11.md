@@ -1,24 +1,22 @@
 ---
-title: "Hello World Laravel : Route et Vue"
+title: "Laravel 13 : Installation, MySQL et Hello World MVC"
 layout: ua
 code: "UA.321.11"
-slug: "hello-world"
-maturite: "ua-lab"
-ordre: 9
+slug: "installation-hello-world-laravel"
+maturite: "ua-lab-non_guidee"
+ordre: 5
 competence: "C.321"
 domaine: "D.321.1"
-duree: 4
 objectif: >
-  Valider le bon fonctionnement de l'environnement d'exécution Laravel et livrer la page d'accueil minimale du Blog des Lauréats en configurant le routage web déclaratif et un premier gabarit Blade responsive sous Tailwind CSS.
+  Installer et configurer un projet Laravel 13 sous PHP 8.5, connecter deux bases MySQL 8.0 distinctes pour le développement (.env) et les tests (.env.testing), exécuter les migrations initiales et livrer une page Hello World (/hello) via HelloWorldController et hello.blade.php sous Tailwind CSS v4.
 description: >
-  Cette unité d'apprentissage constitue le premier contact opérationnel avec Laravel. L'apprenant s'approprie le framework, le pattern MVC et le cycle de vie d'une requête HTTP, et produit le premier incrément visible du Blog des Lauréats : une page d'accueil responsive.
+  Prise en main de Composer, Artisan, de l'isolation PHP 8.5 et de la chaîne Route -> Contrôleur -> Vue Blade, puis installation du socle applicatif du Blog des Lauréats dans src/ avec validation de la communication PHP/Laravel/MySQL.
 notions:
-  - "Qu'est-ce que Laravel : framework PHP full-stack moderne, architecture MVC, conteneur IoC, CLI Artisan et moteur Blade"
-  - "Cycle de vie d'une requête HTTP sous Laravel (public/index.php -> Kernel HTTP -> Routeur -> Vue -> Réponse 200)"
-  - "Routage déclaratif dans routes/web.php : façade Route::get(), closures anonymes function () { return view(...); }"
-  - "Moteur de gabarit Blade : convention d'arborescence resources/views/*.blade.php, syntaxe d'interpolation {{ $variable }}, protection XSS native"
+  - "Architecture MVC et cycle de vie d'une requête HTTP (index.php -> Kernel -> Routeur -> Contrôleur -> Vue Blade)"
+  - "Migrations de base de données et schéma relationnel (configuration MySQL .env et .env.testing)"
+  - "Routage déclaratif et routes nommées paramétrées (GET /hello dans routes/web.php)"
 livrable: >
-  Route d'accueil fonctionnelle et vue Blade stylisée (routes/web.php, resources/views/welcome.blade.php) sur la branche sprint1.
+  Socle Laravel 13 dans src/ (HelloWorldController.php, routes/web.php, hello.blade.php, .env.testing) et fiche stack-technique.md.
 travail_a_faire: >
-  Configurer la route GET racine et créer la vue de bienvenue responsive pour le Blog des Lauréats.
+  Configurer les bases MySQL blog_laureats (.env) et blog_laureats_test (.env.testing), exécuter les migrations initiales et livrer la route /hello via HelloWorldController et hello.blade.php.
 ---

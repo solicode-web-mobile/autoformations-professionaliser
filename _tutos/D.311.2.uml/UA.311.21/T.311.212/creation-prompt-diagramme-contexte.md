@@ -1,50 +1,49 @@
 ---
 layout: tuto
-title: "Création du prompt-diagramme-contexte"
-sous_titre: "Concevoir le prompt d'ingénierie prompt-diagramme-contexte pour automatiser la modélisation du contexte système"
-slug: "prompt-generation"
+title: "Modéliser le contexte et les cas d'utilisation du Blog (US-01)"
+sous_titre: "Documenter le périmètre fonctionnel de consultation publique en Mermaid"
+slug: "creation-prompt-diagramme-contexte"
 slug_domaine: "uml"
-slug_ua: "diagramme-contexte"
-permalink: /tutos/prompt-generation/
+slug_ua: "modelisation-uml-contexte-uc"
+permalink: /tutos/creation-prompt-diagramme-contexte/
 tuto_id: "T.311.212"
 version: "normal"
 ua: "UA.311.21"
-maturite: "lab"
-type: "tuto-atelier"
+maturite: "projet"
+type: "tuto-tache"
+etape: 1004
 nav_order: 2
 simplified: true
 en_construction: false
 branche: "sprint1"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
+statut_realisation: "a_realiser"
 ---
 
-## 1. Travail à faire
-Concevoir et tester le prompt d'ingénierie réutilisable nommé `prompt-diagramme-contexte.prompt.md` selon la méthode RIO.
+## 1. Prérequis
+- **Base requise :** Diagramme de contexte boîte noire, acteurs primaires/secondaires et syntaxe Mermaid.
+- **Prérequis de projet :** Product Backlog initial et User Story **US-01** disponibles sur la branche `sprint1`.
 
-Ce prompt est un composant agentique réutilisable permettant à un Agent IA de générer automatiquement le diagramme de contexte Mermaid (`graph LR`) pour n'importe quelle application métier lors du Projet Fil Rouge.
+## 2. Travail à Faire
+Modélisez le diagramme de contexte (acteurs Visiteur et Lauréat) et les cas d'utilisation de consultation publique du **Blog des Lauréats** en Mermaid dans `docs/conception/contexte-cas-utilisation.md`, avec traçabilité explicite vers **US-01**.
 
-## 2. Missions Concrètes Réalisées par le Prompt
-1. Analyser la description fonctionnelle textuelle d'une application métier `[THEME_APPLICATION]`.
-2. Identifier les acteurs primaires, les acteurs secondaires et les systèmes tiers.
-3. Délimiter les frontières de la boîte noire système et formaliser les flux d'échange bidirectionnels.
-4. Produire le code source Mermaid.js (`graph LR`) directement prêt à être injecté dans un fichier `.mmd`.
+## 3. Étapes de Réalisation
+1. **Étape 1 — Créer le fichier de conception :**
+   Créez le fichier cible depuis PowerShell :
 
-## 3. Cahier des Charges du Prompt (Méthode RIO)
-- **Rôle (Persona) :** Analyste système senior expert en modélisation fonctionnelle et syntaxe déclarative Mermaid.js.
-- **Instruction (Contexte & Tâche) :** Prendre en entrée la description de l'application métier cible et construire le diagramme de contexte en respectant rigoureusement les conventions UML (système au centre, acteurs autour, flux orientés et nommés).
-- **Output (Format de sortie) :** Bloc de code Mermaid pur débutant par `graph LR`.
-- **Contraintes Négatives :**
-  - Interdiction d'ajouter du texte d'introduction, de conclusion ou de bavardage conversationnel.
-  - Interdiction de relier directement deux acteurs externes entre eux.
-  - Zéro tableau Markdown dans la restitution.
+```bash
+mkdir -Force docs/conception
+echo "" > docs/conception/contexte-cas-utilisation.md
+```
 
-## 4. Livrables & Critères de validation
-- **Livrable attendu :**
-  - Fichier de prompt réutilisable : `ua-lab/uml/diagramme-contexte/prompt-generation/prompt-diagramme-contexte.prompt.md` sur la branche `sprint1`.
+2. **Étape 2 — Écrire le diagramme de contexte boîte noire :**
+   Ajoutez un bloc `flowchart LR` isolant le système *Blog des Lauréats* et ses acteurs externes (`Visiteur`, `Lauréat`).
+3. **Étape 3 — Modéliser les cas d'utilisation de US-01 :**
+   Décrivez en Mermaid les cas d'utilisation du Sprint 1 (*Consulter la page d'accueil*, *Lire un article publié*) et reliez-les explicitement à `US-01`.
+
+## 4. Livrables & Critères de Validation
+- **Livrables attendus :**
+  - `docs/conception/contexte-cas-utilisation.md`
 - **Critères de validation :**
-  - [ ] Le prompt est rédigé selon le formalisme RIO avec ses contraintes négatives explicites.
-  - [ ] Testé avec un exemple d'application métier (ex : Plateforme Cinéma), il génère un bloc Mermaid `graph LR` syntaxiquement valide.
-  - [ ] Le code produit s'intègre directement sans retouche manuelle.
+  - [ ] Le diagramme de contexte isole clairement le système des acteurs externes.
+  - [ ] Les cas d'utilisation traduisent fidèlement `US-01` (liste d'accueil et détail d'un article).
+  - [ ] La syntaxe Mermaid est valide sans erreur de rendu.

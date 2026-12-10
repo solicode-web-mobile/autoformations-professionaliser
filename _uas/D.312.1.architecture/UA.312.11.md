@@ -1,25 +1,24 @@
 ---
-title: "Architecture logicielle en deux couches"
+title: "Architecture Logicielle en 2 Couches (MVC + Service) et ADR-01"
 layout: ua
 code: "UA.312.11"
-slug: "deux-couches"
-maturite: "ua-lab"
-ordre: 8
+slug: "architecture-deux-couches-adr"
+maturite: "ua-lab-non_guidee"
+ordre: 1
 competence: "C.312"
 domaine: "D.312.1"
-duree: 4
 objectif: >
-  Concevoir une architecture logicielle découplée isolant le contrôleur mince de la persistance tabulaire via une classe Service dédiée et formaliser ce choix technique stratégique dans un ADR opposable avec diagramme de séquence HTTP.
+  Concevoir une architecture logicielle découplée en deux couches (Contrôleur mince IoC -> Classe Service -> Eloquent), modéliser le schéma relationnel (erDiagram) et les flux HTTP en diagramme de séquence Mermaid, et formaliser ce choix dans un ADR-01 opposable.
 description: >
-  Isoler la logique de présentation de la logique métier et d'accès aux données sur le Projet d'imitation. L'apprenant conçoit l'architecture en deux couches, rédige l'ADR-01 justifiant le stockage CSV en amorçage sans base de données relationnelle et modélise la séquence HTTP en Mermaid.
+  Compréhension du principe de séparation des responsabilités (SoC), du rôle d'un ADR et de l'injection de dépendances, puis formalisation de l'architecture 2 couches et du modèle de données du Blog des Lauréats pour le Sprint 1.
 notions:
-  - "Principe de séparation des responsabilités (SoC) : découplage strict entre couche de présentation HTTP et logique métier/données"
-  - "Patron architectural en 2 couches : Contrôleur mince (orchestration HTTP) -> Classe Service (métier et abstraction des données)"
-  - "Décision technique de persistance transitoire : choix délibéré d'une source tabulaire CSV en mémoire (articles.csv), zéro SGBD relationnel en amorçage S1"
-  - "Architecture Decision Record (ADR) : formalisation standardisée de l'ADR-01 (Titre, Statut, Contexte, Décision, Alternatives écartées, Conséquences)"
-  - "Modélisation de flux HTTP en séquence : diagramme Mermaid sequenceDiagram illustrant le parcours complet de la requête (cas nominal et cas d'erreur 404)"
+  - "Architecture Decision Record (ADR) : contexte, décision, conséquences, alternatives"
+  - "Contrôleur mince et orchestration HTTP"
+  - "Inversion de contrôle et injection de dépendances (conteneur IoC de Laravel)"
+  - "Modélisation de séquence HTTP en Mermaid (parcours nominal 200 et erreur 404)"
+  - "Séparation des responsabilités (SoC) et patron en couches (Contrôleur -> Service -> Eloquent)"
 livrable: >
-  Dossier d'architecture S1 et ADR-01 (livrables/architecture/architecture-sprint1.md) sur la branche sprint1.
+  ADR-01 (docs/architecture/adr-01-architecture-couches.md) et schéma de données erDiagram / séquence (docs/architecture/schema-donnees.md).
 travail_a_faire: >
-  Rédiger l'ADR-01 et modéliser le diagramme de séquence en Mermaid.js pour le Blog des Lauréats.
+  Comparer contrôleur obèse et contrôleur mince, rédiger l'ADR-01 justifiant l'architecture 2 couches (Contrôleur -> ArticleService -> Article), et modéliser le schéma erDiagram et le diagramme de séquence HTTP en Mermaid.
 ---
