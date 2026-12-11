@@ -11,7 +11,7 @@ version: "normal"
 ua: "UA.321.12"
 maturite: "projet"
 type: "tuto-tache"
-etape: 1006
+etape: 1008
 nav_order: 2
 simplified: true
 en_construction: false

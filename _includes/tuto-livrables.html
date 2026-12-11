@@ -1,6 +1,9 @@
 {% assign is_atelier = false %}
+{% assign is_tache = false %}
 {% if page.type contains "atelier" %}
   {% assign is_atelier = true %}
+{% elsif page.type contains "tach" or page.type contains "tâch" %}
+  {% assign is_tache = true %}
 {% endif %}
 
 {% if is_atelier and page.statut_realisation == "realise" and page.livrables and page.livrables.size > 0 %}
@@ -67,4 +70,53 @@
     </div>
   </div>
 </div>
+{% elsif is_tache %}
+  {% assign target_depot = page.depot_cible %}
+  {% if target_depot == nil or target_depot == "" %}
+    {% for sess in site.sessions %}
+      {% if sess.uas contains page.ua and sess.depot_cible %}
+        {% assign target_depot = sess.depot_cible %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  {% if target_depot and target_depot != "" %}
+  <div class="tuto-solution-section" id="tuto-solution-section">
+    <div class="tuto-solution-toggle-wrapper">
+      <button
+        type="button"
+        class="btn-toggle-solution tuto-solution-toggle-btn"
+        id="btn-toggle-solution"
+        aria-expanded="false"
+        aria-controls="tuto-solution-container"
+      >
+        <span class="tuto-solution-toggle-icon">💡</span>
+        <span class="tuto-solution-toggle-text">Afficher le lien vers la solution (Projet d'imitation)</span>
+        <span class="tuto-solution-toggle-arrow">▼</span>
+      </button>
+    </div>
+
+    <div class="tuto-solution-container" id="tuto-solution-container" hidden>
+      <div class="tuto-solution-card">
+        <div class="tuto-solution-header">
+          <span class="tuto-solution-badge">💡 Solution de Référence</span>
+          <h3 class="tuto-solution-title">Dépôt de référence — Projet d'Imitation</h3>
+        </div>
+        <p class="tuto-solution-desc">
+          Vous avez terminé cette tâche sur le Blog des Lauréats ? Comparez votre travail avec la branche de référence du dépôt d'imitation :
+        </p>
+        <div class="tuto-solution-links">
+          <a href="{{ target_depot }}" class="tuto-solution-btn tuto-solution-btn-doc" target="_blank" rel="noopener noreferrer" title="Ouvrir la branche de référence sur GitHub">
+            <span class="tuto-solution-icon">🔗</span>
+            <div class="tuto-solution-text">
+              <strong>Consulter la solution sur GitHub</strong>
+              <small>{{ target_depot }}</small>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
 {% endif %}
