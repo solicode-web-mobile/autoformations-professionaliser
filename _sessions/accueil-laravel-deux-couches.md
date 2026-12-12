@@ -14,6 +14,9 @@ statut: "À venir"
 objectif: >
   Développer sous Laravel 13 la page d'accueil dynamique et la consultation publique d'un article du Blog des Lauréats : architecture logicielle en 2 couches découplées (Contrôleur mince -> ArticleService -> Eloquent), table articles sous MySQL 8.0 (Migration, Modèle, Factory, Seeder), gabarits Blade sous Tailwind v4 / Preline UI avec gestion de l'erreur 404, et couverture par 11 tests PHPUnit au vert.
 
+prerequis:
+  - "Socle technique et maquette d'accueil validés au Sprint S0 (branche s0-maquette-accueil-cadrage)."
+
 description: >
   Session dédiée au premier incrément dynamique sous Laravel : conception d'architecture en 2 couches (MVC + Service) et ADR-01, modélisation UML (contexte boîte noire et cas d'utilisation en Mermaid), persistance MySQL (migration, modèle Article, Factory et Seeder), couches applicatives (ArticleService, HomeController, ArticleController, Blade et erreur 404), tests unitaires et Feature PHPUnit avec RefreshDatabase, tests d'utilisabilité ergonomique et clôture agile du Sprint 1.
 

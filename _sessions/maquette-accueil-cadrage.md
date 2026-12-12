@@ -16,6 +16,9 @@ date_fin: "2026-09-18"
 objectif: >
   Cadrer le produit (Note de cadrage, Vision produit, Empathie, Personas, Backlog MoSCoW), prototyper la maquette HTML interactive de la page d'accueil sous Tailwind v4 / Preline UI, installer le socle technique PHP 8.5 / Laravel 13 / MySQL 8.0 avec un Hello World interactif Alpine.js testé sous PHPUnit, et valider le jalon Go/No-Go en Sprint Review 0.
 
+prerequis:
+  - "Maîtrise des fondamentaux du Web (HTML5, CSS3, syntaxe Markdown, environnement local Git et VS Code)."
+
 description: >
   Session de démarrage du projet axée sur son premier incrément visuel et technique : cadrage du dépôt Git et stack technique, initiation Scrum et Vision Produit, immersion Design Thinking et Personas, User Flow Mermaid et maquette HTML responsive sous Tailwind CSS / Preline UI, installation du socle Laravel / MySQL avec route /hello interactive Alpine.js et test Feature PHPUnit, puis clôture en Sprint Review 0 (Go/No-Go) et Rétrospective 0.
 
