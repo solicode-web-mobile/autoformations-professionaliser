@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "La Phase Empathie et ses outils d'immersion"
-sous_titre: "Conduire l'immersion terrain et structurer la Carte d'Empathie à 4 quadrants"
+title: "Découvrir la phase Empathie et la carte d'empathie"
+sous_titre: "Observer les utilisateurs et remplir une carte d'empathie à 4 quadrants"
 slug: "immersion-empathie"
 slug_domaine: "design"
 slug_ua: "UA.311.11"
@@ -13,36 +13,36 @@ type: "tuto-atelier"
 etape: 6
 nav_order: 2
 branche: "sprint0"
-sprint: "Sprint 0"
 ---
 
 ## 1. Contexte & Enjeux
-La première étape du Design Thinking est l'**Empathie**. Pour concevoir une application utile, le développeur doit se détacher de ses propres certitudes et observer la réalité vécue par les utilisateurs finaux.
+La première étape du Design Thinking est l'**Empathie**. Pour créer une application utile, vous devez écouter les utilisateurs et observer leurs habitudes sans imposer votre propre avis.
 
-Dans cet atelier, nous appliquons les techniques qualitatives d'écoute active et d'observation pour identifier les habitudes réelles, les besoins latents et les difficultés quotidiennes des utilisateurs.
+Dans cet atelier, vous apprenez à poser des questions ouvertes et à organiser vos observations dans une **Carte d'Empathie**.
 
 ## 2. Ce que vous devez apprendre
-- Adopter une posture d'écoute active, de neutralité et de bienveillance sans biais de confirmation.
-- Élaborer une grille d'entretien semi-directif axée sur les usages, les blocages et les habitudes de travail.
-- Construire une **Carte d'Empathie** organisée en 4 quadrants : Ce qu'il Dit, Ce qu'il Fait, Ce qu'il Pense, Ce qu'il Ressent.
-- Identifier avec précision les douleurs (*pains*) et les bénéfices recherchés (*gains*).
+- Écouter de façon neutre, sans orienter les réponses de l'utilisateur.
+- Préparer des **questions ouvertes** (qui commencent par *Comment*, *Pourquoi*, *Racontez-moi*).
+- Remplir une **Carte d'Empathie à 4 quadrants** : Ce qu'il *Dit*, ce qu'il *Fait*, ce qu'il *Pense*, ce qu'il *Ressent*.
+- Identifier les **douleurs (Pains)** et les **bénéfices attendus (Gains)** pour repérer des opportunités pour l'application.
 
 ## 3. Travail à faire
-Conduisez l'immersion usagers et structurez la carte d'empathie (pour vos exemples et cas pratiques, appliquez la démarche au profil utilisateur de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
-1. **Étape 1 — Préparer la grille d'investigation :** Rédiger 5 questions ouvertes destinées à comprendre comment un utilisateur cible organise ses activités et gère ses priorités.
-2. **Étape 2 — Conduire l'observation :** Observer les habitudes réelles d'organisation et noter les verbatim concrets sans interprétation subjective.
-3. **Étape 3 — Remplir la Carte d'Empathie :** Synthétiser les observations dans les 4 quadrants (Dit, Fait, Pense, Ressent), puis isoler les frustrations majeures et les attentes clés.
-4. **Étape 4 — Rédiger la fiche et le diaporama :** Formaliser la synthèse dans `tutoriels/design/design-thinking-empathie/immersion-empathie/immersion-empathie.md` et concevoir le diaporama Marp dans `tutoriels/design/design-thinking-empathie/immersion-empathie/presentation-immersion-empathie.md`.
+Appliquez la méthode d'empathie au profil utilisateur de votre **Projet Technique individuel** :
 
-## 4. Pistes de recherche active
-- Pourquoi les questions fermées (auxquelles on répond par oui ou par non) sont-elles déconseillées lors d'un entretien d'empathie ?
-- Comment identifier les contradictions entre ce qu'un utilisateur *dit* et ce qu'il *fait* réellement ?
-- Consultez le guide de référence sur la structuration des 4 quadrants : [Empathy Mapping: The First Step in Design Thinking (Nielsen Norman Group)](https://www.nngroup.com/articles/empathy-mapping/).
+1. **Étape 1 — Préparer 5 questions ouvertes :** Rédigez 5 questions simples pour comprendre comment l'utilisateur travaille et quels blocages il rencontre.
+2. **Étape 2 — Observer et noter les faits :** Relevez des phrases exactes (*verbatims*) et des actions observées, sans inventer d'interprétation.
+3. **Étape 3 — Remplir la Carte d'Empathie :** Classez vos notes dans les 4 quadrants (*Dit*, *Fait*, *Pense*, *Ressent*), puis listez les **Pains** (frustrations) et les **Gains** (attentes).
+4. **Étape 4 — Rédiger votre fiche d'atelier :** Enregistrez votre synthèse dans `tutoriels/design/design-thinking-empathie/immersion-empathie/decouvrir-empathie.md`.
 
-## 5. Livrables attendus & Critères de validation
-- **Fiche technique d'atelier :** `tutoriels/design/design-thinking-empathie/immersion-empathie/immersion-empathie.md`.
-- **Diaporama Marp de restitution :** `tutoriels/design/design-thinking-empathie/immersion-empathie/presentation-immersion-empathie.md`.
-- **Critère de succès :** La Carte d'Empathie comporte des verbatim réalistes, les 4 quadrants sont clairement distingués, les points de douleur sont documentés et les livrables sont versionnés sur la branche `sprint0`.
+## 4. Livrables attendus & Critères de validation
+- **Livrable apprenant :** `tutoriels/design/design-thinking-empathie/immersion-empathie/decouvrir-empathie.md`
+- **Critères de validation :**
+  - Les 5 questions ouvertes sont pertinentes et neutres.
+  - Les 4 quadrants (*Dit*, *Fait*, *Pense*, *Ressent*) sont remplis avec des exemples concrets.
+  - Les douleurs (*Pains*) et bénéfices attendus (*Gains*) sont clairement identifiés.
 
-## 6. Glossaire
-- **À compléter :** Termes clés de l'atelier.
+## 5. Glossaire
+- **Empathie :** Capacité à comprendre la situation et les besoins d'un utilisateur en l'écoutant sans jugement.
+- **Carte d'Empathie :** Outil visuel en 4 parties (*Dit, Fait, Pense, Ressent*) qui résume les observations terrain.
+- **Pains (Douleurs) :** Frustrations, blocages ou pertes de temps rencontrés par l'utilisateur.
+- **Gains (Bénéfices) :** Résultats positifs ou améliorations attendues par l'utilisateur.

@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Modéliser les Personas utilisateurs du Blog des Lauréats"
-sous_titre: "Formaliser les fiches Personas détaillées pour guider les choix fonctionnels et le découpage de sprint"
+title: "Créer les Personas du Blog"
+sous_titre: "Rédiger les fiches de Youssef, Sara et Karim pour le Blog des Lauréats"
 slug: "modeliser-personas-blog"
 slug_domaine: "design"
 slug_ua: "UA.311.11"
@@ -13,28 +13,29 @@ type: "tuto-tache"
 etape: 8
 nav_order: 5
 branche: "sprint0"
-sprint: "Sprint 0"
 livrable_sprint: "docs/analyse/personas.md"
 ---
 
-## 1. Travail à faire
-À partir des données d'empathie recueillies, dressez les fiches d'archétypes utilisateurs cibles du *Blog des Lauréats* :
-- Définir le Persona principal : **Amine**, 22 ans, Apprenant actuel de l'EFP en quête d'inspiration et de repères d'insertion.
-- Définir le Persona secondaire : **Sara**, 25 ans, Lauréate en poste désireuse de valoriser son parcours et de partager des bonnes pratiques.
-- Définir le Persona tertiaire : **Karim**, Formateur / Responsable pédagogique assurant le suivi de promotion.
-- Rédiger les profils complets (Portrait, Objectifs, Pain points, Scénario d'usage représentatif) dans `docs/analyse/personas.md`.
+## 1. Travail à Faire
+- À partir de la carte d'empathie (`docs/analyse/empathie.md`), rédigez les 3 fiches Personas du **Blog des Lauréats** dans `docs/analyse/personas.md` :
+  - **Persona Primaire 1 — Youssef (21 ans) :** Apprenant en 2e année Développement Web qui prépare son premier stage et son entretien technique.
+  - **Persona Primaire 2 — Sara (24 ans) :** Lauréate en poste qui souhaite partager ses conseils sans perdre de temps à gérer un blog personnel.
+  - **Persona Secondaire — Karim (39 ans) :** Formateur et modérateur qui valide les articles avant publication.
 
-## 2. Étapes de Réalisation
+## 2. Prérequis
+- **Base requise :** Avoir terminé l'atelier `T.311.113` sur les Personas.
+- **Prérequis de projet :** Le fichier `docs/analyse/empathie.md` est rédigé sur la branche `sprint0`.
 
-1. **Étape 1 — Initialiser la fiche de Personas :**
+## 3. Étapes de Réalisation
 
-```bash
-echo "" > docs/analyse/personas.md
-```
+1. **Étape 1 — Rédiger les deux Personas Primaires :**
+   Dans `docs/analyse/personas.md`, créez la fiche de **Youssef** et la fiche de **Sara** avec : identité, citation, profil quotidien, objectifs, frustrations et scénario d'usage.
+2. **Étape 2 — Rédiger le Persona Secondaire :**
+   Ajoutez la fiche de **Karim** (formateur et modérateur) avec les mêmes rubriques et son scénario de relecture d'article.
 
-2. **Étape 2 — Rédiger les fiches d'identité :**
-   Renseignez pour chaque persona : identité, citation clé, objectifs concrets, frustrations et scénario d'usage type sur la page d'accueil du blog.
-
-## 3. Livrables attendus & Critères de validation
-- **Fichier produit :** `docs/analyse/personas.md`
-- **Critères :** Au moins 2 Personas contrastés (Lecteur apprenant et Auteur lauréat) sont décrits avec précision.
+## 4. Livrables & Critères de Validation
+- **Livrable attendu :** `docs/analyse/personas.md`
+- **Résultat de référence du formateur :** [personas.md (solution-imitation-n3)](https://github.com/labs-web/solution-imitation-n3/blob/main/sprint-00/docs/analyse/personas.md)
+- **Critères de validation :**
+  - Les 2 Personas Primaires (Youssef, Sara) et le Persona Secondaire (Karim) sont décrits.
+  - Chaque fiche contient identité, citation, profil, objectifs, frustrations et un scénario d'usage concret.

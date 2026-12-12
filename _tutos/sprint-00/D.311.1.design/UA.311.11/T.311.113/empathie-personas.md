@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Modélisation des Personas utilisateurs"
-sous_titre: "Modéliser un archétype d'utilisateur cible à partir des constats d'empathie"
+title: "Découvrir les Personas utilisateurs"
+sous_titre: "Créer un profil type d'utilisateur à partir de la carte d'empathie"
 slug: "empathie-personas"
 slug_domaine: "design"
 slug_ua: "UA.311.11"
@@ -13,40 +13,39 @@ type: "tuto-atelier"
 etape: 6
 nav_order: 3
 branche: "sprint0"
-sprint: "Sprint 0"
 ---
 
 ## 1. Contexte & Enjeux
-Après avoir recueilli les informations du terrain via la Carte d'Empathie, l'équipe produit doit donner corps à ses constats pour guider les décisions techniques.
+Une fois les observations recueillies dans la Carte d'Empathie, il faut les transformer en un repère concret pour toute la suite du projet.
 
-L'**Outil Persona** transforme les données brutes en un personnage fictif mais représentatif d'un groupe d'utilisateurs. Ce persona sert de repère permanent pour prioriser les fonctionnalités et éviter de concevoir une application pour soi-même.
+Un **Persona** est un personnage fictif mais réaliste qui représente un groupe d'utilisateurs. Il aide à garder en tête pour qui vous concevez l'application.
 
 ## 2. Ce que vous devez apprendre
-- Définir le rôle et la valeur d'un Persona comme outil d'alignement pour l'équipe de développement.
-- Structurer une fiche Persona selon les standards d'ingénierie logicielle (identité, portrait psychologique, besoins clés, freins majeurs, citation représentative).
-- Modéliser un Persona complet et cohérent représentant l'utilisateur cible (ex : apprenant confronté à la dispersion des priorités).
+- Comprendre l'utilité d'un **Persona** pour choisir et prioriser les fonctionnalités d'une application.
+- Distinguer un **Persona Primaire** (utilisateur principal au cœur du besoin) d'un **Persona Secondaire** (utilisateur complémentaire, par exemple un administrateur ou modérateur).
+- Structurer une fiche Persona simple : identité, citation, contexte quotidien, objectifs, frustrations et scénario d'usage.
 
 ## 3. Travail à faire
-Modélisez la fiche Persona de votre utilisateur cible (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
-1. **Étape 1 — Identifier les caractéristiques clés :** À partir de la Carte d'Empathie, déterminer le profil démographique et le comportement type de l'utilisateur cible.
-2. **Étape 2 — Structurer la fiche Persona :** Renseigner chaque section canonique :
-   - *Prénom, âge, statut professionnel, photo ou avatar représentatif.*
-   - *Citation type résumant son état d'esprit.*
-   - *Objectifs opérationnels (ce qu'il veut accomplir).*
-   - *Frustrations et obstacles majeurs rencontrés.*
-   - *Scénario d'usage type au quotidien.*
-3. **Étape 3 — Rédiger la fiche de synthèse :** Déposer la restitution dans `tutoriels/design/design-thinking-empathie/empathie-personas/empathie-personas.md`.
-4. **Étape 4 — Créer le diaporama Marp :** Mettre en forme le persona dans `tutoriels/design/design-thinking-empathie/empathie-personas/presentation-empathie-personas.md`.
+Créez la fiche Persona de votre **Projet Technique individuel** à partir de votre carte d'empathie :
 
-## 4. Pistes de recherche active
-- Quelle est la différence entre un persona marketing (axé sur l'achat) et un persona de conception UX (axé sur la tâche et l'interaction) ?
-- Pourquoi est-il déconseillé d'inventer des détails superflus non justifiés par les observations terrain ?
-- Combien de personas principaux une application ciblée doit-elle comporter au maximum ?
+1. **Étape 1 — Choisir le profil cible :** Déterminez l'utilisateur principal (*Persona Primaire*) de votre projet.
+2. **Étape 2 — Rédiger la fiche Persona :** Complétez chaque rubrique :
+   - Identité (prénom, âge, rôle) et une citation courte qui résume son besoin.
+   - Profil et contexte quotidien.
+   - Objectifs et motivations clés.
+   - Frustrations et points de blocage (*Pains*).
+   - Scénario d'usage concret sur votre application.
+3. **Étape 3 — Rédiger votre fiche d'atelier :** Déposez votre synthèse dans `tutoriels/design/design-thinking-empathie/empathie-personas/decouvrir-personas.md`.
 
-## 5. Livrables attendus & Critères de validation
-- **Fiche technique d'atelier :** `tutoriels/design/design-thinking-empathie/empathie-personas/empathie-personas.md`.
-- **Diaporama Marp de restitution :** `tutoriels/design/design-thinking-empathie/empathie-personas/presentation-empathie-personas.md`.
-- **Critère de succès :** La fiche Persona est structurée avec rigueur, reflète fidèlement les douleurs identifiées dans la Carte d'Empathie et les livrables sont versionnés sur la branche `sprint0`.
+## 4. Livrables attendus & Critères de validation
+- **Livrable apprenant :** `tutoriels/design/design-thinking-empathie/empathie-personas/decouvrir-personas.md`
+- **Critères de validation :**
+  - La fiche Persona contient toutes les rubriques (identité, citation, objectifs, frustrations, scénario).
+  - Les informations viennent des constats de la Carte d'Empathie.
+  - La distinction entre Persona Primaire et Persona Secondaire est expliquée.
 
-## 6. Glossaire
-- **À compléter :** Termes clés de l'atelier.
+## 5. Glossaire
+- **Persona :** Profil type fictif basé sur des observations réelles pour représenter un groupe d'utilisateurs.
+- **Persona Primaire :** Utilisateur principal pour qui l'application est conçue en priorité.
+- **Persona Secondaire :** Utilisateur complémentaire qui utilise aussi l'application (ex. modérateur, gestionnaire).
+- **Scénario d'usage :** Courte histoire qui décrit comment le persona utilise l'application dans une situation réelle.
