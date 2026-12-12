@@ -12,8 +12,6 @@ ua: "UA.322.21"
 type: "tuto-tache"
 etape: 17
 nav_order: 2
-simplified: true
-en_construction: false
 branche: "sprint0"
 ---
 

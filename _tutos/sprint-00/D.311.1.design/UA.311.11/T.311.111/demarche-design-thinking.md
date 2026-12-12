@@ -12,8 +12,6 @@ ua: "UA.311.11"
 type: "tuto-atelier"
 etape: 6
 nav_order: 1
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
 ---
@@ -46,3 +44,6 @@ Appropriez-vous la démarche méthodologique du Design Thinking (pour vos exempl
 - **Fiche technique d'atelier :** `tutoriels/design/design-thinking-empathie/demarche-design-thinking/demarche-design-thinking.md`.
 - **Diaporama Marp de restitution :** `tutoriels/design/design-thinking-empathie/demarche-design-thinking/presentation-demarche-design-thinking.md`.
 - **Critère de succès :** La démarche du Double Diamant est fidèlement schématisée, le cycle divergence-convergence est clairement expliqué et les livrables sont correctement versionnés sur la branche `sprint0`.
+
+## 6. Glossaire
+- **À compléter :** Termes clés de l'atelier.

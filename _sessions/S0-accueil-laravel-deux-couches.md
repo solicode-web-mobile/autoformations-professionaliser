@@ -8,6 +8,7 @@ niveau: "N3"
 reference: "DMB-N3-S1"
 duree: 80
 sprint: "Sprint 1"
+branche_imitation: "s1-accueil-laravel-deux-couches"
 depot_cible: "https://github.com/labs-web/projet-imiation-n3/tree/s1-accueil-laravel-deux-couches"
 statut: "À venir"
 

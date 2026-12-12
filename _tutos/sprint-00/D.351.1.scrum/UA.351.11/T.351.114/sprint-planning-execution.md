@@ -12,8 +12,6 @@ ua: "UA.351.11"
 type: "tuto-atelier-notions"
 etape: 4
 nav_order: 4
-simplified: true
-en_construction: false
 branche: "sprint0"
 data_html: ""
 data_css: ""
@@ -21,10 +19,7 @@ data_js: ""
 data_php: ""
 sprint: "sprint1"
 livrables:
-  - chemin: "ua-lab/scrum/initiation-scrum/sprint-planning-execution/sprint-planning-execution.md"
-    version: "1.0.0"
-  - chemin: "ua-lab/scrum/initiation-scrum/sprint-planning-execution/presentation-sprint-planning-execution.md"
-    version: "1.0.0"
+  - "ua-lab/scrum/initiation-scrum/sprint-planning-execution/sprint-planning-execution.md"
 ---
 
 ## 1. Contexte & Enjeux
@@ -53,3 +48,6 @@ Vous devez concevoir et préparer une **présentation synthétique** sur la plan
   - [ ] Le Sprint Backlog est découpé en micro-tâches techniques courtes (1 à 3h chacune).
   - [ ] Le fonctionnement du tableau Kanban (colonnes, règles WIP) est explicité.
   - [ ] Le protocole du Daily Scrum (3 questions, identification d'un blocage) est illustré.
+
+## 5. Glossaire
+- **À compléter :** Termes clés de l'atelier.

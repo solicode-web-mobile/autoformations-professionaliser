@@ -12,13 +12,9 @@ ua: "UA.311.11"
 type: "tuto-tache"
 etape: 7
 nav_order: 4
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-livrables:
-  - chemin: "docs/analyse/empathie.md"
-    version: "0.1.0"
+livrable_sprint: "docs/analyse/empathie.md"
 ---
 
 ## 1. Travail à faire

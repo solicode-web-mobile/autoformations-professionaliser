@@ -12,8 +12,6 @@ ua: "UA.351.11"
 type: "tuto-atelier-notions"
 etape: 4
 nav_order: 5
-simplified: true
-en_construction: false
 branche: "sprint0"
 data_html: ""
 data_css: ""
@@ -21,10 +19,7 @@ data_js: ""
 data_php: ""
 sprint: "sprint1"
 livrables:
-  - chemin: "ua-lab/scrum/initiation-scrum/revue-retrospective/revue-retrospective.md"
-    version: "1.0.0"
-  - chemin: "ua-lab/scrum/initiation-scrum/revue-retrospective/presentation-revue-retrospective.md"
-    version: "1.0.0"
+  - "ua-lab/scrum/initiation-scrum/revue-retrospective/revue-retrospective.md"
 ---
 
 ## 1. Contexte & Enjeux
@@ -53,3 +48,6 @@ Vous devez concevoir et préparer une **présentation synthétique** sur la clô
   - [ ] Les feedbacks collectés sont documentés et traduits en ajustements du carnet de produit.
   - [ ] La rétrospective analyse en toute transparence les succès et les axes d'apprentissage.
   - [ ] 2 à 3 actions d'amélioration concrètes, attribuées et mesurables sont définies pour le sprint suivant.
+
+## 5. Glossaire
+- **À compléter :** Termes clés de l'atelier.

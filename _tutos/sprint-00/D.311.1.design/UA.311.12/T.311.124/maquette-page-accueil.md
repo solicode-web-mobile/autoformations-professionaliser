@@ -12,15 +12,9 @@ ua: "UA.311.12"
 type: "tuto-tache"
 etape: 13
 nav_order: 4
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-livrables:
-  - chemin: "docs/conception/ui-kit.md"
-    version: "0.1.0"
-  - chemin: "docs/conception/maquettes-sprint-1.md"
-    version: "0.1.0"
+livrable_sprint: "docs/conception/maquettes/index.html"
 ---
 
 ## 1. Travail à faire

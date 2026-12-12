@@ -12,13 +12,9 @@ ua: "UA.351.11"
 type: "tuto-tache"
 etape: 5
 nav_order: 6
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-livrables:
-  - chemin: "docs/produit/vision-produit.md"
-    version: "0.1.0"
+livrable_sprint: "docs/produit/vision-produit.md"
 ---
 
 ## 1. Travail à faire

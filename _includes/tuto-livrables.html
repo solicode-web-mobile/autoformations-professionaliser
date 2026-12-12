@@ -6,8 +6,8 @@
   {% assign is_tache = true %}
 {% endif %}
 
-{% if is_atelier and page.statut_realisation == "realise" and page.livrables and page.livrables.size > 0 %}
-<div class="tuto-solution-section" id="tuto-solution-section">
+{% if is_atelier and page.livrables and page.livrables.size > 0 %}
+<div class="tuto-solution-section tuto-solution-section--atelier" id="tuto-solution-section">
   <div class="tuto-solution-toggle-wrapper">
     <button
       type="button"
@@ -25,44 +25,31 @@
   <div class="tuto-solution-container" id="tuto-solution-container" hidden>
     <div class="tuto-solution-card">
       <div class="tuto-solution-header">
-        <span class="tuto-solution-badge">💡 Solution de Référence</span>
-    
-        <h3 class="tuto-solution-title">Livrables réalisés de l'atelier</h3>
+        <span class="tuto-solution-badge">💡 Solution Formateur (solution-ua-lab)</span>
+        <h3 class="tuto-solution-title">Livrables de référence de l'atelier</h3>
       </div>
       <p class="tuto-solution-desc">
-        Vous avez terminé votre travail ou vous souhaitez confronter votre production ? Vous pouvez consulter ci-dessous les livrables de référence complets réalisés pour cet atelier :
+        Vous avez terminé votre travail ou vous souhaitez confronter votre production ? Consultez ci-dessous la solution de référence réalisée pour cet atelier :
       </p>
       <div class="tuto-solution-links">
         {% for livrable in page.livrables %}
-          {% assign path = livrable.chemin %}
-          {% if path contains "presentation-" %}
-            {% assign pres_url = path | replace: '.md', '.html' | relative_url %}
-            <a href="{{ pres_url }}" class="tuto-solution-btn tuto-solution-btn-marp" target="_blank" rel="noopener noreferrer" title="Ouvrir le diaporama interactif 16:9 en plein écran">
-              <span class="tuto-solution-icon">🖥️</span>
-              <div class="tuto-solution-text">
-                <strong>Diaporama Marp (Plein écran)</strong>
-                <small>{{ path | split: "/" | last }}</small>
-              </div>
-              {% if livrable.version %}<span class="tuto-solution-ver">v{{ livrable.version }}</span>{% endif %}
-            </a>
-          {% elsif path contains ".command.md" %}
+          {% assign path = livrable.chemin | default: livrable %}
+          {% if path contains ".command.md" %}
             <a href="{{ path | relative_url }}" class="tuto-solution-btn tuto-solution-btn-cli" target="_blank" rel="noopener noreferrer" title="Consulter le rapport d'exécution des commandes terminal">
               <span class="tuto-solution-icon">💻</span>
               <div class="tuto-solution-text">
                 <strong>Journal des commandes CLI</strong>
                 <small>{{ path | split: "/" | last }}</small>
               </div>
-              {% if livrable.version %}<span class="tuto-solution-ver">v{{ livrable.version }}</span>{% endif %}
             </a>
-          {% else %}
+          {% elsif path != "" %}
             {% assign doc_url = path | replace: '.md', '.html' | relative_url %}
             <a href="{{ doc_url }}" class="tuto-solution-btn tuto-solution-btn-doc" target="_blank" rel="noopener noreferrer" title="Consulter la fiche de restitution technique détaillée">
               <span class="tuto-solution-icon">📄</span>
               <div class="tuto-solution-text">
-                <strong>Fiche technique réalisée</strong>
+                <strong>Solution de l'atelier</strong>
                 <small>{{ path | split: "/" | last }}</small>
               </div>
-              {% if livrable.version %}<span class="tuto-solution-ver">v{{ livrable.version }}</span>{% endif %}
             </a>
           {% endif %}
         {% endfor %}
@@ -72,17 +59,29 @@
 </div>
 {% elsif is_tache %}
   {% assign target_depot = page.depot_cible %}
+  {% assign target_branch = "" %}
   {% if target_depot == nil or target_depot == "" %}
     {% for sess in site.sessions %}
-      {% if sess.uas contains page.ua and sess.depot_cible %}
-        {% assign target_depot = sess.depot_cible %}
-        {% break %}
+      {% if sess.uas contains page.ua %}
+        {% if sess.branche_imitation and site.depot_imitation_url %}
+          {% assign target_branch = sess.branche_imitation %}
+          {% assign target_depot = site.depot_imitation_url | append: "/tree/" | append: sess.branche_imitation %}
+          {% break %}
+        {% elsif sess.depot_cible %}
+          {% assign target_depot = sess.depot_cible %}
+          {% break %}
+        {% endif %}
       {% endif %}
     {% endfor %}
   {% endif %}
 
-  {% if target_depot and target_depot != "" %}
-  <div class="tuto-solution-section" id="tuto-solution-section">
+  {% assign target_link = target_depot %}
+  {% if target_depot and target_depot != "" and page.livrable_sprint and page.livrable_sprint != "" %}
+    {% assign target_link = target_depot | append: "/" | append: page.livrable_sprint %}
+  {% endif %}
+
+  {% if target_link and target_link != "" %}
+  <div class="tuto-solution-section tuto-solution-section--tache" id="tuto-solution-section">
     <div class="tuto-solution-toggle-wrapper">
       <button
         type="button"
@@ -91,8 +90,8 @@
         aria-expanded="false"
         aria-controls="tuto-solution-container"
       >
-        <span class="tuto-solution-toggle-icon">💡</span>
-        <span class="tuto-solution-toggle-text">Afficher le lien vers la solution (Projet d'imitation)</span>
+        <span class="tuto-solution-toggle-icon">📦</span>
+        <span class="tuto-solution-toggle-text">Afficher le livrable de référence du sprint (GitHub)</span>
         <span class="tuto-solution-toggle-arrow">▼</span>
       </button>
     </div>
@@ -100,18 +99,18 @@
     <div class="tuto-solution-container" id="tuto-solution-container" hidden>
       <div class="tuto-solution-card">
         <div class="tuto-solution-header">
-          <span class="tuto-solution-badge">💡 Solution de Référence</span>
-          <h3 class="tuto-solution-title">Dépôt de référence — Projet d'Imitation</h3>
+          <span class="tuto-solution-badge">📦 Livrable du Sprint — Projet d'Imitation</span>
+          <h3 class="tuto-solution-title">Résultat de référence réalisé par le formateur</h3>
         </div>
         <p class="tuto-solution-desc">
-          Vous avez terminé cette tâche sur le Blog des Lauréats ? Comparez votre travail avec la branche de référence du dépôt d'imitation :
+          Comparez votre production avec le livrable exact du dépôt d'imitation sur GitHub :
         </p>
         <div class="tuto-solution-links">
-          <a href="{{ target_depot }}" class="tuto-solution-btn tuto-solution-btn-doc" target="_blank" rel="noopener noreferrer" title="Ouvrir la branche de référence sur GitHub">
+          <a href="{{ target_link }}" class="tuto-solution-btn tuto-solution-btn-doc" target="_blank" rel="noopener noreferrer" title="Ouvrir le livrable de référence sur GitHub">
             <span class="tuto-solution-icon">🔗</span>
             <div class="tuto-solution-text">
-              <strong>Consulter la solution sur GitHub</strong>
-              <small>{{ target_depot }}</small>
+              <strong>{% if page.livrable_sprint and page.livrable_sprint != "" %}{{ page.livrable_sprint }}{% else %}Branche du sprint sur GitHub{% endif %}</strong>
+              <small>{{ target_link }}</small>
             </div>
           </a>
         </div>

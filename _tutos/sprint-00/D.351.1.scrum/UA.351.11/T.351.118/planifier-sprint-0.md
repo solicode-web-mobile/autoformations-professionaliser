@@ -12,13 +12,9 @@ ua: "UA.351.11"
 type: "tuto-tache"
 etape: 10
 nav_order: 8
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-livrables:
-  - chemin: "sprints/sprint-0.md"
-    version: "0.1.0"
+livrable_sprint: "sprints/sprint-0.md"
 ---
 
 ## 1. Travail à faire

@@ -12,13 +12,9 @@ ua: "UA.351.21"
 type: "tuto-tache"
 etape: 1
 nav_order: 1
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-livrables:
-  - chemin: "README.md"
-    version: "0.1.0"
+livrable_sprint: "README.md"
 ---
 
 ## 1. Travail à faire

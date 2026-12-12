@@ -12,13 +12,9 @@ ua: "UA.311.12"
 type: "tuto-tache"
 etape: 12
 nav_order: 3
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-livrables:
-  - chemin: "docs/conception/user-flow.md"
-    version: "0.1.0"
+livrable_sprint: "docs/conception/user-flow.md"
 ---
 
 ## 1. Travail à faire

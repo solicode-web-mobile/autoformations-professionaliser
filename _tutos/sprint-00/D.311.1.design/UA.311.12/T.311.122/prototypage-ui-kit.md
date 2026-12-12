@@ -12,8 +12,6 @@ ua: "UA.311.12"
 type: "tuto-atelier"
 etape: 11
 nav_order: 2
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
 ---
@@ -48,3 +46,6 @@ Spécifiez et assemblez l'UI Kit de composants d'interface (pour vos exemples et
 - **Fiche technique d'atelier :** `tutoriels/design/parcours-utilisateur-prototypage/prototypage-ui-kit/prototypage-ui-kit.md`.
 - **Diaporama Marp de restitution :** `tutoriels/design/parcours-utilisateur-prototypage/prototypage-ui-kit/presentation-prototypage-ui-kit.md`.
 - **Critère de succès :** L'UI Kit documente clairement les 4 composants majeurs d'accueil avec leurs classes Tailwind CSS, leur disposition adaptative et les livrables sont versionnés sur la branche `sprint0`.
+
+## 6. Glossaire
+- **À compléter :** Termes clés de l'atelier.

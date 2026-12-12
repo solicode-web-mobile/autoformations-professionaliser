@@ -12,8 +12,6 @@ ua: "UA.321.11"
 type: "tuto-atelier"
 etape: 14
 nav_order: 1
-simplified: true
-en_construction: false
 branche: "sprint0"
 ---
 
@@ -50,3 +48,6 @@ Ancrez vos exemples et illustrations sur le sujet de votre **Projet Technique in
   - [ ] Le cycle complet Route ➔ Contrôleur ➔ Vue Blade est expliqué clairement.
   - [ ] La séparation `.env` / `.env.testing` sous MySQL est justifiée.
   - [ ] Les exemples sont ancrés sur votre Projet Technique individuel.
+
+## 6. Glossaire
+- **À compléter :** Termes clés de l'atelier.

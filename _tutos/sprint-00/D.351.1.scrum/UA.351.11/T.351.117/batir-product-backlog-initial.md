@@ -12,13 +12,9 @@ ua: "UA.351.11"
 type: "tuto-tache"
 etape: 9
 nav_order: 7
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-livrables:
-  - chemin: "scrum/product-backlog.md"
-    version: "0.1.0"
+livrable_sprint: "scrum/product-backlog.md"
 ---
 
 ## 1. Prérequis

@@ -12,8 +12,6 @@ ua: "UA.331.11"
 type: "tuto-atelier"
 etape: 18
 nav_order: 1
-simplified: true
-en_construction: false
 branche: "sprint0"
 ---
 
@@ -48,3 +46,6 @@ Ancrez vos exemples sur le sujet de votre **Projet Technique individuel**.
   - [ ] La distinction Unit vs Feature est claire.
   - [ ] Le motif Arrange-Act-Assert et les assertions `assertStatus` / `assertSee` sont illustrés.
   - [ ] Les exemples sont ancrés sur votre Projet Technique individuel.
+
+## 6. Glossaire
+- **À compléter :** Termes clés de l'atelier.

@@ -12,8 +12,6 @@ ua: "UA.311.12"
 type: "tuto-atelier"
 etape: 11
 nav_order: 1
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
 ---
@@ -48,3 +46,6 @@ Modélisez le parcours utilisateur en syntaxe textuelle déclarative Mermaid (po
 - **Fiche technique d'atelier :** `tutoriels/design/parcours-utilisateur-prototypage/user-flow/user-flow.md`.
 - **Diaporama Marp de restitution :** `tutoriels/design/parcours-utilisateur-prototypage/user-flow/presentation-user-flow.md`.
 - **Critère de succès :** Le diagramme Mermaid est syntaxiquement valide, lisible, modélise clairement les choix et actions de l'utilisateur et les livrables sont versionnés sur la branche `sprint0`.
+
+## 6. Glossaire
+- **À compléter :** Termes clés de l'atelier.

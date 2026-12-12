@@ -12,8 +12,6 @@ ua: "UA.351.11"
 type: "tuto-atelier-notions"
 etape: 4
 nav_order: 3
-simplified: true
-en_construction: false
 branche: "sprint0"
 data_html: ""
 data_css: ""
@@ -21,10 +19,7 @@ data_js: ""
 data_php: ""
 sprint: "sprint1"
 livrables:
-  - chemin: "ua-lab/scrum/initiation-scrum/product-backlog/product-backlog.md"
-    version: "1.0.0"
-  - chemin: "ua-lab/scrum/initiation-scrum/product-backlog/presentation-product-backlog.md"
-    version: "1.0.0"
+  - "ua-lab/scrum/initiation-scrum/product-backlog/product-backlog.md"
 ---
 
 ## 1. Contexte & Enjeux
@@ -53,3 +48,6 @@ Vous devez concevoir et préparer une **présentation synthétique** sur l'estim
   - [ ] L'effort est chiffré en Story Points sur l'échelle de Fibonacci sans dérive vers les heures.
   - [ ] La priorisation MoSCoW est appliquée de façon réaliste pour isoler le MVP du Sprint 1.
   - [ ] Les grilles DoR et DoD sont explicitement formalisées avec des critères vérifiables.
+
+## 5. Glossaire
+- **À compléter :** Termes clés de l'atelier.

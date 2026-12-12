@@ -12,8 +12,6 @@ ua: "UA.322.21"
 type: "tuto-atelier"
 etape: 16
 nav_order: 1
-simplified: true
-en_construction: false
 branche: "sprint0"
 ---
 
@@ -47,3 +45,6 @@ Ancrez vos illustrations et exemples sur le sujet de votre **Projet Technique in
   - [ ] Les directives `x-data`, `@click` et `x-show` sont expliquées avec des exemples valides.
   - [ ] La réactivité s'exécute côté client sans rechargement de page.
   - [ ] Les exemples sont ancrés sur votre Projet Technique individuel.
+
+## 6. Glossaire
+- **À compléter :** Termes clés de l'atelier.

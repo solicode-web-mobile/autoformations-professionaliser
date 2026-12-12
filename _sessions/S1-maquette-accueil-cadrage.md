@@ -8,6 +8,7 @@ niveau: "N3"
 reference: "DMB-N3-S0"
 duree: 80
 sprint: "Sprint 0"
+branche_imitation: "s0-maquette-accueil-cadrage"
 depot_cible: "https://github.com/labs-web/projet-imiation-n3/tree/s0-maquette-accueil-cadrage"
 statut: "En cours"
 date_debut: "2026-09-07"

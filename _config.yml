@@ -13,6 +13,7 @@ production_url: https://solicode-web-mobile.github.io
 baseurl: /autoformations-professionaliser
 
 repository: solicode-web-mobile/autoformations-professionaliser
+depot_imitation_url: "https://github.com/labs-web/projet-imiation-n3"
 
 aux_links:
   "Solicode.co": https://solicode.co/

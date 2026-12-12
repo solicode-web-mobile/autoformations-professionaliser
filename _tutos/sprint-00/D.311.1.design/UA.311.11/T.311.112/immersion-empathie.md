@@ -12,8 +12,6 @@ ua: "UA.311.11"
 type: "tuto-atelier"
 etape: 6
 nav_order: 2
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
 ---
@@ -45,3 +43,6 @@ Conduisez l'immersion usagers et structurez la carte d'empathie (pour vos exempl
 - **Fiche technique d'atelier :** `tutoriels/design/design-thinking-empathie/immersion-empathie/immersion-empathie.md`.
 - **Diaporama Marp de restitution :** `tutoriels/design/design-thinking-empathie/immersion-empathie/presentation-immersion-empathie.md`.
 - **Critère de succès :** La Carte d'Empathie comporte des verbatim réalistes, les 4 quadrants sont clairement distingués, les points de douleur sont documentés et les livrables sont versionnés sur la branche `sprint0`.
+
+## 6. Glossaire
+- **À compléter :** Termes clés de l'atelier.

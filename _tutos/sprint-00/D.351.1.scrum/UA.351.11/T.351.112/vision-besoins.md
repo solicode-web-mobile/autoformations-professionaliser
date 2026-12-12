@@ -12,8 +12,6 @@ ua: "UA.351.11"
 type: "tuto-atelier-notions"
 etape: 4
 nav_order: 2
-simplified: true
-en_construction: false
 branche: "sprint0"
 data_html: ""
 data_css: ""
@@ -21,10 +19,7 @@ data_js: ""
 data_php: ""
 sprint: "sprint1"
 livrables:
-  - chemin: "ua-lab/scrum/initiation-scrum/vision-besoins/vision-besoins.md"
-    version: "1.0.0"
-  - chemin: "ua-lab/scrum/initiation-scrum/vision-besoins/presentation-vision-besoins.md"
-    version: "1.0.0"
+  - "ua-lab/scrum/initiation-scrum/vision-besoins/vision-besoins.md"
 ---
 
 ## 1. Contexte & Enjeux
@@ -54,3 +49,6 @@ Vous devez concevoir et préparer une **présentation synthétique** sur l'expre
   - [ ] Les User Stories respectent rigoureusement la syntaxe *En tant que... je veux... afin de...*.
   - [ ] Chaque User Story comporte au moins 2 critères d'acceptation concrets et vérifiables.
   - [ ] Le périmètre du MVP est nettement distingué des fonctionnalités reportées aux versions futures.
+
+## 5. Glossaire
+- **À compléter :** Termes clés de l'atelier.

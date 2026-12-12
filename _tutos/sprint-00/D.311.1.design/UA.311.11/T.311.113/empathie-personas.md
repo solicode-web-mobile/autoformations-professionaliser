@@ -12,8 +12,6 @@ ua: "UA.311.11"
 type: "tuto-atelier"
 etape: 6
 nav_order: 3
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
 ---
@@ -49,3 +47,6 @@ Modélisez la fiche Persona de votre utilisateur cible (pour vos exemples et cas
 - **Fiche technique d'atelier :** `tutoriels/design/design-thinking-empathie/empathie-personas/empathie-personas.md`.
 - **Diaporama Marp de restitution :** `tutoriels/design/design-thinking-empathie/empathie-personas/presentation-empathie-personas.md`.
 - **Critère de succès :** La fiche Persona est structurée avec rigueur, reflète fidèlement les douleurs identifiées dans la Carte d'Empathie et les livrables sont versionnés sur la branche `sprint0`.
+
+## 6. Glossaire
+- **À compléter :** Termes clés de l'atelier.

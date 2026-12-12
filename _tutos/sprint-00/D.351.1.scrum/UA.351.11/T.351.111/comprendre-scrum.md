@@ -12,8 +12,6 @@ ua: "UA.351.11"
 type: "tuto-atelier-notions"
 etape: 4
 nav_order: 1
-simplified: true
-en_construction: false
 branche: "sprint0"
 data_html: ""
 data_css: ""
@@ -21,10 +19,7 @@ data_js: ""
 data_php: ""
 sprint: "Sprint 0"
 livrables:
-  - chemin: "ua-lab/scrum/initiation-scrum/comprendre-scrum/comprendre-scrum.md"
-    version: "1.0.0"
-  - chemin: "ua-lab/scrum/initiation-scrum/comprendre-scrum/presentation-comprendre-scrum.md"
-    version: "1.0.0"
+  - "ua-lab/scrum/initiation-scrum/comprendre-scrum/comprendre-scrum.md"
 ---
 
 ## 1. Contexte & Enjeux
@@ -53,3 +48,6 @@ Vous devez concevoir et préparer une **présentation synthétique** sur les not
   - [ ] Les 4 valeurs agiles, les 3 rôles et les 5 rituels Scrum sont définis et illustrés par un exemple.
   - [ ] Le support de présentation est rédigé au format Marp (16:9) avec une mise en page fluide sans surcharge de texte.
   - [ ] La soutenance orale est préparée pour expliquer la démarche en 5 à 10 minutes.
+
+## 5. Glossaire
+- **À compléter :** Termes clés de l'atelier.

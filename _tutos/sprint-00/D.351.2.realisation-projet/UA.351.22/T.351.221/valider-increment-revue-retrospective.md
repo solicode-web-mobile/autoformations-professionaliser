@@ -12,15 +12,9 @@ ua: "UA.351.22"
 type: "tuto-tache"
 etape: 20
 nav_order: 1
-simplified: true
-en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-livrables:
-  - chemin: "sprints/pv-review-0.md"
-    version: "0.1.0"
-  - chemin: "sprints/retrospective-0.md"
-    version: "0.1.0"
+livrable_sprint: "sprints/pv-review-0.md"
 ---
 
 ## 1. Travail à faire
