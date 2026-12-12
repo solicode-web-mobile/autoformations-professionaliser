@@ -1,5 +1,5 @@
 ---
-title: "Initialisation du dépôt, cadrage et stack technique (Sprint 0)"
+title: "Préparer l'espace de travail et présenter le projet (Sprint 0)"
 layout: ua
 code: "UA.351.21"
 slug: "cadrage-initial"
@@ -8,10 +8,10 @@ ordre: 1
 competence: "C.351"
 domaine: "D.351.2"
 objectif: >
-  Initialiser le dépôt Git officiel du projet, formaliser la note de cadrage et justifier la stack technique retenue (PHP 8.5, Laravel 13, MySQL 8.0, Tailwind v4, Alpine.js) pour préparer l'engagement du Sprint 0.
+  Créer l'espace de travail du projet sur Git, rédiger un document simple pour présenter le projet et ses objectifs, et lister les outils techniques qui seront utilisés.
 description: >
-  Initialiser le dépôt Git officiel du projet, formaliser la note de cadrage et justifier la stack technique retenue (PHP 8.5, Laravel 13, MySQL 8.0, Tailwind v4, Alpine.js) pour préparer l'engagement du Sprint 0.
+  Créer l'espace de travail du projet sur Git, rédiger un document simple pour présenter le projet et ses objectifs, et lister les outils techniques qui seront utilisés.
 notions:
-  - "Organisation standard d'un dépôt d'ingénierie logicielle : Gouvernance Git, branches, .gitignore et documentation vitrine README.md."
-  - "Cadrage technique et justification d'architecture : Formalisation de la note de cadrage et choix argumenté de la stack applicative."
+  - "Organisation d'un dépôt Git de projet : Création de l'espace de travail Git, fichier .gitignore et page de présentation README.md."
+  - "Présentation d'un projet et liste des outils : Rédaction d'un document simple décrivant le projet, ses objectifs et les outils techniques utilisés."
 ---

@@ -15,13 +15,18 @@ date_debut: "2026-09-07"
 date_fin: "2026-09-18"
 
 objectif: >
-  Cadrer le produit (Note de cadrage, Vision produit, Empathie, Personas, Backlog MoSCoW), prototyper la maquette HTML interactive de la page d'accueil sous Tailwind v4 / Preline UI, installer le socle technique PHP 8.5 / Laravel 13 / MySQL 8.0 avec un Hello World interactif Alpine.js testé sous PHPUnit, et valider le jalon Go/No-Go en Sprint Review 0.
+  À la fin de cette session, vous serez capable de préparer un projet Web avec votre formateur, de dessiner la maquette de sa page d'accueil et de vérifier qu'une première page fonctionne avec une base de données et un test automatique.
 
 prerequis:
   - "Maîtrise des fondamentaux du Web (HTML5, CSS3, syntaxe Markdown, environnement local Git et VS Code)."
 
-description: >
-  Session de démarrage du projet axée sur son premier incrément visuel et technique : cadrage du dépôt Git et stack technique, initiation Scrum et Vision Produit, immersion Design Thinking et Personas, User Flow Mermaid et maquette HTML responsive sous Tailwind CSS / Preline UI, installation du socle Laravel / MySQL avec route /hello interactive Alpine.js et test Feature PHPUnit, puis clôture en Sprint Review 0 (Go/No-Go) et Rétrospective 0.
+description: |
+  Pendant cette session, vous avancez en 4 grandes étapes :
+
+  1. **Préparer le projet :** créer votre espace de travail et définir les besoins avec le formateur (Product Owner).
+  2. **Concevoir la page d'accueil :** comprendre les besoins des utilisateurs et réaliser une maquette Web responsive.
+  3. **Installer l'environnement technique :** configurer le serveur, la base de données, une première page interactive et un test automatique.
+  4. **Présenter le travail :** démontrer le résultat obtenu et préparer la suite du projet.
 
 uas:
   - "UA.351.21"
