@@ -2,6 +2,7 @@
 title: "Automatiser avec la CI/CD"
 layout: competences
 code: "C.343"
+slug: "automatisation-cicd"
 niveau: "N3"
 mission: M4
 module: "M111"

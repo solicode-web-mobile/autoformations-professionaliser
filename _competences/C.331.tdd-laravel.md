@@ -2,6 +2,7 @@
 title: "Développer selon l'approche TDD avec Laravel"
 layout: competences
 code: "C.331"
+slug: "tdd-laravel"
 niveau: "N3"
 mission: M3
 module: "M109"

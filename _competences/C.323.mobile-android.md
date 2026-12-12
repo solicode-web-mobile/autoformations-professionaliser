@@ -2,6 +2,7 @@
 title: "Développer des applications mobiles Android"
 layout: competences
 code: "C.323"
+slug: "mobile-android"
 niveau: "N3"
 mission: M2
 module: "M110"

@@ -2,6 +2,7 @@
 title: "Mener une veille technologique"
 layout: competences
 code: "C.344"
+slug: "veille-technologique"
 niveau: "N3"
 mission: M4
 module: "M112"

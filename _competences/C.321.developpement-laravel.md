@@ -2,6 +2,7 @@
 title: "Développer une application Web avec Laravel"
 layout: competences
 code: "C.321"
+slug: "developpement-laravel"
 niveau: "N3"
 mission: M2
 module: "M109"

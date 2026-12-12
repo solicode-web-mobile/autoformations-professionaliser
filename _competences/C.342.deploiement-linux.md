@@ -2,6 +2,7 @@
 title: "Déployer une application Laravel sous Linux"
 layout: competences
 code: "C.342"
+slug: "deploiement-linux"
 niveau: "N3"
 mission: M4
 module: "M111"

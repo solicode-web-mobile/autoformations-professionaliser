@@ -2,6 +2,7 @@
 title: "Concevoir des Agents IA et développer des Skills"
 layout: competences
 code: "C.325"
+slug: "agents-ia-skills"
 niveau: "N3"
 mission: M2
 module: "M109"

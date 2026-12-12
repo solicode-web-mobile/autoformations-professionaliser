@@ -2,6 +2,7 @@
 title: "Cadrer les besoins utilisateurs et modéliser le système avec UML "
 layout: competences
 code: "C.311"
+slug: "cadrage-uml"
 niveau: "N3"
 mission: M1
 module: "M106"

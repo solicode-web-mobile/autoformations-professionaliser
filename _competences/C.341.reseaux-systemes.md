@@ -2,6 +2,7 @@
 title: "Maîtriser les fondamentaux réseaux et systèmes"
 layout: competences
 code: "C.341"
+slug: "reseaux-systemes"
 niveau: "N3"
 mission: M4
 module: "M111"

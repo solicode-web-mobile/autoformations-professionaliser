@@ -2,6 +2,7 @@
 title: "Développer une API REST et une interface SPA"
 layout: competences
 code: "C.322"
+slug: "api-rest-spa"
 niveau: "N3"
 mission: M2
 module: "M109"

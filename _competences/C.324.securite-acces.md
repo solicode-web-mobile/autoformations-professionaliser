@@ -2,6 +2,7 @@
 title: "Sécuriser les accès et autorisations"
 layout: competences
 code: "C.324"
+slug: "securite-acces"
 niveau: "N3"
 mission: M2
 module: "M109"

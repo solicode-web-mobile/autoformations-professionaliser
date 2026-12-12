@@ -2,6 +2,7 @@
 title: "Concevoir l'architecture logicielle de l'application Laravel"
 layout: competences
 code: "C.312"
+slug: "architecture-laravel"
 niveau: "N3"
 mission: M1
 module: "M109"

@@ -1,7 +1,8 @@
 ---
-title: "Piloter un projet avec Scrum"
+title: "Gestion de Projet"
 layout: competences
 code: "C.351"
+slug: "gestion-de-projet"
 niveau: "N3"
 mission: M5
 module: "M107"
