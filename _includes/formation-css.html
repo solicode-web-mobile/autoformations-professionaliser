@@ -1,10 +1,10 @@
 <link rel="stylesheet" href="{{ '/core/assets/css/base.css' | relative_url }}">
 
-{% if page.layout == "mission" %}
+{% if page.layout == "mission" or page.layout == "missions" %}
   <link rel="stylesheet" href="{{ '/core/assets/css/mission.css' | relative_url }}">
-{% elsif page.layout == "competence" %}
+{% elsif page.layout == "competence" or page.layout == "competences" %}
   <link rel="stylesheet" href="{{ '/core/assets/css/competence.css' | relative_url }}">
-{% elsif page.layout == "domaine" %}
+{% elsif page.layout == "domaine" or page.layout == "domaines" %}
   <link rel="stylesheet" href="{{ '/core/assets/css/domaine.css' | relative_url }}">
 {% elsif page.layout == "ua" %}
   <link rel="stylesheet" href="{{ '/core/assets/css/ua.css' | relative_url }}">
@@ -16,6 +16,6 @@
   <link rel="stylesheet" href="{{ '/core/assets/css/prototype.css' | relative_url }}">
 {% elsif page.layout == "lab" %}
   <link rel="stylesheet" href="{{ '/core/assets/css/lab.css' | relative_url }}">
-{% elsif page.layout == "projet" %}
+{% elsif page.layout == "projet" or page.layout == "projet-fil-rouge" %}
   <link rel="stylesheet" href="{{ '/core/assets/css/projet.css' | relative_url }}">
 {% endif %}

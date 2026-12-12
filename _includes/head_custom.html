@@ -1,11 +1,11 @@
 <link rel="stylesheet" href="{{ '/core/assets/css/base.css' | relative_url }}">
 
 {% case page.layout %}
-  {% when "mission" %}
+  {% when "mission", "missions" %}
     <link rel="stylesheet" href="{{ '/core/assets/css/mission.css' | relative_url }}">
-  {% when "competence" %}
+  {% when "competence", "competences" %}
     <link rel="stylesheet" href="{{ '/core/assets/css/competence.css' | relative_url }}">
-  {% when "domaine" %}
+  {% when "domaine", "domaines" %}
     <link rel="stylesheet" href="{{ '/core/assets/css/domaine.css' | relative_url }}">
   {% when "ua" %}
     <link rel="stylesheet" href="{{ '/core/assets/css/ua.css' | relative_url }}">
@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="{{ '/core/assets/css/prototype.css' | relative_url }}">
   {% when "lab" %}
     <link rel="stylesheet" href="{{ '/core/assets/css/lab.css' | relative_url }}">
-  {% when "projet" %}
+  {% when "projet", "projet-fil-rouge" %}
     <link rel="stylesheet" href="{{ '/core/assets/css/projet.css' | relative_url }}">
 {% endcase %}
 
