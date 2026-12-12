@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Valider l'Incrément Maquette (Sprint Review 0 Go/No-Go) & Rétrospective 0"
-sous_titre: "Animer la démonstration contradictoire, prononcer l'arbitrage Go/No-Go et formaliser la rétrospective"
+title: "Présenter le Sprint 0 et faire le bilan"
+sous_titre: "Valider les livrables en Sprint Review 0 et rédiger le bilan de rétrospective"
 slug: "valider-increment-revue-retrospective"
 slug_domaine: "realisation-projet"
 slug_ua: "UA.351.22"
@@ -13,41 +13,35 @@ type: "tuto-tache"
 etape: 20
 nav_order: 1
 branche: "sprint0"
-sprint: "Sprint 0"
 livrable_sprint: "sprints/pv-review-0.md"
 ---
 
-## 1. Travail à faire
-Clôturez officiellement le Sprint 0 en animant les deux cérémonies majeures de fin de sprint :
-1. **Étape 1 — Préparer la démonstration contradictoire :** Rassemblez l'ensemble des livrables de cadrage et du socle technique du Sprint 0 (note de cadrage, stack technique, vision produit, personas, backlog initial, UI Kit, maquette de la page d'accueil et page `/hello` Laravel/Alpine.js testée sous PHPUnit).
-2. **Étape 2 — Animer la Sprint Review 0 :** Présentez la maquette interactive de la page d'accueil, le diagnostic `/hello` et les choix d'ingénierie devant le **Groupe 1** (Product Owner) et les parties prenantes. Recueillez leurs critiques, validations et retours d'ergonomie.
-3. **Étape 3 — Prononcer la décision Go/No-Go :** Procédez à l'arbitrage formel :
-   - Si les critères de la Definition of Done de cadrage sont respectés ➔ Décision **Go** autorisant le passage au Sprint 1 (Delivery applicatif).
-   - En cas d'écart bloquant ➔ Décision **No-Go** avec liste des actions correctives impératives.
-4. **Étape 4 — Rédiger le procès-verbal de revue :** Formalisez la décision et les retours dans `sprints/pv-review-0.md`.
-5. **Étape 5 — Conduire la Rétrospective du Sprint 0 :** Réunissez l'équipe de développement seule avec le Scrum Master pour analyser le fonctionnement interne du Sprint 0 :
-   - *Ce qui a bien fonctionné (forces, bonnes pratiques).*
-   - *Ce qui a posé difficulté (frictions, incompréhensions, retards).*
-   - *2 engagements fermes d'amélioration continue pour le Sprint 1.*
-6. **Étape 6 — Rédiger le compte-rendu de rétrospective :** Formalisez le bilan dans `sprints/retrospective-0.md`.
+## 1. Travail à Faire
+- Présentez vos livrables du Sprint 0 au formateur (qui joue le rôle de **Product Owner**) lors de la **Sprint Review 0** :
+  - Documents de cadrage, d'analyse et backlog (`note-cadrage.md`, `stack-technique.md`, `vision-produit.md`, `empathie.md`, `personas.md`, `product-backlog.md`).
+  - Conception visuelle (`user-flow.md`, `ui-kit.md`, `maquettes/index.html`).
+  - Socle technique (`src/` avec la route `/hello` sous Laravel/MySQL et les tests `php artisan test` au vert).
+- Notez la décision (**Go** ou **No-Go**) dans `sprints/pv-review-0.md`.
+- Faites ensuite votre bilan de **Rétrospective 0** dans `sprints/retrospective-0.md` avec au moins 2 actions concrètes pour améliorer votre travail en Sprint 1.
 
-## 2. Consignes de Réalisation
-- Créez les fichiers de clôture de sprint :
-  ```bash
-  echo "" > sprints/pv-review-0.md
-  echo "" > sprints/retrospective-0.md
-  ```
-- Renseignez `sprints/pv-review-0.md` :
-  - Date, participants, rôle de chacun.
-  - Démonstration de la maquette de la page d'accueil et du parcours utilisateur.
-  - Contrôle point par point des critères de la Definition of Done de cadrage.
-  - Décision collégiale explicite : **Go** ou **No-Go**.
-  - Signatures du Scrum Master et du Product Owner (Groupe 1).
-- Renseignez `sprints/retrospective-0.md` :
-  - Analyse réflexive de l'équipe (méthode Glad/Sad/Mad ou Keep/Drop/Start).
-  - Identification des causes racines des difficultés rencontrées.
-  - Deux engagements d'équipe actionnables et mesurables pour sécuriser le Sprint 1.
+## 2. Prérequis
+- **Base requise :** Avoir découvert les cérémonies Scrum (`UA.351.11`).
+- **Prérequis de projet :** Tous les livrables du Sprint 0 (maquette et page `/hello` testée avec PHPUnit) sont terminés sur la branche `sprint0`.
 
-## 3. Livrables attendus
-- **Fichiers de projet :** `sprints/pv-review-0.md` et `sprints/retrospective-0.md`.
-- **Critère de conformité :** La décision Go/No-Go est formellement actée et les 2 engagements de la rétrospective sont contractualisés.
+## 3. Étapes de Réalisation
+
+1. **Étape 1 — Préparer la démonstration :**
+   Vérifiez que la maquette `docs/conception/maquettes/index.html` s'ouvre bien sur ordinateur et mobile, et que `php artisan test` passe à 100 % dans `src/`.
+2. **Étape 2 — Présenter le travail et rédiger `sprints/pv-review-0.md` :**
+   Montrez vos livrables et la maquette au formateur (Product Owner). Notez ses remarques, le bilan des livrables acceptés et la décision finale (**Go** pour passer au Sprint 1, ou **No-Go** avec les corrections à faire).
+3. **Étape 3 — Faire le bilan et rédiger `sprints/retrospective-0.md` :**
+   Notez ce qui a bien fonctionné, ce qui a posé difficulté, ce que vous avez appris, et listez au moins 2 actions concrètes pour le Sprint 1.
+
+## 4. Livrables & Critères de Validation
+- **Livrables attendus :** `sprints/pv-review-0.md` et `sprints/retrospective-0.md`
+- **Résultats de référence du formateur :**
+  - [pv-review-0.md (solution-imitation-n3)](https://github.com/labs-web/solution-imitation-n3/blob/main/sprint-00/sprints/pv-review-0.md)
+  - [retrospective-0.md (solution-imitation-n3)](https://github.com/labs-web/solution-imitation-n3/blob/main/sprint-00/sprints/retrospective-0.md)
+- **Critères de validation :**
+  - La décision **Go** ou **No-Go** est écrite clairement dans `sprints/pv-review-0.md`.
+  - Le fichier `sprints/retrospective-0.md` contient au moins 2 actions concrètes pour le Sprint 1.

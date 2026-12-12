@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Découverte des tests automatisés PHPUnit sous Laravel"
-sous_titre: "Comprendre les tests Unit vs Feature, le motif Arrange-Act-Assert et php artisan test"
+title: "Découvrir PHPUnit et vérifier la configuration de test"
+sous_titre: "Comprendre les tests Unit et Feature, le modèle Arrange-Act-Assert et lancer php artisan test"
 slug: "decouverte-phpunit-assertions"
 slug_domaine: "tdd"
 slug_ua: "premiers-tests-phpunit"
@@ -9,43 +9,71 @@ permalink: /tutos/decouverte-phpunit-assertions/
 tuto_id: "T.331.111"
 version: "normal"
 ua: "UA.331.11"
-type: "tuto-atelier"
+type: "tuto-sequence"
 etape: 18
 nav_order: 1
-branche: "sprint0"
+data_code_depart: ""
+data_code_solution: ""
 ---
 
-## 1. Contexte & Enjeux
-Vérifier une page à la main dans le navigateur prend du temps et ne protège pas contre les régressions. **PHPUnit**, intégré nativement dans Laravel, permet d'automatiser la vérification des routes, des statuts HTTP et du contenu affiché.
+<script>
+  window.pageData = {
+    code_depart: {{ page.data_code_depart | jsonify }},
+    code_solution: {{ page.data_code_solution | jsonify }}
+  };
+</script>
 
-Cet atelier vous fait découvrir l'anatomie d'un test PHPUnit et la différence entre un test unitaire (`Unit`) et un test de fonctionnalité HTTP (`Feature`).
+## 1. Contexte & Objectif
+Tester une page à la main dans le navigateur prend du temps et risque d'oublier des erreurs. Avec **PHPUnit** (déjà intégré dans Laravel), nous écrivons des tests automatiques qui vérifient nos pages en quelques secondes.
 
-## 2. Ce que vous devez apprendre
-- Distinguer un test **Unit** (classe isolée) d'un test **Feature** (requête HTTP complète).
-- Structurer un test selon le motif **Arrange - Act - Assert**.
-- Utiliser les assertions HTTP de base (`assertStatus(200)`, `assertOk()`, `assertSee()`).
-- Exécuter la suite de tests avec `php artisan test` sur une base dédiée (`.env.testing`).
+## 2. Notions Essentielles
 
-## 3. Travail à faire
-Effectuez les recherches nécessaires et produisez une fiche de synthèse ainsi qu'un diaporama **Marp** expliquant le rôle de PHPUnit, le motif Arrange-Act-Assert et les principales assertions HTTP.
+### 2.1 Tests `Unit` vs Tests `Feature`
+Dans `src/tests/`, il existe deux dossiers :
+- `tests/Unit/` : teste une petite fonction ou classe isolée (sans requête HTTP ni base de données).
+- `tests/Feature/` : simule une vraie requête HTTP (ex. ouvrir `/hello`) et vérifie la réponse complète.
 
-Ancrez vos exemples sur le sujet de votre **Projet Technique individuel**.
+### 2.2 Le modèle Arrange - Act - Assert
+Chaque test suit 3 étapes claires :
+1. **Arrange (Préparer) :** préparer les données nécessaires au test.
+2. **Act (Agir) :** exécuter l'action à tester (ex. `$response = $this->get('/hello');`).
+3. **Assert (Vérifier) :** contrôler le résultat avec des assertions (`assertStatus(200)`, `assertSee('...')`).
 
-## 4. Pistes de recherche active
-- Quelle est la différence entre `tests/Unit/` et `tests/Feature/` dans Laravel ?
-- Comment Laravel sait-il qu'il doit utiliser `.env.testing` pendant `php artisan test` ?
-- Que fait l'instruction `$response = $this->get('/hello');` ?
-- Comment vérifier qu'un texte précis apparaît bien dans la réponse HTML ?
+### 2.3 La base de test `.env.testing`
+Quand vous lancez `php artisan test`, Laravel lit automatiquement `src/.env.testing` et utilise la base `blog_laureats_test`. Vos données de développement dans `blog_laureats` restent protégées.
 
-## 5. Livrables attendus & Critères de validation
-- **Livrables attendus (sur votre dépôt, sous `tutoriels/tdd/premiers-tests-phpunit/decouverte-phpunit-assertions/`) :**
-  - Fiche de synthèse Markdown (`decouverte-phpunit-assertions.md`).
-  - Diaporama Marp (`presentation-decouverte-phpunit-assertions.md`).
-  - Journal des commandes CLI (`decouverte-phpunit-assertions.command.md`) sans commandes Git.
+## 3. Pratique & Réalisation Guidée
+
+1. **Étape 1 — Vérifier `src/.env.testing` :**
+   Ouvrez `src/.env.testing` et contrôlez que `DB_DATABASE=blog_laureats_test` est bien configuré.
+
+2. **Étape 2 — Lire le test de base `src/tests/Unit/ExampleTest.php` :**
+   Vérifiez le contenu de `src/tests/Unit/ExampleTest.php` :
+
+```php
+<?php
+
+namespace Tests\Unit;
+
+use PHPUnit\Framework\TestCase;
+
+class ExampleTest extends TestCase
+{
+    public function test_that_true_is_true(): void
+    {
+        $this->assertTrue(true);
+    }
+}
+```
+
+3. **Étape 3 — Lancer les tests existants :**
+   Depuis le dossier `src/`, exécutez :
+
+```bash
+php artisan test
+```
+
+## 4. Livrable attendu
+- **Code source sous `src/` :** `src/tests/Unit/ExampleTest.php` et `src/.env.testing` vérifiés.
 - **Critères de validation :**
-  - [ ] La distinction Unit vs Feature est claire.
-  - [ ] Le motif Arrange-Act-Assert et les assertions `assertStatus` / `assertSee` sont illustrés.
-  - [ ] Les exemples sont ancrés sur votre Projet Technique individuel.
-
-## 6. Glossaire
-- **À compléter :** Termes clés de l'atelier.
+  - `php artisan test` utilise `blog_laureats_test` et passe au vert sans erreur.

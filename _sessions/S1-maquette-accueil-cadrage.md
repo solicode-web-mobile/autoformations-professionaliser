@@ -34,7 +34,6 @@ uas:
   - "UA.311.11"
   - "UA.311.12"
   - "UA.321.11"
-  - "UA.322.21"
   - "UA.331.11"
   - "UA.351.22"
 
@@ -43,6 +42,14 @@ prototype:
 
 projet_fil_rouge:
   - "Sprint 0"
+
+live_coding:
+  titre: "Épreuve Certificative : Live Coding (40 min)"
+  duree: 40
+  modalite: "Individuel, 40 minutes sans assistance (ni IA, ni internet)"
+  support: "Prototype 0 — Somme de deux variables (x et y) avec Test"
+  objectif: "Refaire en autonomie le travail de Prototype 0 : créer la route, le contrôleur, la vue Blade et le test Feature PHPUnit pour calculer et afficher la somme de deux variables `x` et `y`."
+  exclusions: "Aucune analyse préalable, aucun diagramme, aucun backlog."
 
 nav_order: 0
 ---

@@ -1,25 +1,28 @@
 ---
-title: "Projet Technique — Portfolio Développeur : Cadrage, Maquette et Live Coding Hello World"
+title: "Projet Technique — Somme de deux variables (x et y) avec Test PHPUnit"
 layout: prototype
 code: "Prototype 0"
 session: "S0"
 
 travail_a_faire: >
-  Transposer en autonomie individuelle la démarche méthodologique et technique du Sprint 0 sur votre Projet Technique personnel (**Portfolio Développeur**) :
+  Réaliser en autonomie (sans IA générative) un premier exercice complet sous Laravel et PHPUnit : calculer et afficher la **somme de deux variables `x` et `y`** avec un test automatique.
 
-  1. **Cadrage et Organisation :** Initialiser le dépôt Git personnel avec README vitrine et arborescence standard, rédiger la note de cadrage (In-Scope / Out-of-Scope) et la justification de la stack technique.
+  1. **Route et Contrôleur :** Créer une route (ex. `/somme/{x}/{y}`) reliée à un contrôleur qui calcule la somme `$x + $y` et l'envoie à une vue Blade.
 
-  2. **Analyse et Backlog :** Formaliser les fiches Personas, définir la Vision Produit et concevoir le Product Backlog initial en User Stories INVEST priorisées selon MoSCoW.
+  2. **Vue Blade :** Créer la vue Blade avec Tailwind CSS pour afficher les valeurs `x`, `y` et le résultat de la somme.
 
-  3. **Design et Maquettage :** Élaborer l'UI Kit Tailwind CSS / Preline UI, modéliser le User Flow en Mermaid et concevoir la maquette HTML responsive de la page d'accueil de votre Portfolio Développeur.
-
-  4. **Socle Laravel & Épreuve Certificative Live Coding (40 min) :** Initialiser le socle Laravel / MySQL / PHPUnit et réaliser en autonomie (40 min chrono sans assistance) la tranche verticale : route nommée `/hello`, contrôleur mince, vue Blade responsive sous Tailwind CSS avec un composant interactif Alpine.js (`x-data`, `@click`, `x-show`) et le test Feature PHPUnit associé au vert.
+  3. **Test automatique PHPUnit :** Écrire un test Feature PHPUnit qui appelle la route avec deux valeurs (ex. `/somme/3/5`) et vérifie le statut HTTP `200` et le résultat (`8`), puis exécuter `php artisan test`.
 
 livrable:
-  - "Dépôt GitHub personnel du Portfolio Développeur initialisé"
-  - "Note de cadrage et justification de la stack technique (`docs/cadrage/note-cadrage.md`, `docs/cadrage/stack-technique.md`)"
-  - "Analyse empathie et fiches Personas (`docs/analyse/empathie.md`, `docs/analyse/personas.md`)"
-  - "Vision Produit et Product Backlog MoSCoW (`docs/produit/vision-produit.md`, `scrum/product-backlog.md`)"
-  - "User Flow Mermaid, UI Kit et maquette HTML interactive (`docs/conception/user-flow.md`, `docs/conception/ui-kit.md`, `docs/conception/maquettes/index.html`)"
-  - "Socle Laravel / MySQL / Alpine.js : route `/hello`, contrôleur mince, vue Blade et test Feature PHPUnit au vert"
+  - "Route et contrôleur Laravel pour calculer la somme de `x` et `y`"
+  - "Vue Blade affichant `x`, `y` et leur somme"
+  - "Test Feature PHPUnit au vert (`php artisan test`)"
+
+live_coding:
+  titre: "Épreuve Certificative : Live Coding (40 min)"
+  duree: 40
+  modalite: "Individuel, 40 minutes sans assistance (ni IA, ni internet)"
+  support: "Prototype 0 — Somme de deux variables (x et y) avec Test"
+  objectif: "Refaire en autonomie le travail de Prototype 0 : créer la route, le contrôleur, la vue Blade et le test PHPUnit pour la somme de deux variables `x` et `y`."
+  exclusions: "Aucune analyse préalable, aucun diagramme, aucun backlog."
 ---
