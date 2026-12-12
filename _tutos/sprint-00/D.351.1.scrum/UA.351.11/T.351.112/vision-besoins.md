@@ -9,7 +9,7 @@ permalink: /tutos/vision-besoins/
 tuto_id: "T.351.112"
 version: "normal"
 ua: "UA.351.11"
-type: "tuto-atelier-notions"
+type: "tuto-atelier"
 etape: 4
 nav_order: 2
 branche: "sprint0"
@@ -19,7 +19,7 @@ data_js: ""
 data_php: ""
 sprint: "sprint1"
 livrables:
-  - "ua-lab/scrum/initiation-scrum/vision-besoins/vision-besoins.md"
+  - "solution-ua-lab/scrum/initiation-scrum/vision-besoins/vision-besoins.md"
 ---
 
 ## 1. Contexte & Enjeux
@@ -33,16 +33,15 @@ L'expression claire et partagée du besoin utilisateur est la condition fondamen
 - Délimiter le périmètre initial du produit (MVP) pour éviter la dérive des fonctionnalités.
 
 ## 3. Travail à faire
-Vous devez concevoir et préparer une **présentation synthétique** sur l'expression des besoins et la formalisation des User Stories (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
+Vous devez concevoir et rédiger une **fiche de synthèse** sur l'expression des besoins et la formalisation des User Stories (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
 1. **Rechercher et expliquer les notions fondamentales :** Définir avec vos propres mots le rôle de la Vision Produit, la technique des Personas, la structure canonique d'une User Story, l'utilité des critères d'acceptation et le principe de sélection du Minimum Viable Product (MVP).
 2. **Illustrer par un exemple concret :** Vous appuyer sur votre Projet Technique individuel pour formuler une vision produit, dresser le portrait de 2 personas distincts et rédiger 3 à 5 User Stories majeures avec leurs critères d'acceptation.
-3. **Produire vos livrables de soutenance :**
+3. **Produire votre fiche de synthèse :**
    - Rédiger votre fiche technique d'atelier synthétisant votre analyse et vos spécifications.
-   - Concevoir votre support de présentation au format Marp (16:9).
+   - Concevoir votre support de présentation au format Markdown (16:9).
 
 ## 4. Livrables attendus & Critères de validation
 - **Fiche technique d'atelier :** `tutoriels/scrum/initiation-scrum/vision-besoins/vision-besoins.md`
-- **Diaporama Marp de restitution :** `tutoriels/scrum/initiation-scrum/vision-besoins/presentation-vision-besoins.md`
 - **Critères de validation :**
   - [ ] La Vision Produit est formulée de manière claire, concise et orientée valeur utilisateur.
   - [ ] Au moins 2 Personas contrastés sont décrits avec leurs objectifs et leurs contraintes spécifiques.

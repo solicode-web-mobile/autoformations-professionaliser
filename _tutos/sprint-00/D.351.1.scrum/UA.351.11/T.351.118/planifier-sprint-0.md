@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Planifier le Sprint 0 et formaliser la feuille d'engagement d'équipe"
-sous_titre: "Contractualiser l'organisation agile avec le Product Owner et définir les engagements du Sprint 0"
+title: "Planifier le Sprint 0 et formaliser la feuille d'engagement"
+sous_titre: "Organiser le travail du Sprint 0 avec le formateur (Product Owner) et rédiger sprints/sprint-0.md"
 slug: "planifier-sprint-0"
 slug_domaine: "scrum"
 slug_ua: "UA.351.11"
@@ -13,34 +13,31 @@ type: "tuto-tache"
 etape: 10
 nav_order: 8
 branche: "sprint0"
-sprint: "Sprint 0"
 livrable_sprint: "sprints/sprint-0.md"
 ---
 
-## 1. Travail à faire
-Organisez le travail de cadrage du Sprint 0 sur le projet du *Blog des Lauréats* :
-1. **Étape 1 — Contractualiser avec le Product Owner :** Prenez contact avec les représentants du **Groupe 1** (Product Owner) pour caler les modalités de collaboration et les créneaux d'arbitrage fonctionnel.
-2. **Étape 2 — Répartir les responsabilités d'équipe :** Désignez le Scrum Master et les Développeurs au sein de votre équipe projet.
-3. **Étape 3 — Cadrer la timebox :** Enregistrez la durée indicative du sprint (10 jours ouvrés / 80 heures) ainsi que les dates de début et de fin du Sprint 0.
-4. **Étape 4 — Formaliser la Definition of Done (DoD) de cadrage :** Définissez la liste des critères d'acceptation stricts que tout livrable de cadrage doit respecter avant d'être présenté en revue de sprint.
-5. **Étape 5 — Rédiger la feuille d'engagement :** Créez le fichier `sprints/sprint-0.md` et faites-le signer par l'ensemble des membres de l'équipe et le Product Owner.
+## 1. Travail à Faire
+Planifiez le **Sprint 0** et rédigez la fiche de suivi dans `sprints/sprint-0.md` avec votre **formateur (Product Owner)** :
+- Fixer l'objectif du Sprint 0 (préparer le projet, concevoir la maquette d'accueil et installer l'environnement Laravel).
+- Lister les grandes étapes de travail du Sprint 0.
+- Définir les critères qui prouvent que le Sprint 0 est terminé (*Definition of Done*).
 
-## 2. Consignes de Réalisation
-- Créez le répertoire dédié aux cérémonies de sprint :
-  ```bash
-  mkdir sprints
-  ```
-- Créez le fichier de planification du sprint :
-  ```bash
-  echo "" > sprints/sprint-0.md
-  ```
-- Renseignez les sections obligatoires de `sprints/sprint-0.md` :
-  - Identification du projet, du sprint et de la branche Git active (`sprint0`).
-  - Composition nominative de l'équipe et rôle attribué à chaque membre.
-  - Objectif de sprint (*Sprint Goal* centré sur la maquette de la page d'accueil).
-  - Critères explicites de la Definition of Done (DoD) de cadrage.
-  - Calendrier prévisionnel des cérémonies (Daily, Sprint Review 0, Rétrospective 0).
+## 2. Prérequis
+- **Base requise :** Fonctionnement d'un Sprint Planning et rédaction d'une *Definition of Done* (`T.351.114`).
+- **Prérequis de projet :** Product Backlog initial validé dans `scrum/product-backlog.md` (`T.351.117`).
 
-## 3. Livrable attendu
-- **Fichier de projet :** `sprints/sprint-0.md`.
-- **Critère de conformité :** La feuille d'engagement est complète, signée et validée conjointement avec le Product Owner.
+## 3. Étapes de Réalisation
+
+1. **Étape 1 — Renseigner les informations générales :** Indiquez dans `sprints/sprint-0.md` le nom du projet (*Blog des Lauréats*), le titre du sprint et l'objectif principal.
+2. **Étape 2 — Détailler le travail à réaliser :** Organisez la liste des tâches du Sprint 0 en blocs simples :
+   - Préparation du projet (dépôt Git, documentation, outils techniques).
+   - Étude des utilisateurs et préparation des fonctionnalités.
+   - Conception de la maquette de la page d'accueil.
+   - Installation de l'environnement Laravel, base MySQL et premier test automatique.
+3. **Étape 3 — Définir les critères de validation (DoD) :** Listez les éléments vérifiables en fin de Sprint 0 et faites valider la fiche par le formateur (Product Owner).
+
+## 4. Livrables & Critères de Validation
+- **Livrable attendu :** `sprints/sprint-0.md`.
+- **Critères de validation :**
+  - Le document décrit clairement l'objectif, le travail à réaliser et les critères de validation du Sprint 0.
+  - La fiche est validée avec le formateur (Product Owner).

@@ -1,7 +1,7 @@
 ---
 layout: tuto
 title: "Comprendre l'approche Agile et le cadre Scrum"
-sous_titre: "Assimiler la rupture Agile vs Cascade, les 3 rôles Scrum, les 5 événements et préparer sa soutenance"
+sous_titre: "Assimiler la rupture Agile vs Cascade, les 3 rôles Scrum, les 5 événements et préparer sa fiche de synthèse"
 slug: "comprendre-scrum"
 slug_domaine: "scrum"
 slug_ua: "UA.351.11"
@@ -9,7 +9,7 @@ permalink: /tutos/comprendre-scrum/
 tuto_id: "T.351.111"
 version: "normal"
 ua: "UA.351.11"
-type: "tuto-atelier-notions"
+type: "tuto-atelier"
 etape: 4
 nav_order: 1
 branche: "sprint0"
@@ -19,7 +19,7 @@ data_js: ""
 data_php: ""
 sprint: "Sprint 0"
 livrables:
-  - "ua-lab/scrum/initiation-scrum/comprendre-scrum/comprendre-scrum.md"
+  - "solution-ua-lab/scrum/initiation-scrum/comprendre-scrum/comprendre-scrum.md"
 ---
 
 ## 1. Contexte & Enjeux
@@ -33,20 +33,19 @@ Dans le développement logiciel moderne, la gestion de projet traditionnelle en 
 - Définir la notion d'incrément logiciel opérationnel et les exigences de la Definition of Done (DoD).
 
 ## 3. Travail à faire
-Vous devez concevoir et préparer une **présentation synthétique** sur les notions fondamentales de l'Agilité et du cadre Scrum (pour vos exemples et cas pratiques, appuyez-vous sur le sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
+Vous devez concevoir et rédiger une **fiche de synthèse** sur les notions fondamentales de l'Agilité et du cadre Scrum (pour vos exemples et cas pratiques, appuyez-vous sur le sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
 1. **Rechercher et expliquer les notions fondamentales :** Définir avec vos propres mots la rupture avec le cycle en V, les 4 valeurs agiles, les 3 piliers, les 3 rôles et les 5 événements Scrum.
 2. **Illustrer par un exemple concret :** Vous appuyer sur votre Projet Technique individuel pour illustrer comment l'équipe Scrum s'organise et comment un premier sprint livre un incrément visible.
-3. **Produire vos livrables de soutenance :**
+3. **Produire votre fiche de synthèse :**
    - Rédiger votre fiche technique d'atelier synthétisant vos explications et votre exemple.
-   - Concevoir votre support de présentation au format Marp (16:9).
+   - Concevoir votre support de présentation au format Markdown (16:9).
 
 ## 4. Livrables attendus & Critères de validation
 - **Fiche technique d'atelier :** `tutoriels/scrum/initiation-scrum/comprendre-scrum/comprendre-scrum.md`
-- **Diaporama Marp de restitution :** `tutoriels/scrum/initiation-scrum/comprendre-scrum/presentation-comprendre-scrum.md`
 - **Critères de validation :**
   - [ ] La rupture entre cycle en V et démarche agile est expliquée avec des arguments clairs.
   - [ ] Les 4 valeurs agiles, les 3 rôles et les 5 rituels Scrum sont définis et illustrés par un exemple.
-  - [ ] Le support de présentation est rédigé au format Marp (16:9) avec une mise en page fluide sans surcharge de texte.
+  - [ ] Le support de présentation est rédigé au format Markdown (16:9) avec une mise en page fluide sans surcharge de texte.
   - [ ] La soutenance orale est préparée pour expliquer la démarche en 5 à 10 minutes.
 
 ## 5. Glossaire

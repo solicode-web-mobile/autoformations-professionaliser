@@ -9,7 +9,7 @@ permalink: /tutos/revue-retrospective/
 tuto_id: "T.351.115"
 version: "normal"
 ua: "UA.351.11"
-type: "tuto-atelier-notions"
+type: "tuto-atelier"
 etape: 4
 nav_order: 5
 branche: "sprint0"
@@ -19,7 +19,7 @@ data_js: ""
 data_php: ""
 sprint: "sprint1"
 livrables:
-  - "ua-lab/scrum/initiation-scrum/revue-retrospective/revue-retrospective.md"
+  - "solution-ua-lab/scrum/initiation-scrum/revue-retrospective/revue-retrospective.md"
 ---
 
 ## 1. Contexte & Enjeux
@@ -33,16 +33,15 @@ La fin d'un Sprint ne se limite pas à valider du code sur GitHub. Elle articule
 - Élaborer un plan de 2 à 3 actions d'amélioration concrètes, mesurables et directement applicables.
 
 ## 3. Travail à faire
-Vous devez concevoir et préparer une **présentation synthétique** sur la clôture d'un Sprint agile (Revue et Rétrospective) (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
+Vous devez concevoir et rédiger une **fiche de synthèse** sur la clôture d'un Sprint agile (Revue et Rétrospective) (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
 1. **Rechercher et expliquer les notions fondamentales :** Définir avec vos propres mots la distinction fondamentale entre la Sprint Review (axée produit) et la Sprint Retrospective (axée équipe), les principes d'une démonstration live sans slides passives, les modalités de recueil de feedback, et la structure d'une rétrospective d'équipe efficace.
 2. **Illustrer par un exemple concret :** Vous appuyer sur votre Projet Technique individuel pour simuler la démonstration en direct de votre incrément, lister les retours obtenus d'un utilisateur externe, et formaliser le bilan de votre rétrospective avec 3 actions d'amélioration prioritaires pour le Sprint 2.
-3. **Produire vos livrables de soutenance :**
+3. **Produire votre fiche de synthèse :**
    - Rédiger votre fiche technique d'atelier synthétisant votre revue et votre plan d'actions.
-   - Concevoir votre support de présentation au format Marp (16:9).
+   - Concevoir votre support de présentation au format Markdown (16:9).
 
 ## 4. Livrables attendus & Critères de validation
 - **Fiche technique d'atelier :** `tutoriels/scrum/initiation-scrum/revue-retrospective/revue-retrospective.md`
-- **Diaporama Marp de restitution :** `tutoriels/scrum/initiation-scrum/revue-retrospective/presentation-revue-retrospective.md`
 - **Critères de validation :**
   - [ ] La démonstration en direct de l'incrément s'appuie sur des scénarios d'usage réels et vérifie la DoD.
   - [ ] Les feedbacks collectés sont documentés et traduits en ajustements du carnet de produit.

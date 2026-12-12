@@ -9,7 +9,7 @@ permalink: /tutos/sprint-planning-execution/
 tuto_id: "T.351.114"
 version: "normal"
 ua: "UA.351.11"
-type: "tuto-atelier-notions"
+type: "tuto-atelier"
 etape: 4
 nav_order: 4
 branche: "sprint0"
@@ -19,7 +19,7 @@ data_js: ""
 data_php: ""
 sprint: "sprint1"
 livrables:
-  - "ua-lab/scrum/initiation-scrum/sprint-planning-execution/sprint-planning-execution.md"
+  - "solution-ua-lab/scrum/initiation-scrum/sprint-planning-execution/sprint-planning-execution.md"
 ---
 
 ## 1. Contexte & Enjeux
@@ -33,16 +33,15 @@ Le passage de la théorie à la production commence véritablement lors du Sprin
 - Conduire un Daily Scrum efficace de 15 minutes pour identifier et éliminer les blocages.
 
 ## 3. Travail à faire
-Vous devez concevoir et préparer une **présentation synthétique** sur la planification opérationnelle et le pilotage quotidien d'un Sprint (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
+Vous devez concevoir et rédiger une **fiche de synthèse** sur la planification opérationnelle et le pilotage quotidien d'un Sprint (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
 1. **Rechercher et expliquer les notions fondamentales :** Définir avec vos propres mots le rôle du Sprint Goal, la règle d'or du découpage en micro-tâches techniques courtes, le fonctionnement d'un tableau Kanban (colonnes de flux, limitation du travail en cours WIP), et les 3 questions rituelles du Daily Scrum.
 2. **Illustrer par un exemple concret :** Vous appuyer sur votre Projet Technique individuel pour définir un Sprint Goal, sélectionner vos User Stories, décomposer chaque story en 2 à 4 micro-tâches techniques chiffrées en heures, et simuler la levée d'un obstacle technique lors d'un Daily Scrum.
-3. **Produire vos livrables de soutenance :**
+3. **Produire votre fiche de synthèse :**
    - Rédiger votre fiche technique d'atelier synthétisant votre plan de sprint et votre organisation.
-   - Concevoir votre support de présentation au format Marp (16:9).
+   - Concevoir votre support de présentation au format Markdown (16:9).
 
 ## 4. Livrables attendus & Critères de validation
 - **Fiche technique d'atelier :** `tutoriels/scrum/initiation-scrum/sprint-planning-execution/sprint-planning-execution.md`
-- **Diaporama Marp de restitution :** `tutoriels/scrum/initiation-scrum/sprint-planning-execution/presentation-sprint-planning-execution.md`
 - **Critères de validation :**
   - [ ] Le Sprint Goal est formulé de manière claire, concise et orientée valeur.
   - [ ] Le Sprint Backlog est découpé en micro-tâches techniques courtes (1 à 3h chacune).

@@ -183,7 +183,7 @@ just_the_docs:
 
 defaults:
   - scope:
-      path: "ua-lab"
+      path: "solution-ua-lab"
     values:
       nav_exclude: true
 

@@ -13,32 +13,31 @@ type: "tuto-tache"
 etape: 5
 nav_order: 6
 branche: "sprint0"
-sprint: "Sprint 0"
 livrable_sprint: "docs/produit/vision-produit.md"
 ---
 
-## 1. Travail à faire
-Définissez la Vision Produit (*Product Goal*) du *Blog des Lauréats* en atelier contradictoire avec le **Groupe 1** (Product Owner) :
-1. **Étape 1 — Identifier le problème de fond :** Constatez le manque de visibilité des parcours de réussite des diplômés de l'EFP et le besoin d'inspiration des apprenants actuels.
-2. **Étape 2 — Définir la cible et la promesse de valeur :** Précisez pour qui la plateforme est conçue et en quoi elle apporte une réponse concrète.
-3. **Étape 3 — Rédiger l'Elevator Pitch standard :** Utilisez le canevas canonique de Geoffrey Moore :
-   - *Pour [public cible], qui [besoin ou opportunité], le [nom du produit] est un [catégorie de produit] qui [bénéfice clé]. Contrairement à [alternative], notre produit [différenciation majeure].*
-4. **Étape 4 — Formaliser le Product Goal :** Définissez l'objectif long terme du produit qui servira de cible directrice pour l'ensemble des Sprints de l'équipe.
-5. **Étape 5 — Rédiger le document officiel :** Enregistrez la formalisation dans `docs/produit/vision-produit.md`.
+## 1. Travail à Faire
+Formalisez la Vision Produit (*Product Goal*) du *Blog des Lauréats* dans `docs/produit/vision-produit.md` avec votre **formateur (Product Owner)** :
+- Résumer pour qui le site est créé et quel problème il résout (*Point of View*).
+- Rédiger l'énoncé de Vision Produit (*Pour… Qui veulent… Le produit… Ce qu'il apporte…*).
+- Lister les piliers principaux et quelques objectifs chiffrés simples.
 
-## 2. Consignes de Réalisation
-- Créez le dossier et le fichier de la vision produit :
-  ```bash
-  mkdir docs/produit
-  echo "" > docs/produit/vision-produit.md
-  ```
-- Renseignez les sections de `docs/produit/vision-produit.md` :
-  - **1. Énoncé de la Vision Produit :** Résumé clair en une phrase percutante.
-  - **2. Canevas de l'Elevator Pitch :** Déclinaison complète selon la formule Moore.
-  - **3. Le Product Goal officiel Scrum :** Cible stratégique mesurable guidant les évolutions du Product Backlog.
-  - **4. Critères de Réussite Produit :** Taux de lecture, engagement des lauréats auteurs et qualité des retours d'expérience partagés.
-  - **5. Validation formelle :** Signature conjointe de l'équipe et du Product Owner (Groupe 1).
+## 2. Prérequis
+- **Base requise :** Comprendre ce qu'est une Vision Produit (*Product Goal*) (`T.351.112`).
+- **Prérequis de projet :** Note de cadrage validée dans `docs/cadrage/note-cadrage.md` (`T.351.212`).
 
-## 3. Livrable attendu
-- **Fichier de projet :** `docs/produit/vision-produit.md`.
-- **Critère de conformité :** La Vision Produit et le Product Goal sont clairs, motivants et approuvés par le Product Owner.
+## 3. Étapes de Réalisation
+
+1. **Étape 1 — Valider le besoin avec le formateur (Product Owner) :** Identifiez les trois profils cibles (apprenants, lauréats diplômés, équipe pédagogique) et le problème à résoudre.
+2. **Étape 2 — Rédiger `docs/produit/vision-produit.md` :** Structurez le document en 4 parties courtes :
+   - **1. Point de Vue (POV) :** qui sont les utilisateurs, quel est leur besoin et le problème actuel.
+   - **2. Vision Produit (Product Goal) :** énoncé court de la valeur apportée par le *Blog des Lauréats*.
+   - **3. Piliers du Projet :** partage d'expérience, profils auteurs, qualité éditoriale (`brouillon`, `en attente`, `publié`, `archivé`), simplicité.
+   - **4. Objectifs chiffrés :** nombre d'articles et de lauréats ciblés, temps de chargement rapide.
+3. **Étape 3 — Faire valider par le formateur :** Relisez l'énoncé avec le formateur (Product Owner) pour confirmer le *Product Goal*.
+
+## 4. Livrables & Critères de Validation
+- **Livrable attendu :** `docs/produit/vision-produit.md`.
+- **Critères de validation :**
+  - Le fichier présente le POV, le Product Goal, les piliers et les objectifs chiffrés en français simple.
+  - La Vision Produit est cohérente avec la note de cadrage (`docs/cadrage/note-cadrage.md`).

@@ -9,7 +9,7 @@ permalink: /tutos/product-backlog/
 tuto_id: "T.351.113"
 version: "normal"
 ua: "UA.351.11"
-type: "tuto-atelier-notions"
+type: "tuto-atelier"
 etape: 4
 nav_order: 3
 branche: "sprint0"
@@ -19,7 +19,7 @@ data_js: ""
 data_php: ""
 sprint: "sprint1"
 livrables:
-  - "ua-lab/scrum/initiation-scrum/product-backlog/product-backlog.md"
+  - "solution-ua-lab/scrum/initiation-scrum/product-backlog/product-backlog.md"
 ---
 
 ## 1. Contexte & Enjeux
@@ -33,16 +33,15 @@ Une fois les besoins recueillis et formulés en User Stories, l'équipe ne peut 
 - Établir la Definition of Done (DoD) pour garantir un standard de qualité strict et non négociable.
 
 ## 3. Travail à faire
-Vous devez concevoir et préparer une **présentation synthétique** sur l'estimation et l'ordonnancement du Product Backlog (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
+Vous devez concevoir et rédiger une **fiche de synthèse** sur l'estimation et l'ordonnancement du Product Backlog (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
 1. **Rechercher et expliquer les notions fondamentales :** Définir avec vos propres mots le rôle du Product Backlog, les principes de l'estimation en Story Points vs les heures fermes, l'utilisation de la suite de Fibonacci, la méthode MoSCoW, ainsi que la différence essentielle entre la DoR et la DoD.
 2. **Illustrer par un exemple concret :** Vous appuyer sur votre Projet Technique individuel pour chiffrer en Story Points au moins 5 User Stories, les ordonner selon MoSCoW, et rédiger votre grille de DoR et DoD.
-3. **Produire vos livrables de soutenance :**
+3. **Produire votre fiche de synthèse :**
    - Rédiger votre fiche technique d'atelier synthétisant vos estimations et vos contrats qualité.
-   - Concevoir votre support de présentation au format Marp (16:9).
+   - Concevoir votre support de présentation au format Markdown (16:9).
 
 ## 4. Livrables attendus & Critères de validation
 - **Fiche technique d'atelier :** `tutoriels/scrum/initiation-scrum/product-backlog/product-backlog.md`
-- **Diaporama Marp de restitution :** `tutoriels/scrum/initiation-scrum/product-backlog/presentation-product-backlog.md`
 - **Critères de validation :**
   - [ ] Le Product Backlog recense toutes les stories avec leur valeur métier et leur estimation.
   - [ ] L'effort est chiffré en Story Points sur l'échelle de Fibonacci sans dérive vers les heures.
