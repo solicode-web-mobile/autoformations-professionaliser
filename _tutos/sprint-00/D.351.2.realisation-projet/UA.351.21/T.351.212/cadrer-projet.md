@@ -9,7 +9,6 @@ permalink: "/tutos/cadrer-projet/"
 tuto_id: "T.351.212"
 version: "normal"
 ua: "UA.351.21"
-maturite: "projet"
 type: "tuto-tache"
 etape: 2
 nav_order: 2
@@ -17,7 +16,6 @@ simplified: true
 en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-statut_realisation: "a_realiser"
 livrables:
   - chemin: "docs/cadrage/note-cadrage.md"
     version: "0.1.0"

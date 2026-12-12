@@ -9,14 +9,12 @@ permalink: /tutos/decouverte-alpinejs/
 tuto_id: "T.322.211"
 version: "normal"
 ua: "UA.322.21"
-maturite: "lab"
 type: "tuto-atelier"
 etape: 16
 nav_order: 1
 simplified: true
 en_construction: false
 branche: "sprint0"
-statut_realisation: "a_realiser"
 ---
 
 ## 1. Contexte & Enjeux

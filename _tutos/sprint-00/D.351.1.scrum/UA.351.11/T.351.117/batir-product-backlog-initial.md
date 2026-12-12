@@ -9,7 +9,6 @@ permalink: "/tutos/batir-product-backlog-initial/"
 tuto_id: "T.351.117"
 version: "normal"
 ua: "UA.351.11"
-maturite: "projet"
 type: "tuto-tache"
 etape: 9
 nav_order: 7
@@ -17,7 +16,6 @@ simplified: true
 en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-statut_realisation: "a_realiser"
 livrables:
   - chemin: "scrum/product-backlog.md"
     version: "0.1.0"

@@ -20,7 +20,6 @@ data_css: ""
 data_js: ""
 data_php: ""
 sprint: "Sprint 0"
-statut_realisation: "realise"
 livrables:
   - chemin: "ua-lab/scrum/initiation-scrum/comprendre-scrum/comprendre-scrum.md"
     version: "1.0.0"

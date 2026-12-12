@@ -9,14 +9,12 @@ permalink: /tutos/decouverte-phpunit-assertions/
 tuto_id: "T.331.111"
 version: "normal"
 ua: "UA.331.11"
-maturite: "lab"
 type: "tuto-atelier"
 etape: 18
 nav_order: 1
 simplified: true
 en_construction: false
 branche: "sprint0"
-statut_realisation: "a_realiser"
 ---
 
 ## 1. Contexte & Enjeux

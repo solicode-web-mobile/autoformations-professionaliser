@@ -9,14 +9,12 @@ permalink: /tutos/test-feature-hello-world/
 tuto_id: "T.331.112"
 version: "normal"
 ua: "UA.331.11"
-maturite: "projet"
 type: "tuto-tache"
 etape: 19
 nav_order: 2
 simplified: true
 en_construction: false
 branche: "sprint0"
-statut_realisation: "a_realiser"
 ---
 
 ## 1. Prérequis

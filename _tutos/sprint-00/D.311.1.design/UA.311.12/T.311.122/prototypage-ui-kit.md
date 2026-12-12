@@ -16,7 +16,6 @@ simplified: true
 en_construction: false
 branche: "sprint0"
 sprint: "Sprint 0"
-statut_realisation: "a_realiser"
 ---
 
 ## 1. Contexte & Enjeux

@@ -9,14 +9,12 @@ permalink: /tutos/composant-interactif-hello-world/
 tuto_id: "T.322.212"
 version: "normal"
 ua: "UA.322.21"
-maturite: "projet"
 type: "tuto-tache"
 etape: 17
 nav_order: 2
 simplified: true
 en_construction: false
 branche: "sprint0"
-statut_realisation: "a_realiser"
 ---
 
 ## 1. Prérequis

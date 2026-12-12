@@ -9,14 +9,12 @@ permalink: /tutos/routage-fondamentaux/
 tuto_id: "T.321.111"
 version: "normal"
 ua: "UA.321.11"
-maturite: "lab"
 type: "tuto-atelier"
 etape: 14
 nav_order: 1
 simplified: true
 en_construction: false
 branche: "sprint0"
-statut_realisation: "a_realiser"
 ---
 
 ## 1. Contexte & Enjeux

@@ -9,14 +9,12 @@ permalink: /tutos/pratique-route-et-page-accueil/
 tuto_id: "T.321.112"
 version: "normal"
 ua: "UA.321.11"
-maturite: "projet"
 type: "tuto-tache"
 etape: 15
 nav_order: 2
 simplified: true
 en_construction: false
 branche: "sprint0"
-statut_realisation: "a_realiser"
 ---
 
 ## 1. Prérequis

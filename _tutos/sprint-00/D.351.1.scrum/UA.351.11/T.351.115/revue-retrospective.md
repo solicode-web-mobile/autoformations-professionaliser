@@ -20,7 +20,6 @@ data_css: ""
 data_js: ""
 data_php: ""
 sprint: "sprint1"
-statut_realisation: "realise"
 livrables:
   - chemin: "ua-lab/scrum/initiation-scrum/revue-retrospective/revue-retrospective.md"
     version: "1.0.0"
