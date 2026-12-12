@@ -13,7 +13,7 @@
         "Gemfile": true,
         "autoformations-web.code-workspace": true,
         ".jekyll-cache": true,
-        "_site": true,
+        "_site": true
     },
     "hide-files.files": [],
     "folder-color.pathColors": [
