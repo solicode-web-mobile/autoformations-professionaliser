@@ -188,7 +188,9 @@ defaults:
 
 exclude:
   - data-n3/
+  - data-realisation-n3
   - data-projets/
   - .agents/
   - .base-agents/
   - core/README.md
+  - README.ia.md
