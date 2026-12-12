@@ -192,7 +192,9 @@ exclude:
   - data-solution-n3/
   - data-realisation-n3
   - data-projets/
+  - consultation-yml
   - .agents/
   - .base-agents/
   - core/README.md
   - README.ia.md
+  - consultation-yml/
