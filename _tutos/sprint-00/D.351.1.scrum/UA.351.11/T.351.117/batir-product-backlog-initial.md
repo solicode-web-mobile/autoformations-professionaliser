@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Bâtir le Product Backlog initial du Blog"
-sous_titre: "Structurer et ordonner les User Stories INVEST selon la méthode MoSCoW"
+title: "Créer le Product Backlog initial du Blog"
+sous_titre: "Regrouper les besoins en Epics et ordonner les User Stories INVEST selon MoSCoW"
 slug: "batir-product-backlog-initial"
 slug_domaine: "scrum"
 slug_ua: "UA.351.11"
@@ -38,7 +38,7 @@ Construisez le **Product Backlog initial** du *Blog des Lauréats* dans `scrum/p
    - `US-05` : Rédiger et modifier un article avec des tags.
    - `US-06` : Gérer le cycle de validation d'un article (`brouillon -> en attente -> publié -> archivé`).
    - `US-07` : Rechercher et filtrer sans recharger la page.
-   - `US-08` : Modérer les articles et gérer les rôles avec les permissions natives Laravel (Policies, Gates, rôles).
+   - `US-08` : Modérer les articles et gérer les rôles et permissions du site.
 3. **Étape 3 — Compléter (*Should Have* / *Could Have*) et estimer :** Ajoutez les fonctionnalités secondaires (`US-09` à `US-12` : annuaire des lauréats, temps de lecture, API JSON Sanctum, partage) et attribuez les Story Points.
 4. **Étape 4 — Valider l'ordre avec le formateur :** Confirmez la priorité des User Stories *Must Have* pour les prochains sprints.
 

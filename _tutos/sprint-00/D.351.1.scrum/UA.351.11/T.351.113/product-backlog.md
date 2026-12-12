@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Créer, estimer et ordonner le Product Backlog"
-sous_titre: "Estimer l'effort en Story Points, appliquer la méthode MoSCoW et contractualiser la DoR et la DoD"
+title: "Découvrir le Product Backlog, l'estimation et MoSCoW"
+sous_titre: "Comprendre les Epics, l'estimation en Story Points et la priorisation MoSCoW"
 slug: "product-backlog"
 slug_domaine: "scrum"
 slug_ua: "UA.351.11"
@@ -13,40 +13,32 @@ type: "tuto-atelier"
 etape: 4
 nav_order: 3
 branche: "sprint0"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
-sprint: "sprint1"
 livrables:
   - "solution-ua-lab/scrum/initiation-scrum/product-backlog/product-backlog.md"
 ---
 
 ## 1. Contexte & Enjeux
-Une fois les besoins recueillis et formulés en User Stories, l'équipe ne peut pas tout développer en même temps. Elle doit organiser son carnet de produit (Product Backlog), évaluer l'effort de chaque fonctionnalité et prioriser selon la valeur ajoutée réelle. Cet atelier enseigne les techniques d'estimation relative en Story Points avec la suite de Fibonacci, la méthode de priorisation MoSCoW, ainsi que la contractualisation de la *Definition of Ready* (DoR) et de la *Definition of Done* (DoD).
+Quand un projet contient plusieurs besoins, il faut les regrouper par thèmes (**Epics**), estimer leur difficulté et décider ce qui est prioritaire (**MoSCoW**).
 
 ## 2. Ce que vous devez apprendre
-- Structurer et ordonner un Product Backlog sous la responsabilité du Product Owner.
-- Évaluer l'effort relatif en Story Points à l'aide de la suite de Fibonacci (1, 2, 3, 5, 8).
-- Appliquer la méthode de priorisation MoSCoW (Must, Should, Could, Won't) pour dégager le MVP.
-- Formaliser la Definition of Ready (DoR) pour valider la maturité d'une story avant engagement.
-- Établir la Definition of Done (DoD) pour garantir un standard de qualité strict et non négociable.
+- Regrouper les User Stories par grands thèmes (**Epics**).
+- Organiser un **Product Backlog** ordonné par valeur métier.
+- Estimer l'effort relatif en **Story Points** avec la suite de Fibonacci (`1, 2, 3, 5, 8`).
+- Classer les fonctionnalités selon la méthode **MoSCoW** (*Must, Should, Could, Won't*).
 
 ## 3. Travail à faire
-Vous devez concevoir et rédiger une **fiche de synthèse** sur l'estimation et l'ordonnancement du Product Backlog (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
-1. **Rechercher et expliquer les notions fondamentales :** Définir avec vos propres mots le rôle du Product Backlog, les principes de l'estimation en Story Points vs les heures fermes, l'utilisation de la suite de Fibonacci, la méthode MoSCoW, ainsi que la différence essentielle entre la DoR et la DoD.
-2. **Illustrer par un exemple concret :** Vous appuyer sur votre Projet Technique individuel pour chiffrer en Story Points au moins 5 User Stories, les ordonner selon MoSCoW, et rédiger votre grille de DoR et DoD.
-3. **Produire votre fiche de synthèse :**
-   - Rédiger votre fiche technique d'atelier synthétisant vos estimations et vos contrats qualité.
-   - Concevoir votre support de présentation au format Markdown (16:9).
+Rédigez une **fiche de synthèse simple** en appliquant vos exemples à votre **Projet Technique individuel** (la solution ci-dessous utilise **TodoList**) :
+1. Expliquez ce qu'est un Epic, le Product Backlog, les Story Points et MoSCoW.
+2. Regroupez 4 User Stories de votre Projet Technique dans un Epic, estimez-les et classez-les avec MoSCoW.
 
 ## 4. Livrables attendus & Critères de validation
-- **Fiche technique d'atelier :** `tutoriels/scrum/initiation-scrum/product-backlog/product-backlog.md`
+- **Livrable apprenant :** `tutoriels/scrum/initiation-scrum/decouvrir-product-backlog/decouvrir-product-backlog.md`
 - **Critères de validation :**
-  - [ ] Le Product Backlog recense toutes les stories avec leur valeur métier et leur estimation.
-  - [ ] L'effort est chiffré en Story Points sur l'échelle de Fibonacci sans dérive vers les heures.
-  - [ ] La priorisation MoSCoW est appliquée de façon réaliste pour isoler le MVP du Sprint 1.
-  - [ ] Les grilles DoR et DoD sont explicitement formalisées avec des critères vérifiables.
+  - Les notions d'Epic, de Story Points et de MoSCoW sont expliquées clairement.
+  - Les exemples sont estimés et classés par priorité.
 
 ## 5. Glossaire
-- **À compléter :** Termes clés de l'atelier.
+- **Epic :** grand thème qui regroupe plusieurs User Stories liées.
+- **Product Backlog :** liste ordonnée des besoins à réaliser.
+- **Story Points :** mesure simple de la taille ou de la difficulté d'une User Story.
+- **MoSCoW :** méthode pour classer ce qui est indispensable (*Must*) ou secondaire.

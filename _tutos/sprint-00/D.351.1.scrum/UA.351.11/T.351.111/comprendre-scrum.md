@@ -1,7 +1,7 @@
 ---
 layout: tuto
 title: "Comprendre l'approche Agile et le cadre Scrum"
-sous_titre: "Assimiler la rupture Agile vs Cascade, les 3 rôles Scrum, les 5 événements et préparer sa fiche de synthèse"
+sous_titre: "Découvrir la différence entre Cycle en V et Agile, les 3 rôles et les 5 événements Scrum"
 slug: "comprendre-scrum"
 slug_domaine: "scrum"
 slug_ua: "UA.351.11"
@@ -13,40 +13,31 @@ type: "tuto-atelier"
 etape: 4
 nav_order: 1
 branche: "sprint0"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
-sprint: "Sprint 0"
 livrables:
   - "solution-ua-lab/scrum/initiation-scrum/comprendre-scrum/comprendre-scrum.md"
 ---
 
 ## 1. Contexte & Enjeux
-Dans le développement logiciel moderne, la gestion de projet traditionnelle en cascade (cycle en V) montre rapidement ses limites face à l'évolution constante des besoins utilisateurs. Cet atelier d'initiation pose les fondations du cadre Scrum pour piloter un projet Web : ses 3 piliers empiriques, ses 3 rôles clés et ses 5 événements réguliers.
+Avant de coder un projet Web, il faut savoir comment organiser le travail étape par étape. Cet atelier présente les bases simples de l'approche **Agile** et du cadre **Scrum**.
 
 ## 2. Ce que vous devez apprendre
-- Identifier la rupture majeure entre le cycle en V et l'approche itérative Agile.
-- Maîtriser les 4 valeurs du Manifeste Agile et les 3 piliers empiriques de Scrum (Transparence, Inspection, Adaptation).
-- Cartographier avec précision les responsabilités des 3 rôles Scrum (Product Owner, Scrum Master, Développeurs).
-- Comprendre l'articulation des 5 événements Scrum au sein d'un Sprint régulier.
-- Définir la notion d'incrément logiciel opérationnel et les exigences de la Definition of Done (DoD).
+- La différence entre la méthode traditionnelle (Cycle en V) et l'approche **Agile**.
+- Les 3 piliers de Scrum (Transparence, Inspection, Adaptation).
+- Les 3 rôles Scrum (**Product Owner**, **Scrum Master**, **Développeur**).
+- Les 5 événements d'un Sprint (Sprint, Sprint Planning, Daily, Review, Retrospective).
 
 ## 3. Travail à faire
-Vous devez concevoir et rédiger une **fiche de synthèse** sur les notions fondamentales de l'Agilité et du cadre Scrum (pour vos exemples et cas pratiques, appuyez-vous sur le sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
-1. **Rechercher et expliquer les notions fondamentales :** Définir avec vos propres mots la rupture avec le cycle en V, les 4 valeurs agiles, les 3 piliers, les 3 rôles et les 5 événements Scrum.
-2. **Illustrer par un exemple concret :** Vous appuyer sur votre Projet Technique individuel pour illustrer comment l'équipe Scrum s'organise et comment un premier sprint livre un incrément visible.
-3. **Produire votre fiche de synthèse :**
-   - Rédiger votre fiche technique d'atelier synthétisant vos explications et votre exemple.
-   - Concevoir votre support de présentation au format Markdown (16:9).
+Rédigez une **fiche de synthèse simple** sur l'Agilité et Scrum en appliquant vos exemples à votre **Projet Technique individuel** (la solution de référence ci-dessous illustre le cas **TodoList**) :
+1. Expliquez avec vos mots le passage du Cycle en V à Scrum, les 3 rôles et les 5 événements.
+2. Donnez un exemple concret tiré de votre Projet Technique individuel.
 
 ## 4. Livrables attendus & Critères de validation
-- **Fiche technique d'atelier :** `tutoriels/scrum/initiation-scrum/comprendre-scrum/comprendre-scrum.md`
+- **Livrable apprenant :** `tutoriels/scrum/initiation-scrum/comprendre-scrum/comprendre-scrum.md`
 - **Critères de validation :**
-  - [ ] La rupture entre cycle en V et démarche agile est expliquée avec des arguments clairs.
-  - [ ] Les 4 valeurs agiles, les 3 rôles et les 5 rituels Scrum sont définis et illustrés par un exemple.
-  - [ ] Le support de présentation est rédigé au format Markdown (16:9) avec une mise en page fluide sans surcharge de texte.
-  - [ ] La soutenance orale est préparée pour expliquer la démarche en 5 à 10 minutes.
+  - Les 3 rôles et les 5 événements Scrum sont expliqués simplement.
+  - Un exemple concret sur votre Projet Technique est présent.
 
 ## 5. Glossaire
-- **À compléter :** Termes clés de l'atelier.
+- **Sprint :** période courte de travail donnant un résultat utilisable.
+- **Product Owner :** personne qui définit les besoins et les priorités (rôle du formateur).
+- **Definition of Done (DoD) :** liste des critères pour valider qu'une tâche est terminée.

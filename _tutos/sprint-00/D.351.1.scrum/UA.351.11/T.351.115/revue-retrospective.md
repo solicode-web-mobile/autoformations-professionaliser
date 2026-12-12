@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Valider l'incrément, animer la Sprint Review et la Rétrospective"
-sous_titre: "Faire la démonstration de l'incrément en direct, collecter les feedbacks et définir le plan d'actions d'amélioration"
+title: "Comprendre la Revue de Sprint et la Rétrospective"
+sous_titre: "Découvrir comment présenter le travail réalisé et améliorer l'organisation du sprint"
 slug: "revue-retrospective"
 slug_domaine: "scrum"
 slug_ua: "UA.351.11"
@@ -13,40 +13,30 @@ type: "tuto-atelier"
 etape: 4
 nav_order: 5
 branche: "sprint0"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
-sprint: "sprint1"
 livrables:
   - "solution-ua-lab/scrum/initiation-scrum/revue-retrospective/revue-retrospective.md"
 ---
 
 ## 1. Contexte & Enjeux
-La fin d'un Sprint ne se limite pas à valider du code sur GitHub. Elle articule deux rituels fondamentaux et complémentaires : la Sprint Review, dédiée à la démonstration concrète du produit devant les parties prenantes, et la Sprint Retrospective, dédiée à l'amélioration interne du fonctionnement de l'équipe. Cet atelier enseigne comment préparer et animer une démonstration en direct d'un incrément fonctionnel répondant à la Definition of Done, comment recueillir des retours d'usage concrets et comment formaliser un plan d'actions d'amélioration continue pour le sprint suivant.
+À la fin d'un Sprint, il faut montrer ce qui fonctionne au formateur (**Sprint Review**) et réfléchir à ce qu'on peut améliorer pour la suite (**Sprint Retrospective**).
 
 ## 2. Ce que vous devez apprendre
-- Préparer et animer une démonstration en direct (Sprint Review) sur un logiciel fonctionnel.
-- Contrôler l'adéquation stricte de l'incrément avec la Definition of Done (DoD).
-- Collecter et convertir les retours utilisateurs en ajustements concrets du Product Backlog.
-- Conduire une Sprint Retrospective réflexive et bienveillante autour des 3 questions clés.
-- Élaborer un plan de 2 à 3 actions d'amélioration concrètes, mesurables et directement applicables.
+- Préparer une **Sprint Review** en montrant une application qui fonctionne.
+- Comprendre la validation **Go / No-Go** du Product Owner (formateur).
+- Mener une **Sprint Retrospective** pour identifier les points forts, les blocages et une action d'amélioration.
 
 ## 3. Travail à faire
-Vous devez concevoir et rédiger une **fiche de synthèse** sur la clôture d'un Sprint agile (Revue et Rétrospective) (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
-1. **Rechercher et expliquer les notions fondamentales :** Définir avec vos propres mots la distinction fondamentale entre la Sprint Review (axée produit) et la Sprint Retrospective (axée équipe), les principes d'une démonstration live sans slides passives, les modalités de recueil de feedback, et la structure d'une rétrospective d'équipe efficace.
-2. **Illustrer par un exemple concret :** Vous appuyer sur votre Projet Technique individuel pour simuler la démonstration en direct de votre incrément, lister les retours obtenus d'un utilisateur externe, et formaliser le bilan de votre rétrospective avec 3 actions d'amélioration prioritaires pour le Sprint 2.
-3. **Produire votre fiche de synthèse :**
-   - Rédiger votre fiche technique d'atelier synthétisant votre revue et votre plan d'actions.
-   - Concevoir votre support de présentation au format Markdown (16:9).
+Rédigez une **fiche de synthèse simple** en appliquant vos exemples à votre **Projet Technique individuel** (la solution ci-dessous utilise **TodoList**) :
+1. Expliquez la différence entre Sprint Review et Sprint Retrospective.
+2. Donnez un exemple de démonstration Review et une action d'amélioration pour votre Projet Technique.
 
 ## 4. Livrables attendus & Critères de validation
-- **Fiche technique d'atelier :** `tutoriels/scrum/initiation-scrum/revue-retrospective/revue-retrospective.md`
+- **Livrable apprenant :** `tutoriels/scrum/initiation-scrum/comprendre-revue-retrospective/comprendre-revue-retrospective.md`
 - **Critères de validation :**
-  - [ ] La démonstration en direct de l'incrément s'appuie sur des scénarios d'usage réels et vérifie la DoD.
-  - [ ] Les feedbacks collectés sont documentés et traduits en ajustements du carnet de produit.
-  - [ ] La rétrospective analyse en toute transparence les succès et les axes d'apprentissage.
-  - [ ] 2 à 3 actions d'amélioration concrètes, attribuées et mesurables sont définies pour le sprint suivant.
+  - Les rôles de la Sprint Review et de la Rétrospective sont bien distingués.
+  - L'exemple de démonstration et l'action d'amélioration sont clairs.
 
 ## 5. Glossaire
-- **À compléter :** Termes clés de l'atelier.
+- **Sprint Review :** présentation du travail terminé devant le formateur (Product Owner).
+- **Go / No-Go :** validation permettant de passer au Sprint suivant.
+- **Sprint Retrospective :** bilan court pour améliorer sa méthode de travail.

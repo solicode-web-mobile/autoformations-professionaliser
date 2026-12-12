@@ -1,6 +1,6 @@
 ---
 layout: tuto
-title: "Planifier le Sprint 0 et formaliser la feuille d'engagement"
+title: "Planifier le Sprint 0 du Blog"
 sous_titre: "Organiser le travail du Sprint 0 avec le formateur (Product Owner) et rédiger sprints/sprint-0.md"
 slug: "planifier-sprint-0"
 slug_domaine: "scrum"

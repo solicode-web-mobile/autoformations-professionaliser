@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Définir la Vision Produit (Product Goal)"
-sous_titre: "Formuler la proposition de valeur, l'Elevator Pitch et le Product Goal du Blog des Lauréats"
+title: "Rédiger la Vision Produit du Blog"
+sous_titre: "Formuler le Point de Vue (POV), le Product Goal et les piliers du Blog des Lauréats"
 slug: "definir-vision-produit"
 slug_domaine: "scrum"
 slug_ua: "UA.351.11"

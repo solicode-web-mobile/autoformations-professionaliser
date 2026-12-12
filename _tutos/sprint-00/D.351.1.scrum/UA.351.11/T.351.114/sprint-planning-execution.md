@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Planifier, découper et piloter un Sprint de développement"
-sous_titre: "Fixer le Sprint Goal, constituer le Sprint Backlog, découper en tâches techniques et animer le Kanban"
+title: "Découvrir la planification et le suivi d'un Sprint"
+sous_titre: "Comprendre le Sprint Goal, le Sprint Backlog et le tableau Kanban"
 slug: "sprint-planning-execution"
 slug_domaine: "scrum"
 slug_ua: "UA.351.11"
@@ -13,40 +13,30 @@ type: "tuto-atelier"
 etape: 4
 nav_order: 4
 branche: "sprint0"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
-sprint: "sprint1"
 livrables:
   - "solution-ua-lab/scrum/initiation-scrum/sprint-planning-execution/sprint-planning-execution.md"
 ---
 
 ## 1. Contexte & Enjeux
-Le passage de la théorie à la production commence véritablement lors du Sprint Planning. L'équipe se réunit pour définir le but du sprint (*Sprint Goal*), sélectionner les User Stories du *Sprint Backlog*, et les découper en micro-tâches techniques courtes (1 à 3 heures). Au quotidien, l'avancement est piloté de façon transparente grâce au management visuel (tableau Kanban) et au rituel du Daily Scrum de 15 minutes. Cet atelier permet d'acquérir les réflexes de planification et de coordination quotidienne indispensables à tout développeur professionnel.
+Au début de chaque Sprint, il faut choisir les tâches à réaliser, fixer un objectif clair (**Sprint Goal**) et suivre l'avancement au quotidien sur un tableau **Kanban**.
 
 ## 2. Ce que vous devez apprendre
-- Formuler un Sprint Goal fédérateur donnant une orientation claire à l'itération.
-- Constituer un Sprint Backlog équilibré en fonction des priorités du Product Owner.
-- Découper une User Story en micro-tâches techniques élémentaires (1 à 3 heures).
-- Structurer et animer un tableau de flux Kanban avec limitation du travail en cours (WIP).
-- Conduire un Daily Scrum efficace de 15 minutes pour identifier et éliminer les blocages.
+- Formuler un **Sprint Goal** simple et mesurable.
+- Construire un **Sprint Backlog** en découpant les User Stories en tâches techniques.
+- Suivre les tâches dans un tableau **Kanban** (*À faire*, *En cours*, *Terminé*).
 
 ## 3. Travail à faire
-Vous devez concevoir et rédiger une **fiche de synthèse** sur la planification opérationnelle et le pilotage quotidien d'un Sprint (pour vos exemples et cas pratiques, appliquez la démarche au sujet de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
-1. **Rechercher et expliquer les notions fondamentales :** Définir avec vos propres mots le rôle du Sprint Goal, la règle d'or du découpage en micro-tâches techniques courtes, le fonctionnement d'un tableau Kanban (colonnes de flux, limitation du travail en cours WIP), et les 3 questions rituelles du Daily Scrum.
-2. **Illustrer par un exemple concret :** Vous appuyer sur votre Projet Technique individuel pour définir un Sprint Goal, sélectionner vos User Stories, décomposer chaque story en 2 à 4 micro-tâches techniques chiffrées en heures, et simuler la levée d'un obstacle technique lors d'un Daily Scrum.
-3. **Produire votre fiche de synthèse :**
-   - Rédiger votre fiche technique d'atelier synthétisant votre plan de sprint et votre organisation.
-   - Concevoir votre support de présentation au format Markdown (16:9).
+Rédigez une **fiche de synthèse simple** en appliquant vos exemples à votre **Projet Technique individuel** (la solution ci-dessous utilise **TodoList**) :
+1. Expliquez le rôle du Sprint Planning, du Sprint Goal, du Sprint Backlog et du Kanban.
+2. Proposez un Sprint Goal et 3 tâches découpées pour votre Projet Technique.
 
 ## 4. Livrables attendus & Critères de validation
-- **Fiche technique d'atelier :** `tutoriels/scrum/initiation-scrum/sprint-planning-execution/sprint-planning-execution.md`
+- **Livrable apprenant :** `tutoriels/scrum/initiation-scrum/decouvrir-sprint-planning/decouvrir-sprint-planning.md`
 - **Critères de validation :**
-  - [ ] Le Sprint Goal est formulé de manière claire, concise et orientée valeur.
-  - [ ] Le Sprint Backlog est découpé en micro-tâches techniques courtes (1 à 3h chacune).
-  - [ ] Le fonctionnement du tableau Kanban (colonnes, règles WIP) est explicité.
-  - [ ] Le protocole du Daily Scrum (3 questions, identification d'un blocage) est illustré.
+  - Le Sprint Goal, le Sprint Backlog et le Kanban sont expliqués simplement.
+  - Les 3 tâches d'exemple sont concrètes et adaptées au Projet Technique.
 
 ## 5. Glossaire
-- **À compléter :** Termes clés de l'atelier.
+- **Sprint Goal :** objectif principal à atteindre à la fin du Sprint.
+- **Sprint Backlog :** liste des tâches choisies pour le Sprint en cours.
+- **Kanban :** tableau en colonnes pour suivre l'avancement du travail.

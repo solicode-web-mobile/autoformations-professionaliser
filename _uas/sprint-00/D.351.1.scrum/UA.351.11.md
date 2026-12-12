@@ -8,9 +8,9 @@ ordre: 2
 competence: "C.351"
 domaine: "D.351.1"
 objectif: >
-  Acquérir les fondamentaux du cadre Scrum et piloter un projet de développement Web sous gouvernance agile : assimiler les 4 valeurs, 3 rôles et 5 cérémonies Scrum, formaliser la note de cadrage et la Vision Produit du Blog des Lauréats, bâtir le Product Backlog ordonné selon MoSCoW et signer la fiche d'engagement.
+  Découvrir comment organiser un projet étape par étape avec Scrum, définir les besoins des utilisateurs et préparer la liste des fonctionnalités du projet.
 description: >
-  Acquérir les fondamentaux du cadre Scrum et piloter un projet de développement Web sous gouvernance agile : assimiler les 4 valeurs, 3 rôles et 5 cérémonies Scrum, formaliser la note de cadrage et la Vision Produit du Blog des Lauréats, bâtir le Product Backlog ordonné selon MoSCoW et signer la fiche d'engagement.
+  Découvrir comment organiser un projet étape par étape avec Scrum, définir les besoins des utilisateurs et préparer la liste des fonctionnalités du projet.
 notions:
   - "Cérémonies et événements Scrum : Organisation et animation du Sprint Planning, Daily Scrum, Sprint Review et Sprint Retrospective."
   - "Definition of Done (DoD) et critères d'acceptation : Critères stricts de qualité, tests et finitude partagés par l'équipe pour valider un incrément."
