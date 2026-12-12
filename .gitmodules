@@ -7,3 +7,6 @@
 [submodule "data-projets"]
 	path = data-projets
 	url = https://github.com/spartelskills/data-projets.git
+[submodule "data-n3"]
+	path = data-n3
+	url = https://github.com/spartelskills/data-n3.git
