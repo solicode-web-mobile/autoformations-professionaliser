@@ -1,0 +1,9 @@
+[submodule ".agents"]
+	path = .agents
+	url = https://github.com/spartelskills/ai-spartel-workbench.git
+[submodule ".base-agents"]
+	path = .base-agents
+	url = https://github.com/essarraj-fouad/ai-base-workbench.git
+[submodule "data-projets"]
+	path = data-projets
+	url = https://github.com/spartelskills/data-projets.git
