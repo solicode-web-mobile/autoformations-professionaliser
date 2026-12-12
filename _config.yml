@@ -3,6 +3,8 @@ description: Autoformations Solicode - Niveau 3 (Développer / Réaliser)
 
 filiere: "DMB"
 filiere_nom: "Développeur Mobile et Web"
+niveau: "n3"
+layouts_dir: core/_layouts
 
 theme: just-the-docs
 
@@ -186,3 +188,7 @@ defaults:
 
 exclude:
   - data-n3/
+  - data-projets/
+  - .agents/
+  - .base-agents/
+  - core/README.md
