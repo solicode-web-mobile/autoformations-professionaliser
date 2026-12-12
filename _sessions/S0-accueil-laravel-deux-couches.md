@@ -1,5 +1,5 @@
 ---
-title: "S1 — Création de la Page d'Accueil sous Laravel +"
+title: "S1 — Création de la Page d'Accueil sous Laravel"
 tuto_title: "Création de la Page d'Accueil sous Laravel"
 
 layout: session
