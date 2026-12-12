@@ -1,7 +1,7 @@
 ---
 layout: tuto
 title: "Cadrer le projet et définir le périmètre (In-Scope / Out-of-Scope)"
-sous_titre: "Délimiter les objectifs SMART, les contraintes et la matrice de périmètre du Blog des Lauréats"
+sous_titre: "Présenter le projet, fixer des objectifs clairs (SMART) et délimiter ce qui sera réalisé"
 slug: "cadrer-projet"
 slug_domaine: "realisation-projet"
 slug_ua: "UA.351.21"
@@ -13,36 +13,39 @@ type: "tuto-tache"
 etape: 2
 nav_order: 2
 branche: "sprint0"
-sprint: "Sprint 0"
 livrable_sprint: "docs/cadrage/note-cadrage.md"
 ---
 
-## 1. Travail à faire
-Formalisez la note de cadrage du *Blog des Lauréats* en collaboration étroite avec le **Groupe 1** (Product Owner) :
-1. **Étape 1 — Recueillir les besoins initiaux :** Échangez avec le Product Owner pour comprendre les finalités de la solution multiplateforme : valoriser les réussites des anciens apprenants, diffuser des retours d'expérience via le web et assurer un accès nomade dédié à la consultation d'articles sur mobile.
-2. **Étape 2 — Formuler les objectifs SMART :** Définissez des objectifs Spécifiques, Mesurables, Atteignables, Réalistes et Temporellement définis pour le projet (web et mobile).
-3. **Étape 3 — Construire la matrice de périmètre :** Délimitez strictement ce qui sera développé au fil des sprints (*In-Scope* : plateforme web complète et application mobile de consultation) et ce qui est explicitement exclu pour éviter toute dérive (*Out-of-Scope* : administration sur mobile, messagerie, etc.).
-4. **Étape 4 — Recenser les contraintes majeures :** Identifiez les contraintes techniques, temporelles, juridiques (RGPD) et d'accessibilité numérique sur les supports web et mobile.
-5. **Étape 5 — Rédiger la note de cadrage :** Formalisez le document dans `docs/cadrage/note-cadrage.md` et faites-le valider par le Product Owner.
+## 1. Travail à Faire
+Rédigez la note de cadrage du *Blog des Lauréats* dans `docs/cadrage/note-cadrage.md` en échangeant avec votre **formateur (qui joue le rôle de Product Owner)** :
+- Expliquer le contexte et le but du projet.
+- Formuler des objectifs simples selon la méthode **SMART**.
+- Lister ce qui est **inclus** (*In-Scope*) et ce qui est **exclu** (*Out-of-Scope*) dans l'application Web.
 
-## 2. Consignes de Réalisation
-- Créez le fichier de la note de cadrage :
-  ```bash
-  echo "" > docs/cadrage/note-cadrage.md
-  ```
-- Structurez le document selon le plan suivant :
-  - **1. Présentation du Projet & Contexte Institutionnel :** Contexte de l'EFP, mission de valorisation des lauréats et double canal de diffusion (plateforme web et application mobile de lecture).
-  - **2. Objectifs Stratégiques & SMART :** Indicateurs de réussite quantifiables pour le web et l'accès mobile nomade.
-  - **3. Matrice de Périmètre :**
-    - *In-Scope (Périmètre inclus) :*
-      - *Plateforme Web :* Consultation des articles par catégorie, recherche d'articles, espace d'administration, authentification sécurisée, gestion des statuts de publication, profils lauréats.
-      - *Application Mobile :* Affichage du catalogue des articles et lecture complète des articles (mode consultation / lecture seule pour les apprenants et visiteurs en déplacement).
-    - *Out-of-Scope (Périmètre exclu) :*
-      - *Sur l'application mobile :* Rédaction, modification, modération et administration des articles (réservées exclusivement à la plateforme web).
-      - *Globalement :* Messagerie instantanée en direct, paiement en ligne, fonctionnalités de réseau social complexe.
-  - **4. Parties Prenantes :** Product Owner (Groupe 1), Développeurs (Web et Mobile), Formateurs référents, Visiteurs et apprenants publics (sur ordinateur et smartphone).
-  - **5. Risques Identifiés & Stratégies d'Atténuation :** Disponibilité des contenus, respect des délais de sprint, cohérence de l'API de consultation entre web et mobile.
+## 2. Prérequis
+- **Base requise :** Savoir rédiger un document structuré en Markdown.
+- **Prérequis de projet :** Dépôt Git et dossier `docs/cadrage/` créés (`T.351.211`).
 
-## 3. Livrable attendu
-- **Fichier de projet :** `docs/cadrage/note-cadrage.md`.
-- **Critère de conformité :** La matrice In-Scope / Out-of-Scope délimite explicitement le périmètre web complet et le périmètre mobile (limité à l'affichage et la lecture des articles), validée par le Product Owner.
+## Notions clés (à comprendre avant de rédiger)
+- **Qu'est-ce qu'une Note de cadrage ?**  
+  C'est la fiche de présentation du projet. Elle répond à 3 questions simples : *Pourquoi fait-on ce projet ? Quels sont les objectifs ? Que va-t-on développer ou non ?*
+- **Que veut dire SMART ?**  
+  Un objectif est **SMART** s'il est : **S**pécifique (clair), **M**esurable (chiffré), **A**tteignable, **R**éaliste et **T**emporel (avec une durée ou une étape).  
+  *Exemple :* « Publier 50 articles d'ici la fin du trimestre avec un chargement rapide. »
+- **Que veut dire In-Scope / Out-of-Scope ?**  
+  - **In-Scope (Inclus) :** les fonctionnalités que vous allez vraiment coder (ex. lire les articles, rechercher, publier, modérer).
+  - **Out-of-Scope (Exclu) :** ce qu'on décide de ne **pas** faire dans cette version pour rester concentré (ex. application mobile native, messagerie en direct, paiements).
+
+## 3. Étapes de Réalisation
+
+1. **Étape 1 — Recueillir le besoin auprès du formateur (Product Owner) :** Validez avec votre formateur l'objectif principal du *Blog des Lauréats* (partager les retours d'expérience des anciens apprenants sur une application Web).
+2. **Étape 2 — Rédiger le contexte et les objectifs SMART :** Dans `docs/cadrage/note-cadrage.md`, écrivez pourquoi le projet existe et listez 5 objectifs SMART simples.
+3. **Étape 3 — Délimiter le périmètre (In-Scope / Out-of-Scope) :** Listez les fonctionnalités incluses sur le Web (consultation, espace auteur lauréat, administration, API et tests) et les éléments exclus (application mobile native, messagerie en direct, paiements).
+4. **Étape 4 — Faire valider par le formateur :** Relisez le document avec le formateur (Product Owner) pour confirmer que le périmètre est clair.
+
+## 4. Livrables & Critères de Validation
+- **Livrable attendu :** `docs/cadrage/note-cadrage.md`.
+- **Critères de validation :**
+  - Le document explique clairement le contexte du projet en français simple.
+  - Les objectifs SMART sont formulés de façon concrète.
+  - La liste In-Scope / Out-of-Scope sépare clairement ce qui est inclus et exclu.

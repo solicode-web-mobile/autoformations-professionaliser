@@ -13,41 +13,61 @@ type: "tuto-tache"
 etape: 1
 nav_order: 1
 branche: "sprint0"
-sprint: "Sprint 0"
 livrable_sprint: "README.md"
 ---
 
-## 1. Travail à faire
-Initialisez l'espace de travail officiel du *Blog des Lauréats* :
-1. **Étape 1 — Initialiser le dépôt local :** Configurez le suivi de version Git dans le répertoire racine du projet.
-2. **Étape 2 — Mettre en place le `.gitignore` :** Créez un fichier `.gitignore` standard adapté à l'environnement Windows PowerShell, Composer et Node.js.
-3. **Étape 3 — Créer l'organisation standard du dépôt :** Déployez les répertoires d'ingénierie logicielle et de documentation.
-4. **Étape 4 — Rédiger la documentation vitrine :** Rédigez le fichier `README.md` racine présentant le projet, les objectifs du Sprint 0, la stack technique et l'équipe.
-5. **Étape 5 — Publier le dépôt distant :** Créez le dépôt distant sur GitHub à l'aide de GitHub CLI et activez la branche de travail `sprint0`.
+## 1. Travail à Faire
+Initialisez l'espace de travail du *Blog des Lauréats* avec l'architecture de dossiers suivante :
 
-## 2. Consignes de Réalisation
-- Créez l'arborescence standard des dossiers d'ingénierie :
-  
-  ```bash
-  mkdir docs, docs/cadrage, docs/analyse, docs/produit, docs/conception, docs/architecture, scrum, tutoriels, src
-  ```
+```text
+blog-laureats/
+├── docs/
+│   ├── cadrage/        # Présentation du projet et liste des outils
+│   ├── analyse/        # Compréhension des besoins et profils utilisateurs
+│   ├── produit/        # Vision produit
+│   ├── conception/     # Parcours utilisateurs et maquettes d'écran
+│   └── architecture/   # Décisions d'architecture logicielle
+├── scrum/              # Carnet des fonctionnalités (Product Backlog)
+├── sprints/            # Suivi et bilans des sessions
+├── tutoriels/          # Vos travaux pratiques et ateliers
+├── src/                # Code source de l'application
+├── .gitignore
+└── README.md
+```
 
-- Créez le fichier `.gitignore` et le fichier `README.md` :
-  ```bash
-  echo "" > .gitignore
-  echo "" > README.md
-  ```
-- Renseignez les sections normatives de `README.md` :
-  - Nom du projet (*Blog des Lauréats de l'EFP*) et description en deux phrases.
-  - Stack technique ciblée (Laravel, MySQL, Tailwind CSS, Preline UI, Alpine.js, NativePHP Mobile).
-  - Équipe projet et répartition des rôles Scrum.
-  - Lien vers la feuille d'engagement active (`sprints/sprint-0.md`).
-- Publiez le dépôt distant sur GitHub avec GitHub CLI :
-  ```bash
-  gh repo create blog-laureats-efp --public --source=. --remote=origin
-  git checkout -b sprint0
-  ```
+## 2. Prérequis
+- **Base requise :** Commandes de base du terminal PowerShell, Git installé et compte GitHub actif.
+- **Prérequis de projet :** Aucun (tâche de démarrage).
 
-## 3. Livrable attendu
-- **Fichier de projet :** `README.md`.
-- **Critère de conformité :** Le dépôt Git est initialisé avec l'arborescence officielle et le `README.md` est documenté et accessible sur GitHub.
+## Rôle de chaque dossier
+- `docs/cadrage/` : contient la présentation simple du projet et la liste des outils utilisés.
+- `docs/analyse/` : regroupe les fiches de compréhension des besoins des utilisateurs.
+- `docs/produit/` : décrit l'objectif principal du produit.
+- `docs/conception/` : contient les parcours d'écran et les maquettes HTML.
+- `docs/architecture/` : garde la trace des choix d'organisation du code.
+- `scrum/` et `sprints/` : servent à suivre l'avancement du projet étape par étape.
+- `tutoriels/` : accueille vos exercices pratiques personnels.
+- `src/` : contiendra le code de l'application Web.
+
+## 3. Étapes de Réalisation
+
+1. **Étape 1 — Préparer le dossier et les répertoires :** Créez le dossier racine du projet puis l'arborescence des dossiers présentée ci-dessus.
+2. **Étape 2 — Initialiser Git et `.gitignore` :** Initialisez le dépôt Git local et ajoutez un fichier `.gitignore` adapté (fichiers système, dépendances `vendor/`, `node_modules/`).
+3. **Étape 3 — Rédiger `README.md` :** Créez et complétez `README.md` à la racine avec :
+   - Le nom du projet (*Blog des Lauréats*) et une description courte en deux phrases.
+   - La liste des outils principaux (PHP, Laravel, MySQL, Tailwind CSS, Preline UI, Alpine.js, PHPUnit).
+   - La mention de l'équipe : l'apprenant et le formateur (rôle *Product Owner*).
+4. **Étape 4 — Publier sur GitHub et créer la branche `sprint0` :**
+
+```bash
+git init
+gh repo create blog-laureats --public --source=. --remote=origin
+git checkout -b sprint0
+```
+
+## 4. Livrables & Critères de Validation
+- **Livrable attendu :** Dépôt Git initialisé avec l'arborescence complète et le fichier `README.md`.
+- **Critères de validation :**
+  - Tous les dossiers de l'architecture sont créés.
+  - Le fichier `README.md` présente le projet et les outils principaux.
+  - Le dépôt GitHub est accessible avec la branche `sprint0`.
