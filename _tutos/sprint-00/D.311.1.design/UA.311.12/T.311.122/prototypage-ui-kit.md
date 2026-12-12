@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Prototypage d'interface et conception de l'UI Kit (Preline UI)"
-sous_titre: "Structurer un système de conception modulaire avec Tailwind CSS et les composants Preline UI"
+title: "Découvrir l'UI Kit avec Tailwind CSS et Preline UI"
+sous_titre: "Préparer les couleurs, textes et composants d'une page avec Tailwind CSS"
 slug: "prototypage-ui-kit"
 slug_domaine: "design"
 slug_ua: "UA.311.12"
@@ -13,39 +13,40 @@ type: "tuto-atelier"
 etape: 11
 nav_order: 2
 branche: "sprint0"
-sprint: "Sprint 0"
 ---
 
 ## 1. Contexte & Enjeux
-Le prototypage rapide permet de valider l'ergonomie, la hiérarchie visuelle et la pertinence d'une interface avant d'écrire le code fonctionnel backend.
+Avant de coder toute une application, on prépare une **maquette visuelle** pour vérifier que les écrans sont clairs et agréables à utiliser.
 
-Pour garantir une expérience utilisateur cohérente et professionnelle, les équipes modernes s'appuient sur un **UI Kit** et un système de conception modulaire (*Design System*). Dans cet atelier, nous explorons la bibliothèque **Preline UI**, basée sur les classes utilitaires de **Tailwind CSS**.
+Pour garder le même style sur toutes les pages, on utilise un **UI Kit** : une liste de couleurs, de tailles de texte et de composants réutilisables (boutons, cartes, barres de navigation) construits avec **Tailwind CSS** et **Preline UI**.
 
 ## 2. Ce que vous devez apprendre
-- Définir les fondements d'un UI Kit : palette de couleurs sémantiques, échelle typographique, espacements harmonisés et grille responsive.
-- Explorer le catalogue de composants accessibles et responsive de **Preline UI** adaptés à une page d'accueil de blog :
-  - Barre de navigation principale (*Navbar / Header*).
-  - Zone d'accroche visuelle (*Hero Section*).
-  - Carte d'article standardisée (*Card Article* avec miniature, badge de catégorie, titre, auteur et date).
-  - Pied de page structuré (*Footer*).
-- Assembler ces composants pour créer un prototype interactif fluide et validable auprès des utilisateurs.
+- Définir les bases d'un **UI Kit** avec Tailwind CSS :
+  - Palette de couleurs (couleur principale, couleurs de catégories, fond et texte).
+  - Tailles de texte (grand titre, titre de carte, texte normal).
+  - Rayons de bordure et ombres (`rounded-lg`, `shadow-sm`).
+- Choisir les 4 composants principaux d'une page d'accueil avec **Preline UI** :
+  - Barre de navigation (*Navbar / Header*).
+  - Zone d'accueil (*Hero Section*).
+  - Carte d'élément (*Card*).
+  - Pied de page (*Footer*).
 
 ## 3. Travail à faire
-Spécifiez et assemblez l'UI Kit de composants d'interface (pour vos exemples et cas pratiques, adaptez l'UI Kit aux besoins de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
-1. **Étape 1 — Définir la charte graphique de base :** Sélectionner une couleur primaire, une couleur secondaire, les teintes de texte et de fond en classes Tailwind CSS.
-2. **Étape 2 — Sélectionner les composants Preline UI :** Choisir les gabarits HTML adaptés pour le Header, le Hero, la grille de cartes d'articles et le Footer.
-3. **Étape 3 — Rédiger la spécification de l'UI Kit :** Documenter le rôle de chaque composant, ses classes Tailwind et son comportement adaptatif (desktop / mobile).
-4. **Étape 4 — Rédiger la fiche et le diaporama :** Consigner la documentation dans `tutoriels/design/parcours-utilisateur-prototypage/prototypage-ui-kit/prototypage-ui-kit.md` et préparer le diaporama Marp dans `tutoriels/design/parcours-utilisateur-prototypage/prototypage-ui-kit/presentation-prototypage-ui-kit.md`.
+Préparez l'UI Kit de votre **Projet Technique individuel** :
 
-## 4. Pistes de recherche active
-- Quels sont les principes fondamentaux de l'approche *Atomic Design* (atomes, molécules, organismes, gabarits, pages) ?
-- Pourquoi privilégier une bibliothèque de composants basée sur Tailwind CSS (comme Preline UI) plutôt qu'un framework CSS monolithique traditionnel ?
-- Consultez la documentation officielle : [Documentation Tailwind CSS](https://tailwindcss.com/docs) et le catalogue de composants [Preline UI](https://preline.co/).
+1. **Étape 1 — Choisir les couleurs et textes :** Listez les classes Tailwind CSS pour votre couleur principale, vos textes et vos fonds.
+2. **Étape 2 — Décrire les 4 composants :** Expliquez le rôle et les classes de base pour le Header, le Hero, la Carte et le Footer, sur ordinateur et sur mobile.
+3. **Étape 3 — Enregistrer votre fiche :** Rédigez votre synthèse dans `tutoriels/design/parcours-utilisateur-prototypage/prototypage-ui-kit/decouvrir-ui-kit.md`.
 
-## 5. Livrables attendus & Critères de validation
-- **Fiche technique d'atelier :** `tutoriels/design/parcours-utilisateur-prototypage/prototypage-ui-kit/prototypage-ui-kit.md`.
-- **Diaporama Marp de restitution :** `tutoriels/design/parcours-utilisateur-prototypage/prototypage-ui-kit/presentation-prototypage-ui-kit.md`.
-- **Critère de succès :** L'UI Kit documente clairement les 4 composants majeurs d'accueil avec leurs classes Tailwind CSS, leur disposition adaptative et les livrables sont versionnés sur la branche `sprint0`.
+## 4. Livrables attendus & Critères de validation
+- **Livrable apprenant :** `tutoriels/design/parcours-utilisateur-prototypage/prototypage-ui-kit/decouvrir-ui-kit.md`
+- **Critères de validation :**
+  - Les couleurs et tailles de texte sont notées avec leurs classes Tailwind CSS.
+  - Les 4 composants (Header, Hero, Carte, Footer) sont décrits pour mobile et grand écran.
+  - La fiche est enregistrée sur la branche `sprint0`.
 
-## 6. Glossaire
-- **À compléter :** Termes clés de l'atelier.
+## 5. Glossaire
+- **UI Kit :** Boîte à outils visuelle qui regroupe les couleurs, textes, boutons et composants d'un site.
+- **Tailwind CSS :** Bibliothèque CSS qui utilise de courtes classes prêtes à l'emploi (ex. `bg-indigo-600`, `text-sm`).
+- **Preline UI :** Collection de composants HTML prêts à l'emploi basés sur Tailwind CSS.
+- **Responsive :** Capacité d'une page à s'adapter proprement sur mobile, tablette et ordinateur.

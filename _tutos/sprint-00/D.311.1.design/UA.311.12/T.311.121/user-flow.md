@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Modélisation déclarative de parcours utilisateur (User Flow Mermaid)"
-sous_titre: "Cartographier les flux de navigation et décisions utilisateur en syntaxe textuelle Mermaid"
+title: "Comprendre le User Flow"
+sous_titre: "Dessiner les étapes et les choix de navigation d'un utilisateur"
 slug: "user-flow"
 slug_domaine: "design"
 slug_ua: "UA.311.12"
@@ -13,39 +13,37 @@ type: "tuto-atelier"
 etape: 11
 nav_order: 1
 branche: "sprint0"
-sprint: "Sprint 0"
 ---
 
 ## 1. Contexte & Enjeux
-Avant de dessiner les écrans d'une interface, il est indispensable de structurer la logique de navigation : comment l'utilisateur entre-t-il sur le site, quelles actions effectue-t-il et quelles décisions orientent son parcours ?
+Avant de dessiner les écrans d'un site, il faut définir le chemin suivi par l'utilisateur : par où il arrive, ce qu'il clique et ce qu'il obtient.
 
-Le **User Flow** modélise cette séquence logique. Grâce à la syntaxe déclarative **Mermaid**, ce diagramme est rédigé sous forme de texte, versionné avec Git et consultable directement dans les fichiers Markdown.
+Le **User Flow** représente ce parcours étape par étape. Avec **Mermaid**, vous écrivez ce diagramme en texte simple directement dans un fichier Markdown versionné avec Git.
 
 ## 2. Ce que vous devez apprendre
-- Identifier les étapes logiques d'un parcours utilisateur complet (point d'entrée, actions clés, points de décision, sortie/objectif atteint).
-- Maîtriser la syntaxe textuelle déclarative Mermaid `flowchart` :
-  - Nœuds d'action rectangulaires (`[Action]`).
-  - Nœuds de décision en losange (`{Décision ?}`).
-  - Connecteurs orientés avec libellés conditionnels (`-->|Oui|`).
-  - Sous-graphes thématiques pour regrouper les zones d'interaction (`subgraph`).
-- Garantir la traçabilité et le versionnement du design au même titre que le code applicatif.
+- Décrire les étapes d'un parcours : point d'entrée, action, choix (décision) et résultat final.
+- Utiliser la syntaxe de base de **Mermaid** (`flowchart TD`) :
+  - `[Action]` : rectangle pour une étape ou un écran.
+  - `{Choix ?}` : losange pour une décision ou une condition.
+  - `-->|Oui|` : flèche orientée avec une étiquette.
+- Prévoir les cas particuliers (par exemple : aucun résultat trouvé).
 
 ## 3. Travail à faire
-Modélisez le parcours utilisateur en syntaxe textuelle déclarative Mermaid (pour vos exemples et cas pratiques, modélisez le parcours principal de votre **Projet Technique individuel** ; la solution de référence du formateur consultable ci-dessous illustre le cas modèle **TodoList**) :
-1. **Étape 1 — Identifier le scénario cible :** Définir le scénario nominal d'un visiteur qui découvre la plateforme Web, recherche un élément et consulte une information détaillée.
-2. **Étape 2 — Structurer les embranchements :** Identifier au moins deux alternatives ou cas d'erreur (ex : contenu trouvé vs aucun résultat).
-3. **Étape 3 — Coder le diagramme Mermaid :** Rédiger le graphe `flowchart TD` en respectant scrupuleusement la syntaxe déclarative.
-4. **Étape 4 — Rédiger la fiche et le diaporama :** Formaliser la documentation dans `tutoriels/design/parcours-utilisateur-prototypage/user-flow/user-flow.md` et préparer le diaporama Marp dans `tutoriels/design/parcours-utilisateur-prototypage/user-flow/presentation-user-flow.md`.
+Dessinez le parcours principal de votre **Projet Technique individuel** avec Mermaid :
 
-## 4. Pistes de recherche active
-- Quels sont les avantages d'un diagramme Mermaid textuel par rapport à un schéma réalisé sous un outil graphique propriétaire (Figma, Miro, Photoshop) ?
-- Pourquoi un User Flow doit-il toujours commencer par un événement déclencheur et se terminer par un objectif utilisateur accompli ?
-- Consultez la documentation officielle de Mermaid : [Mermaid Flowcharts Documentation](https://mermaid.js.org/syntax/flowchart.html).
+1. **Étape 1 — Définir le scénario principal :** Décrivez comment un visiteur arrive sur votre page d'accueil, cherche un contenu et consulte un détail.
+2. **Étape 2 — Ajouter les choix et cas vides :** Prévoyez au moins un losange de décision (ex. contenu trouvé ou aucun résultat).
+3. **Étape 3 — Écrire le diagramme Mermaid :** Rédigez un bloc `mermaid` (`flowchart TD`) clair et lisible.
+4. **Étape 4 — Enregistrer votre fiche :** Déposez votre travail dans `tutoriels/design/parcours-utilisateur-prototypage/user-flow/decouvrir-user-flow.md`.
 
-## 5. Livrables attendus & Critères de validation
-- **Fiche technique d'atelier :** `tutoriels/design/parcours-utilisateur-prototypage/user-flow/user-flow.md`.
-- **Diaporama Marp de restitution :** `tutoriels/design/parcours-utilisateur-prototypage/user-flow/presentation-user-flow.md`.
-- **Critère de succès :** Le diagramme Mermaid est syntaxiquement valide, lisible, modélise clairement les choix et actions de l'utilisateur et les livrables sont versionnés sur la branche `sprint0`.
+## 4. Livrables attendus & Critères de validation
+- **Livrable apprenant :** `tutoriels/design/parcours-utilisateur-prototypage/user-flow/decouvrir-user-flow.md`
+- **Critères de validation :**
+  - Le diagramme Mermaid est valide et s'affiche sans erreur.
+  - Il montre clairement les actions de l'utilisateur et au moins un choix (`{...}`).
+  - La fiche est enregistrée sur la branche `sprint0`.
 
-## 6. Glossaire
-- **À compléter :** Termes clés de l'atelier.
+## 5. Glossaire
+- **User Flow :** Schéma qui montre le chemin suivi par un utilisateur dans une application.
+- **Mermaid :** Langage texte simple qui permet de dessiner des diagrammes dans un fichier Markdown.
+- **État vide (Empty State) :** Écran affiché quand une recherche ou un filtre ne donne aucun résultat.
