@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Rédaction d'un rapport de conformité DoD objectif"
-sous_titre: "Vérifier l'achèvement d'un incrément selon la Definition of Done"
+title: "Rédiger un rapport de conformité DoD"
+sous_titre: "Préparer la grille de vérification binaire avant la clôture du sprint"
 slug: "rapport-conformite-dod"
 slug_domaine: "realisation-projet"
 slug_ua: "cadrage-execution-sprint1"
@@ -9,40 +9,28 @@ permalink: /tutos/rapport-conformite-dod/
 tuto_id: "T.351.232"
 version: "normal"
 ua: "UA.351.23"
-maturite: "lab"
-type: "tuto-atelier"
-etape: 1001
-nav_order: 2
-simplified: true
-en_construction: false
+type: "tuto-tache"
+etape: 1014
+nav_order: 3
 branche: "sprint1"
-statut_realisation: "a_realiser"
+livrable_sprint: "docs/qualite/rapport-dod-sprint-1.md"
 ---
 
-## 1. Contexte & Enjeux
-Une fonctionnalité n'est jamais « terminée » sur simple impression : elle doit satisfaire chaque critère de la **Definition of Done (DoD)** (code propre, séparation des couches, tests au vert, documentation à jour).
+## 1. Travail à Faire
+Préparez la grille de contrôle de la **Definition of Done (DoD)** avec des critères binaires (`OK` / `KO`) et des preuves concrètes avant de clôturer le Sprint 1.
 
-Cet atelier vous apprend à rédiger un rapport de conformité DoD factuel avant la Sprint Review.
+## 2. Prérequis
+- **Base requise :** Définition des critères de qualité d'un sprint Laravel.
+- **Prérequis de projet :** Travail technique du Sprint 1 terminé sur la branche `sprint1`.
 
-## 2. Ce que vous devez apprendre
-- Traduire une Definition of Done en checklist vérifiable binaire (`OK` / `KO`).
-- Appuyer chaque point validé par une preuve concrète (résultat `php artisan test`, fichier livré).
-- Repérer les écarts ou dettes techniques avant la démonstration.
+## 3. Étapes de Réalisation
 
-## 3. Travail à faire
-Effectuez les recherches nécessaires et produisez une fiche de synthèse ainsi qu'un diaporama **Marp** présentant la structure d'un rapport de conformité DoD.
+1. **Étape 1 — Lister les critères binaires :** Traduisez chaque point de la DoD (code en 2 couches, vues Blade, erreur 404, tests PHPUnit, documentation) en contrôle `OK` / `KO`.
+2. **Étape 2 — Associer une preuve à chaque critère :** Indiquez le fichier livré ou la sortie de commande (`php artisan test`) qui prouve la réussite.
+3. **Étape 3 — Noter les écarts éventuels :** Identifiez tout point bloquant à corriger avant la Sprint Review 1.
 
-Ancrez votre exemple de checklist sur le sujet de votre **Projet Technique individuel**.
-
-## 4. Pistes de recherche active
-- Quels critères doivent obligatoirement figurer dans la DoD d'un sprint Laravel ?
-- Pourquoi un rapport DoD doit-il s'appuyer sur des preuves exécutables plutôt que sur une auto-évaluation subjective ?
-- Que faire si un critère de la DoD échoue juste avant la Sprint Review ?
-
-## 5. Livrables attendus & Critères de validation
-- **Livrables attendus (sur votre dépôt, sous `tutoriels/realisation-projet/cadrage-execution-sprint1/rapport-conformite-dod/`) :**
-  - Fiche de synthèse Markdown (`rapport-conformite-dod.md`).
-  - Diaporama Marp (`presentation-rapport-conformite-dod.md`).
+## 4. Livrables & Critères de Validation
+- **Livrable attendu :** Grille de contrôle préparée pour `docs/qualite/rapport-dod-sprint-1.md`.
 - **Critères de validation :**
-  - [ ] Chaque critère DoD est formulé de manière binaire et vérifiable.
-  - [ ] L'exemple est ancré sur votre Projet Technique individuel.
+  - Chaque critère DoD est binaire et vérifiable.
+  - Chaque validation s'appuie sur une preuve concrète.

@@ -9,18 +9,14 @@ permalink: /tutos/theorie-controleur-et-vues/
 tuto_id: "T.321.121"
 version: "normal"
 ua: "UA.321.12"
-maturite: "lab"
 type: "tuto-atelier"
 etape: 1007
 nav_order: 1
-simplified: true
-en_construction: false
 branche: "sprint1"
-statut_realisation: "a_realiser"
 ---
 
 ## 1. Contexte & Enjeux
-Pour stocker et manipuler des données en base MySQL sans écrire de requêtes SQL manuelles répétitives, Laravel propose les **migrations** (versionnement du schéma), l'ORM **Eloquent** (modèles objet), les **Factories** (génération de données de test) et les **Seeders** (peuplement initial).
+Pour stocker et lire des données en base MySQL sans écrire de requêtes SQL manuelles répétitives, Laravel propose les **migrations** (versionnement du schéma), l'ORM **Eloquent** (modèles objet), les **Factories** (données de test) et les **Seeders** (peuplement initial).
 
 Cet atelier vous fait découvrir ces quatre briques essentielles de la persistance sous Laravel.
 
@@ -31,9 +27,11 @@ Cet atelier vous fait découvrir ces quatre briques essentielles de la persistan
 - Réinitialiser et peupler la base avec `php artisan migrate:fresh --seed`.
 
 ## 3. Travail à faire
-Effectuez les recherches nécessaires et produisez une fiche de synthèse ainsi qu'un diaporama **Marp** expliquant le cycle complet Migration ➔ Modèle Eloquent ➔ Factory ➔ Seeder.
+Ancrez vos exemples de tables et de modèles sur votre **Projet Technique individuel** (la solution de référence du formateur dans `solution-ua-lab/` illustre le cas modèle **TodoList**, sans format Slide).
 
-Ancrez vos exemples de tables et de modèles sur le sujet de votre **Projet Technique individuel**.
+1. **Étape 1 — Étudier le cycle Artisan :** Notez la commande qui génère simultanément un modèle, sa migration, sa factory et son seeder.
+2. **Étape 2 — Définir la migration et le modèle :** Illustrez les types de colonnes, la protection `#[Fillable]` et les `casts` sur une entité de votre Projet Technique.
+3. **Étape 3 — Documenter Factory et Seeder :** Rédigez la fiche de synthèse et le journal des commandes CLI (sans commande Git).
 
 ## 4. Pistes de recherche active
 - Quelle commande Artisan génère simultanément un modèle, sa migration, sa factory et son seeder ?
@@ -42,11 +40,14 @@ Ancrez vos exemples de tables et de modèles sur le sujet de votre **Projet Tech
 - Quelle est la différence entre `php artisan migrate` et `php artisan migrate:fresh --seed` ?
 
 ## 5. Livrables attendus & Critères de validation
-- **Livrables attendus (sur votre dépôt, sous `tutoriels/laravel/eloquent-migrations-seeder/theorie-controleur-et-vues/`) :**
-  - Fiche de synthèse Markdown (`theorie-controleur-et-vues.md`).
-  - Diaporama Marp (`presentation-theorie-controleur-et-vues.md`).
-  - Journal des commandes CLI (`theorie-controleur-et-vues.command.md`) sans commandes Git.
+- **Livrables apprenant :**
+  - `tutoriels/laravel/eloquent-migrations-seeder/theorie-controleur-et-vues/decouvrir-theorie-controleur-et-vues.md`
+  - `tutoriels/laravel/eloquent-migrations-seeder/theorie-controleur-et-vues/theorie-controleur-et-vues.command.md` (sans commande Git)
 - **Critères de validation :**
-  - [ ] Le rôle de chaque brique (Migration, Modèle, Factory, Seeder) est expliqué.
-  - [ ] La protection `#[Fillable]` et les `casts` sont illustrés.
-  - [ ] Les exemples sont ancrés sur votre Projet Technique individuel.
+  - Le rôle de chaque brique (Migration, Modèle, Factory, Seeder) est expliqué.
+  - La protection `#[Fillable]` et les `casts` sont illustrés.
+  - Les exemples sont ancrés sur votre Projet Technique individuel.
+
+## 6. Glossaire
+- **Migration :** Fichier PHP qui décrit et versionne la création ou modification d'une table MySQL.
+- **Seeder :** Classe PHP qui insère des données initiales dans la base de données.

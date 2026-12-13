@@ -2,48 +2,49 @@
 layout: tuto
 title: "Création du prompt-back-end"
 sous_titre: "Concevoir le prompt d'ingénierie prompt-back-end pour générer la couche service, le contrôleur mince et les routes"
-slug: "prompt-backend"
+slug: "creation-prompt-back-end"
 slug_domaine: "laravel"
-slug_ua: "tranche-verticale"
-permalink: /tutos/prompt-backend/
+slug_ua: "services-controleurs-vues-blade"
+permalink: /tutos/creation-prompt-back-end/
 tuto_id: "T.321.133"
-version: "archive"
+version: "normal"
 ua: "UA.321.13"
-maturite: "lab"
 type: "tuto-atelier"
-nav_order: 3
-simplified: true
-en_construction: false
+etape: 1009
+nav_order: 2
 branche: "sprint1"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
 ---
 
-## 1. Travail à faire
-Concevoir et tester le prompt d'ingénierie réutilisable nommé `prompt-back-end.prompt.md` selon la méthode RIO.
+## 1. Contexte & Enjeux
+Un bon prompt réutilisable permet de générer rapidement la couche back-end d'une entité métier (Service, Contrôleur mince, Route et gestion 404) sans oublier les règles de qualité du projet.
 
-Ce prompt est un composant agentique réutilisable permettant à un Agent IA de générer automatiquement la couche backend complète pour n'importe quelle entité métier du Projet Fil Rouge : classe Service avec lecture de données, contrôleur HTTP mince avec injection IoC, routage paramétré et déclenchement d'erreur 404.
+Cet atelier vous fait concevoir et tester le prompt `prompt-back-end.prompt.md` selon la méthode **RIO** (Rôle, Instruction, Output) sur votre **Projet Technique individuel**.
 
-## 2. Missions Concrètes Réalisées par le Prompt
-1. Générer la classe Service métier encapsulant l'accès aux données tabulaires avec typage strict PHP 8.3 (`?array`, `array`).
-2. Générer le contrôleur HTTP mince avec injection de dépendances IoC par le constructeur et déclenchement d'erreur `abort(404)`.
-3. Déclarer la route web paramétrée avec contrainte numérique `whereNumber()` et nommage explicite `name(...)`.
+## 2. Ce que vous devez apprendre
+- Structurer un prompt selon la méthode **RIO** avec des contraintes négatives claires.
+- Générer une classe Service typée en PHP qui encapsule l'accès aux données.
+- Générer un contrôleur HTTP mince avec injection IoC et erreur `abort(404)`.
+- Déclarer une route web nommée avec contrainte explicite.
 
-## 3. Cahier des Charges du Prompt (Méthode RIO)
-- **Rôle (Persona) :** Développeur Backend Laravel senior expert en Clean Code, conteneur IoC et principes SOLID.
-- **Instruction (Contexte & Tâche) :** Prendre en entrée les champs et spécifications d'une entité métier `[ENTITE_METIER]` et générer le code PHP backend complet (Service, Contrôleur, Route) sans omission de typage.
-- **Output (Format de sortie) :** Fichiers PHP complets avec chemins stricts et balises ```` ```php ````.
-- **Contraintes Négatives :**
-  - Zéro logique de persistance ou de lecture de fichiers dans le contrôleur.
-  - Interdiction de retourner des tableaux associatifs sans typage explicite.
-  - Zéro bavardage conversationnel.
+## 3. Travail à faire
+Ancrez vos tests de prompt sur votre **Projet Technique individuel** (la solution de référence du formateur dans `solution-ua-lab/` illustre le cas modèle **TodoList**, sans format Slide).
 
-## 4. Livrables & Critères de validation
-- **Livrable attendu :**
-  - Fichier de prompt réutilisable : `ua-lab/laravel/tranche-verticale/prompt-backend/prompt-back-end.prompt.md` sur la branche `sprint1`.
+1. **Étape 1 — Définir le Rôle et l'Instruction (RIO) :** Rédigez la persona (Développeur Backend Laravel) et la consigne prenant une entité `[ENTITE_METIER]` en entrée.
+2. **Étape 2 — Fixer l'Output et les contraintes négatives :** Exigez des fichiers PHP complets et typés, zéro requête SQL/Eloquent dans le contrôleur et zéro bavardage.
+3. **Étape 3 — Tester le prompt :** Exécutez votre prompt sur une entité de votre Projet Technique et vérifiez le code PHP généré.
+
+## 4. Pistes de recherche active
+- Pourquoi ajouter des contraintes négatives explicites dans un prompt d'architecture ?
+- Comment vérifier qu'un contrôleur généré par l'IA reste bien un contrôleur mince ?
+- Quel typage PHP (`?array`, `Collection`, `Model`) demander pour les méthodes d'un Service ?
+
+## 5. Livrables attendus & Critères de validation
+- **Livrable apprenant :** `tutoriels/laravel/services-controleurs-vues-blade/creation-prompt-back-end/prompt-back-end.prompt.md`
 - **Critères de validation :**
-  - [ ] Le prompt est rédigé selon la méthode RIO avec contraintes négatives explicites.
-  - [ ] Testé sur une nouvelle entité métier (ex : Réalisation, Film), il génère un code PHP backend syntaxiquement valide et prêt à l'emploi.
-  - [ ] La séparation stricte entre contrôleur mince et classe service est garantie.
+  - Le prompt suit la méthode RIO avec contraintes négatives explicites.
+  - Testé sur une entité métier, il génère un code PHP backend valide.
+  - La séparation entre contrôleur mince et classe service est respectée.
+
+## 6. Glossaire
+- **Méthode RIO :** Format de prompt structuré en trois parties : Rôle, Instruction, Output.
+- **Contrainte négative :** Règle qui interdit explicitement à l'IA certains comportements ou choix techniques.

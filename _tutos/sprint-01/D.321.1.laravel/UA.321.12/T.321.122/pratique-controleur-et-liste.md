@@ -9,37 +9,31 @@ permalink: /tutos/pratique-controleur-et-liste/
 tuto_id: "T.321.122"
 version: "normal"
 ua: "UA.321.12"
-maturite: "projet"
 type: "tuto-tache"
 etape: 1008
 nav_order: 2
-simplified: true
-en_construction: false
 branche: "sprint1"
-statut_realisation: "a_realiser"
+livrable_sprint: "src/app/Models/Article.php"
 ---
 
-## 1. Prérequis
+## 1. Travail à Faire
+Créez la migration `create_articles_table`, le modèle `Article`, `ArticleFactory` et `ArticleSeeder` dans `src/`, puis exécutez les migrations et le peuplement sur MySQL.
+
+## 2. Prérequis
 - **Base requise :** Migrations Laravel, modèles Eloquent (`#[Fillable]`, `casts`), Factories et Seeders.
 - **Prérequis de projet :** Schéma de données validé dans `docs/architecture/schema-donnees.md` et base MySQL `blog_laureats` configurée sur la branche `sprint1`.
 
-## 2. Travail à Faire
-Créez la migration `create_articles_table`, le modèle `Article`, `ArticleFactory` et `ArticleSeeder` dans `src/`, puis exécutez les migrations et le peuplement sur MySQL.
-
 ## 3. Étapes de Réalisation
-1. **Étape 1 — Générer le modèle et ses fichiers associés :**
-   Placez-vous dans `src/` et exécutez :
+
+1. **Étape 1 — Générer le modèle et ses fichiers associés :** Placez-vous dans `src/` et exécutez :
 
 ```bash
 php artisan make:model Article -mfs
 ```
 
-2. **Étape 2 — Définir la migration `create_articles_table` :**
-   Ajoutez les colonnes `title`, `slug` (unique), `excerpt`, `content`, `author_name`, `reading_time`, `is_published` (booléen par défaut `false`), `published_at` (nullable timestamp) et `timestamps()`.
-3. **Étape 3 — Configurer `src/app/Models/Article.php` :**
-   Déclarez les attributs autorisés (`#[Fillable]` ou `$fillable`) et les `casts` (`is_published => boolean`, `published_at => datetime`).
-4. **Étape 4 — Écrire `ArticleFactory` et `ArticleSeeder` :**
-   Générez des articles publiés et des brouillons dans `ArticleFactory` (avec des états utiles) et appelez la factory dans `ArticleSeeder` et `DatabaseSeeder`.
+2. **Étape 2 — Définir la migration `create_articles_table` :** Ajoutez les colonnes `title`, `slug` (unique), `excerpt`, `content`, `author_name`, `reading_time`, `is_published` (booléen par défaut `false`), `published_at` (nullable timestamp) et `timestamps()`.
+3. **Étape 3 — Configurer `src/app/Models/Article.php` :** Déclarez les attributs autorisés (`#[Fillable]` ou `$fillable`) et les `casts` (`is_published => boolean`, `published_at => datetime`).
+4. **Étape 4 — Écrire `ArticleFactory` et `ArticleSeeder` :** Générez des articles publiés et des brouillons dans `ArticleFactory` et appelez la factory dans `ArticleSeeder` et `DatabaseSeeder`.
 5. **Étape 5 — Exécuter la migration et le seeding :**
 
 ```bash
@@ -53,6 +47,6 @@ php artisan migrate:fresh --seed
   - `src/database/factories/ArticleFactory.php`
   - `src/database/seeders/ArticleSeeder.php`
 - **Critères de validation :**
-  - [ ] La migration s'exécute et s'annule proprement (`up`/`down`) sur MySQL.
-  - [ ] Le modèle `Article` protège les champs modifiables et caste `is_published` et `published_at`.
-  - [ ] `php artisan migrate:fresh --seed` peuple la base `blog_laureats` sans erreur.
+  - La migration s'exécute et s'annule proprement (`up`/`down`) sur MySQL.
+  - Le modèle `Article` protège les champs modifiables et caste `is_published` et `published_at`.
+  - `php artisan migrate:fresh --seed` peuple la base `blog_laureats` sans erreur.

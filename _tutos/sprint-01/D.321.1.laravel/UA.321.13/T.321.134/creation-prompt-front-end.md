@@ -2,59 +2,54 @@
 layout: tuto
 title: "Création du prompt-front-end & Entraînement Live Coding"
 sous_titre: "Concevoir le prompt prompt-front-end et s'entraîner à reproduire la tranche verticale en 40 minutes"
-slug: "prompt-frontend"
+slug: "creation-prompt-front-end"
 slug_domaine: "laravel"
-slug_ua: "tranche-verticale"
-permalink: /tutos/prompt-frontend/
+slug_ua: "services-controleurs-vues-blade"
+permalink: /tutos/creation-prompt-front-end/
 tuto_id: "T.321.134"
-version: "archive"
+version: "normal"
 ua: "UA.321.13"
-maturite: "lab"
 type: "tuto-atelier"
-nav_order: 4
-simplified: true
-en_construction: false
+etape: 1009
+nav_order: 3
 branche: "sprint1"
-data_html: ""
-data_css: ""
-data_js: ""
-data_php: ""
 ---
 
-## 1. Travail à faire
-1. Concevoir et tester le prompt d'ingénierie réutilisable nommé `prompt-front-end.prompt.md` selon la méthode RIO pour automatiser la génération des interfaces Blade responsives.
-2. Réaliser une simulation chronométrée d'entraînement à l'épreuve certificative de Live Coding (coder la tranche verticale complète en moins de 40 minutes en totale autonomie).
+## 1. Contexte & Enjeux
+En plus du back-end, vous devez savoir générer des gabarits Blade propres avec Tailwind CSS et reproduire une tranche verticale complète en moins de 40 minutes pour l'épreuve de Live Coding.
 
-Vous devez concevoir :
-1. Le fichier de prompt réutilisable : `prompt-front-end.prompt.md`.
-2. Le compte-rendu d'entraînement au Live Coding : `prompt-frontend.md`.
+Cet atelier vous fait créer le prompt `prompt-front-end.prompt.md` et réaliser un entraînement chronométré sur votre **Projet Technique individuel**.
 
-## 2. Missions Concrètes Réalisées par le Prompt Front-End
-1. Générer le layout maître Blade responsive avec navigation et pied de page Tailwind CSS.
-2. Générer la vue de consultation détaillée d'une entité héritant du layout maître via `@extends` et `@section`.
-3. Générer la vue d'erreur 404 personnalisée.
+## 2. Ce que vous devez apprendre
+- Structurer un prompt **RIO** pour générer un layout maître Blade, une vue de détail et une page 404.
+- Imposer le style Tailwind CSS mobile-first sans aucun CSS inline (`style="..."`).
+- Réaliser une tranche verticale complète (Service, Contrôleur, Route, Blade, 404) en moins de 40 minutes sans assistance.
 
-## 3. Cahier des Charges du Prompt (Méthode RIO)
-- **Rôle (Persona) :** Développeur Frontend Laravel & Designer Tailwind CSS senior.
-- **Instruction (Contexte & Tâche) :** Prendre en entrée les champs d'une entité métier `[ENTITE_METIER]` et générer le gabarit maître, la vue de consultation responsive et la page 404.
-- **Output (Format de sortie) :** Fichiers Blade complets et stylisés sous Tailwind CSS.
-- **Contraintes Négatives :**
-  - Zéro CSS inline (`style="..."`). Utiliser exclusivement les classes utilitaires Tailwind CSS.
-  - Mise en page obligatoirement mobile-first.
-  - Zéro bavardage conversationnel.
+## 3. Travail à faire
+Ancrez vos tests et votre entraînement sur votre **Projet Technique individuel** (la solution de référence du formateur dans `solution-ua-lab/` illustre le cas modèle **TodoList**, sans format Slide).
 
-## 4. Protocole d'Entraînement au Live Coding (40 Minutes Chrono)
-Pour valider l'épreuve individuelle (65% de la note certificative) :
-1. *Chrono 00–10 min :* Coder `RealisationService::find($id)` et déclarer la route paramétrée.
-2. *Chrono 10–20 min :* Développer le contrôleur mince `RealisationController` avec injection IoC et `abort(404)`.
-3. *Chrono 20–35 min :* Composer le layout maître Blade et la vue détaillée `show.blade.php`.
-4. *Chrono 35–40 min :* Vérifier les scénarios nominal (200) et d'erreur (404) sur le navigateur.
+1. **Étape 1 — Rédiger `prompt-front-end.prompt.md` (RIO) :** Définissez le rôle (Développeur Frontend Laravel & Tailwind), l'entrée `[ENTITE_METIER]`, la sortie Blade et les contraintes négatives (zéro CSS inline, mobile-first).
+2. **Étape 2 — S'entraîner au Live Coding (40 min chrono) :**
+   - 00–10 min : coder le Service et déclarer la route.
+   - 10–20 min : développer le contrôleur mince avec injection IoC et `abort(404)`.
+   - 20–35 min : composer le layout maître Blade et la vue détaillée.
+   - 35–40 min : vérifier les cas 200 et 404 dans le navigateur.
+3. **Étape 3 — Consigner le bilan :** Notez votre temps et vos points d'attention dans `decouvrir-creation-prompt-front-end.md`.
 
-## 5. Livrables & Critères de validation
-- **Livrables attendus :**
-  - Fichier de prompt : `ua-lab/laravel/tranche-verticale/prompt-frontend/prompt-front-end.prompt.md` sur la branche `sprint1`.
-  - Compte-rendu d'entraînement : `ua-lab/laravel/tranche-verticale/prompt-frontend/prompt-frontend.md` sur la branche `sprint1`.
+## 4. Pistes de recherche active
+- Comment structurer un layout maître Blade responsive avec `@yield('content')` ?
+- Comment éviter le CSS inline tout en gardant un design propre avec Tailwind CSS ?
+- Quelles étapes prennent le plus de temps lors du Live Coding de 40 minutes ?
+
+## 5. Livrables attendus & Critères de validation
+- **Livrables apprenant :**
+  - `tutoriels/laravel/services-controleurs-vues-blade/creation-prompt-front-end/prompt-front-end.prompt.md`
+  - `tutoriels/laravel/services-controleurs-vues-blade/creation-prompt-front-end/decouvrir-creation-prompt-front-end.md`
 - **Critères de validation :**
-  - [ ] Le prompt `prompt-front-end.prompt.md` génère des vues Blade valides sans CSS inline.
-  - [ ] L'entraînement au Live Coding est réussi en moins de 40 minutes sans aucune assistance extérieure.
-  - [ ] L'ensemble des 7 critères de la DoD est validé lors de la simulation.
+  - Le prompt génère des vues Blade valides sans CSS inline.
+  - L'entraînement au Live Coding est réussi en moins de 40 minutes sans assistance.
+  - Les scénarios 200 et 404 fonctionnent dans le navigateur.
+
+## 6. Glossaire
+- **Tranche verticale :** Petite fonctionnalité complète qui traverse toutes les couches (Route ➔ Contrôleur ➔ Service ➔ Vue).
+- **CSS inline :** Style écrit directement dans l'attribut HTML `style="..."` au lieu de classes Tailwind.

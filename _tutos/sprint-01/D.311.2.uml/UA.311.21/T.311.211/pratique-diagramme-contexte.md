@@ -9,41 +9,41 @@ permalink: /tutos/pratique-diagramme-contexte/
 tuto_id: "T.311.211"
 version: "normal"
 ua: "UA.311.21"
-maturite: "lab"
 type: "tuto-atelier"
 etape: 1005
 nav_order: 1
-simplified: true
-en_construction: false
 branche: "sprint1"
-statut_realisation: "a_realiser"
 ---
 
 ## 1. Contexte & Enjeux
-Avant de coder une fonctionnalité, il faut délimiter clairement ce qui fait partie du système logiciel (**boîte noire**) et qui interagit avec lui (**acteurs**). Écrire ces diagrammes en **Mermaid** permet de les versionner directement avec le code dans Git.
+Avant de coder une fonctionnalité, vous devez montrer ce qui appartient à l'application (**boîte noire**) et qui l'utilise (**acteurs**). Écrire ces schémas en **Mermaid** permet de les garder dans Git avec votre code.
 
-Cet atelier vous fait pratiquer le diagramme de contexte et le diagramme de cas d'utilisation macro en syntaxe déclarative Mermaid.
+Cet atelier vous fait pratiquer le diagramme de contexte et le diagramme de cas d'utilisation en Mermaid.
 
 ## 2. Ce que vous devez apprendre
-- Distinguer un acteur primaire (déclencheur) d'un acteur secondaire.
-- Tracer un diagramme de contexte délimitant les frontières du système.
-- Modéliser des cas d'utilisation macro en syntaxe Mermaid reliés aux User Stories.
+- Distinguer un acteur primaire (qui lance l'action) d'un acteur secondaire.
+- Tracer un diagramme de contexte qui sépare l'application de son environnement externe.
+- Écrire un diagramme de cas d'utilisation simple en Mermaid relié aux User Stories.
 
 ## 3. Travail à faire
-Effectuez les recherches nécessaires et produisez une fiche de synthèse ainsi qu'un diaporama **Marp** présentant un diagramme de contexte et un diagramme de cas d'utilisation écrits en Mermaid.
+Ancrez vos diagrammes et exemples sur votre **Projet Technique individuel** (la solution de référence du formateur dans `solution-ua-lab/` illustre le cas modèle **TodoList**, sans format Slide).
 
-Ancrez vos diagrammes et exemples sur le sujet de votre **Projet Technique individuel**.
+1. **Étape 1 — Identifier les acteurs :** Listez les acteurs primaires et secondaires de votre Projet Technique.
+2. **Étape 2 — Dessiner le diagramme de contexte :** Rédigez un bloc `flowchart LR` Mermaid montrant le système comme une boîte noire.
+3. **Étape 3 — Modéliser les cas d'utilisation :** Écrivez les cas d'utilisation principaux en Mermaid et reliez-les à vos besoins.
 
 ## 4. Pistes de recherche active
 - Comment représenter une « boîte noire » centrale entourée d'acteurs externes en Mermaid (`flowchart LR` ou `graph TD`) ?
-- Quelle est la différence entre un acteur humain et un système tiers sur un diagramme de contexte ?
+- Quelle est la différence entre un acteur humain et un système externe sur un diagramme de contexte ?
 - Comment relier chaque cas d'utilisation à une User Story du Product Backlog ?
 
 ## 5. Livrables attendus & Critères de validation
-- **Livrables attendus (sur votre dépôt, sous `tutoriels/uml/modelisation-uml-contexte-uc/pratique-diagramme-contexte/`) :**
-  - Fiche de synthèse Markdown (`pratique-diagramme-contexte.md`).
-  - Diaporama Marp (`presentation-pratique-diagramme-contexte.md`).
+- **Livrable apprenant :** `tutoriels/uml/modelisation-uml-contexte-uc/pratique-diagramme-contexte/decouvrir-pratique-diagramme-contexte.md`
 - **Critères de validation :**
-  - [ ] Les diagrammes Mermaid s'affichent sans erreur de syntaxe.
-  - [ ] La frontière entre le système et les acteurs externes est nette.
-  - [ ] Les exemples sont ancrés sur votre Projet Technique individuel.
+  - Les diagrammes Mermaid s'affichent sans erreur de syntaxe.
+  - La frontière entre le système et les acteurs externes est nette.
+  - Les exemples sont ancrés sur votre Projet Technique individuel.
+
+## 6. Glossaire
+- **Boîte noire :** Vue d'un système où l'on montre ses entrées et sorties sans montrer son code interne.
+- **Acteur :** Utilisateur ou système externe qui interagit avec l'application.
