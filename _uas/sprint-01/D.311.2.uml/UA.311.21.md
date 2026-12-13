@@ -8,9 +8,9 @@ ordre: 3
 competence: "C.311"
 domaine: "D.311.2"
 objectif: >
-  Dessiner les limites du système avec un diagramme de contexte (boîte noire) et modéliser les cas d'utilisation de consultation publique en syntaxe Mermaid.
+  Dessiner les limites du site Web (qui l'utilise et avec quoi il échange) et lister les actions possibles des utilisateurs en schémas simples.
 description: >
-  Dessiner les limites du système avec un diagramme de contexte (boîte noire) et modéliser les cas d'utilisation de consultation publique en syntaxe Mermaid.
+  Dessiner les limites du site Web (qui l'utilise et avec quoi il échange) et lister les actions possibles des utilisateurs en schémas simples.
 notions:
   - "Acteurs du système : Identifier les utilisateurs (Visiteur, Lauréat) qui interagissent avec l'application."
   - "Diagramme de cas d'utilisation : Représenter les actions possibles pour chaque acteur."

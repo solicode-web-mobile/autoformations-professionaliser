@@ -27,19 +27,13 @@ Cet atelier vous fait découvrir ces quatre briques essentielles de la persistan
 - Réinitialiser et peupler la base avec `php artisan migrate:fresh --seed`.
 
 ## 3. Travail à faire
-Ancrez vos exemples de tables et de modèles sur votre **Projet Technique individuel** (la solution de référence du formateur dans `solution-ua-lab/` illustre le cas modèle **TodoList**, sans format Slide).
+Ancrez vos exemples de tables et de modèles sur votre **Projet Technique individuel** *(cet atelier ne contient pas de solution formateur)*.
 
 1. **Étape 1 — Étudier le cycle Artisan :** Notez la commande qui génère simultanément un modèle, sa migration, sa factory et son seeder.
 2. **Étape 2 — Définir la migration et le modèle :** Illustrez les types de colonnes, la protection `#[Fillable]` et les `casts` sur une entité de votre Projet Technique.
 3. **Étape 3 — Documenter Factory et Seeder :** Rédigez la fiche de synthèse et le journal des commandes CLI (sans commande Git).
 
-## 4. Pistes de recherche active
-- Quelle commande Artisan génère simultanément un modèle, sa migration, sa factory et son seeder ?
-- Comment fonctionne l'attribut `#[Fillable]` dans Laravel pour sécuriser le *mass assignment* ?
-- À quoi servent les `casts` (ex : `boolean`, `datetime`) sur un modèle Eloquent ?
-- Quelle est la différence entre `php artisan migrate` et `php artisan migrate:fresh --seed` ?
-
-## 5. Livrables attendus & Critères de validation
+## 4. Livrables attendus & Critères de validation
 - **Livrables apprenant :**
   - `tutoriels/laravel/eloquent-migrations-seeder/theorie-controleur-et-vues/decouvrir-theorie-controleur-et-vues.md`
   - `tutoriels/laravel/eloquent-migrations-seeder/theorie-controleur-et-vues/theorie-controleur-et-vues.command.md` (sans commande Git)
@@ -48,6 +42,6 @@ Ancrez vos exemples de tables et de modèles sur votre **Projet Technique indivi
   - La protection `#[Fillable]` et les `casts` sont illustrés.
   - Les exemples sont ancrés sur votre Projet Technique individuel.
 
-## 6. Glossaire
+## 5. Glossaire
 - **Migration :** Fichier PHP qui décrit et versionne la création ou modification d'une table MySQL.
 - **Seeder :** Classe PHP qui insère des données initiales dans la base de données.

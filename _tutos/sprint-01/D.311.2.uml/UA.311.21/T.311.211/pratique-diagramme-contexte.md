@@ -26,24 +26,19 @@ Cet atelier vous fait pratiquer le diagramme de contexte et le diagramme de cas 
 - Écrire un diagramme de cas d'utilisation simple en Mermaid relié aux User Stories.
 
 ## 3. Travail à faire
-Ancrez vos diagrammes et exemples sur votre **Projet Technique individuel** (la solution de référence du formateur dans `solution-ua-lab/` illustre le cas modèle **TodoList**, sans format Slide).
+Ancrez vos diagrammes et exemples sur votre **Projet Technique individuel** *(cet atelier ne contient pas de solution formateur)*.
 
 1. **Étape 1 — Identifier les acteurs :** Listez les acteurs primaires et secondaires de votre Projet Technique.
 2. **Étape 2 — Dessiner le diagramme de contexte :** Rédigez un bloc `flowchart LR` Mermaid montrant le système comme une boîte noire.
 3. **Étape 3 — Modéliser les cas d'utilisation :** Écrivez les cas d'utilisation principaux en Mermaid et reliez-les à vos besoins.
 
-## 4. Pistes de recherche active
-- Comment représenter une « boîte noire » centrale entourée d'acteurs externes en Mermaid (`flowchart LR` ou `graph TD`) ?
-- Quelle est la différence entre un acteur humain et un système externe sur un diagramme de contexte ?
-- Comment relier chaque cas d'utilisation à une User Story du Product Backlog ?
-
-## 5. Livrables attendus & Critères de validation
+## 4. Livrables attendus & Critères de validation
 - **Livrable apprenant :** `tutoriels/uml/modelisation-uml-contexte-uc/pratique-diagramme-contexte/decouvrir-pratique-diagramme-contexte.md`
 - **Critères de validation :**
   - Les diagrammes Mermaid s'affichent sans erreur de syntaxe.
   - La frontière entre le système et les acteurs externes est nette.
   - Les exemples sont ancrés sur votre Projet Technique individuel.
 
-## 6. Glossaire
+## 5. Glossaire
 - **Boîte noire :** Vue d'un système où l'on montre ses entrées et sorties sans montrer son code interne.
 - **Acteur :** Utilisateur ou système externe qui interagit avec l'application.

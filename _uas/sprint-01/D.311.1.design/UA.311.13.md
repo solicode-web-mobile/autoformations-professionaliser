@@ -8,9 +8,9 @@ ordre: 7
 competence: "C.311"
 domaine: "D.311.1"
 objectif: >
-  Évaluer la facilité d'utilisation des pages publiques avec les critères de Nielsen, mener des tests utilisateurs simples et noter les améliorations pour le Sprint 2.
+  Tester les pages du site avec des utilisateurs pour vérifier qu'elles sont simples à utiliser et noter les améliorations pour le Sprint 2.
 description: >
-  Évaluer la facilité d'utilisation des pages publiques avec les critères de Nielsen, mener des tests utilisateurs simples et noter les améliorations pour le Sprint 2.
+  Tester les pages du site avec des utilisateurs pour vérifier qu'elles sont simples à utiliser et noter les améliorations pour le Sprint 2.
 notions:
   - "Heuristiques d'utilisabilité de Nielsen : Règles simples pour vérifier qu'une interface est claire et facile à utiliser."
   - "Protocole de test d'utilisabilité : Scénarios de tâches pour observer un utilisateur réel sur l'application."
