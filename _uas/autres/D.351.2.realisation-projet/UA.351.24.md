@@ -3,7 +3,7 @@ title: "Planification de sprint et carnet de tâches (Sprint 1)"
 layout: ua
 code: "UA.351.24"
 slug: "planification"
-maturite: "projet"
+type: "ua-tache"
 ordre: 11
 competence: "C.351"
 domaine: "D.351.2"

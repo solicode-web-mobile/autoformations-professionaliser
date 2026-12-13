@@ -3,7 +3,7 @@ title: "Diagramme de cas d'utilisation macro"
 layout: ua
 code: "UA.311.22"
 slug: "cas-utilisation"
-maturite: "ua-lab"
+type: "ua-lab-non-guide"
 ordre: 6
 competence: "C.311"
 domaine: "D.311.2"

@@ -3,7 +3,7 @@ title: "Clôture de sprint, démonstration et rétrospective (Sprint 1)"
 layout: ua
 code: "UA.351.25"
 slug: "cloture-sprint"
-maturite: "projet"
+type: "ua-tache"
 ordre: 12
 competence: "C.351"
 domaine: "D.351.2"
