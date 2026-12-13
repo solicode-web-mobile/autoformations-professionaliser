@@ -35,8 +35,7 @@ Analysez la User Story prioritaire **US-01**, découpez-la en tâches techniques
 
 ## 4. Livrables & Critères de Validation
 - **Livrables attendus :**
-  - **Product Backlog de référence (S0) :** [scrum/product-backlog.md]({{ site.depot_imitation_url }}/blob/main/sprint-00/scrum/product-backlog.md).
-  - **Fiche d'engagement :** `sprints/sprint-1.md` ([exemple formateur]({{ site.depot_imitation_url }}/blob/main/sprint-01/sprints/sprint-1.md)).
+  - `sprints/sprint-1.md`
   - **Issues GitHub** créées sur votre dépôt pour chaque tâche technique de `US-01`.
 - **Critères de validation :**
   - `sprints/sprint-1.md` relie clairement `US-01` aux tâches techniques (Base de données, Back-end, Front-end, Tests) et formalise la DoD.
