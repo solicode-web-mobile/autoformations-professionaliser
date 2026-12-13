@@ -4,7 +4,7 @@ permalink: /export/uniteApprentissages.csv
 ---
 {%- capture newline %}
 {% endcapture -%}
-"ordre","code","nom","domaine","micro_competence_reference","lien","description","reference"
+"ordre","code","nom","domaine","micro_competence_reference","lien","description","reference","type_ua"
 {%- assign uas = site.uas | sort: "ordre" -%}
 {%- for p in uas -%}
   {%- assign _ordre = p.ordre -%}
@@ -45,5 +45,6 @@ permalink: /export/uniteApprentissages.csv
   {%- else -%}
     {%- assign _ref = filiere | append: "-" | append: _code -%}
   {%- endif -%}
-{{ newline }}"{{ _ordre }}","{{ _code }}","{{ _nom }}","{{ _domaine }}","{{ _micro_comp }}","{{ _lien }}","{{ _desc }}","{{ _ref }}"
+  {%- assign _type_ua = p.type | default: p.maturite | default: "" | strip | replace: '"','""' -%}
+{{ newline }}"{{ _ordre }}","{{ _code }}","{{ _nom }}","{{ _domaine }}","{{ _micro_comp }}","{{ _lien }}","{{ _desc }}","{{ _ref }}","{{ _type_ua }}"
 {%- endfor -%}
