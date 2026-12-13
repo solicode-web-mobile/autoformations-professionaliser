@@ -4,14 +4,14 @@ title: "Rédiger un rapport de conformité DoD"
 sous_titre: "Préparer la grille de vérification binaire avant la clôture du sprint"
 slug: "rapport-conformite-dod"
 slug_domaine: "realisation-projet"
-slug_ua: "cadrage-execution-sprint1"
+slug_ua: "cloture-sprint1"
 permalink: /tutos/rapport-conformite-dod/
-tuto_id: "T.351.232"
+tuto_id: "T.351.241"
 version: "normal"
-ua: "UA.351.23"
+ua: "UA.351.24"
 type: "tuto-tache"
-etape: 1014
-nav_order: 3
+etape: 1140
+nav_order: 1
 branche: "sprint1"
 livrable_sprint: "docs/qualite/rapport-dod-sprint-1.md"
 ---

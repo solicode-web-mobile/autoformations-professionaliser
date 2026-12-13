@@ -10,7 +10,7 @@ tuto_id: "T.321.122"
 version: "normal"
 ua: "UA.321.12"
 type: "tuto-tache"
-etape: 1008
+etape: 1061
 nav_order: 2
 branche: "sprint1"
 livrable_sprint: "src/app/Models/Article.php"

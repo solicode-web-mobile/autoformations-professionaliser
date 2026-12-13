@@ -4,14 +4,14 @@ title: "Contrôler la qualité et rédiger le rapport DoD (Sprint 1)"
 sous_titre: "Vérifier la conformité à la Definition of Done avant la Sprint Review 1"
 slug: "controle-qualite-rapport-dod-s1"
 slug_domaine: "realisation-projet"
-slug_ua: "cadrage-execution-sprint1"
+slug_ua: "cloture-sprint1"
 permalink: /tutos/controle-qualite-rapport-dod-s1/
-tuto_id: "T.351.235"
+tuto_id: "T.351.242"
 version: "normal"
-ua: "UA.351.23"
+ua: "UA.351.24"
 type: "tuto-tache"
-etape: 1015
-nav_order: 4
+etape: 1141
+nav_order: 2
 branche: "sprint1"
 livrable_sprint: "docs/qualite/rapport-dod-sprint-1.md"
 ---

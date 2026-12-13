@@ -4,14 +4,14 @@ title: "Clôturer le Sprint 1 (Review, Rétrospective et Discovery S2)"
 sous_titre: "Préparer le raffinement du Sprint 2 et clôturer officiellement le Sprint 1"
 slug: "discovery-s2-review-retrospective-s1"
 slug_domaine: "realisation-projet"
-slug_ua: "cadrage-execution-sprint1"
+slug_ua: "cloture-sprint1"
 permalink: /tutos/discovery-s2-review-retrospective-s1/
-tuto_id: "T.351.236"
+tuto_id: "T.351.244"
 version: "normal"
-ua: "UA.351.23"
+ua: "UA.351.24"
 type: "tuto-tache"
-etape: 1017
-nav_order: 6
+etape: 1143
+nav_order: 4
 branche: "sprint1"
 livrable_sprint: "scrum/backlog-refinement-s2.md"
 ---

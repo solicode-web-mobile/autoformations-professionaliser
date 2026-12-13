@@ -10,7 +10,7 @@ tuto_id: "T.351.117"
 version: "normal"
 ua: "UA.351.11"
 type: "tuto-tache"
-etape: 9
+etape: 26
 nav_order: 7
 branche: "sprint0"
 livrable_sprint: "scrum/product-backlog.md"

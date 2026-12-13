@@ -34,6 +34,7 @@ uas:
   - "UA.321.13"
   - "UA.331.12"
   - "UA.311.13"
+  - "UA.351.24"
 
 prototype:
   - "Prototype 1"

@@ -10,7 +10,7 @@ tuto_id: "T.351.234"
 version: "normal"
 ua: "UA.351.23"
 type: "tuto-tache"
-etape: 1002
+etape: 1001
 nav_order: 2
 branche: "sprint1"
 livrable_sprint: "sprints/sprint-1.md"

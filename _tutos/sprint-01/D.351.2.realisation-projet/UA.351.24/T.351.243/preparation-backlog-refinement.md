@@ -4,14 +4,14 @@ title: "Préparer le backlog refinement (Discovery S2)"
 sous_titre: "Affiner les User Stories et préparer les maquettes du sprint suivant"
 slug: "preparation-backlog-refinement"
 slug_domaine: "realisation-projet"
-slug_ua: "cadrage-execution-sprint1"
+slug_ua: "cloture-sprint1"
 permalink: /tutos/preparation-backlog-refinement/
-tuto_id: "T.351.233"
+tuto_id: "T.351.243"
 version: "normal"
-ua: "UA.351.23"
+ua: "UA.351.24"
 type: "tuto-tache"
-etape: 1016
-nav_order: 5
+etape: 1142
+nav_order: 3
 branche: "sprint1"
 livrable_sprint: "scrum/backlog-refinement-s2.md"
 ---
