@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Architecture 2 couches (MVC + Service) et ADR"
-sous_titre: "Comprendre la séparation des responsabilités, l'injection IoC et la rédaction d'un ADR"
+title: "Découvrir l'architecture en 2 parties et l'ADR"
+sous_titre: "Comprendre pourquoi séparer le Contrôleur du Service et comment écrire un ADR simple"
 slug: "separation-responsabilites"
 slug_domaine: "architecture"
 slug_ua: "architecture-deux-couches-adr"
@@ -16,36 +16,33 @@ branche: "sprint1"
 ---
 
 ## 1. Contexte & Enjeux
-Mettre des requêtes SQL ou Eloquent directement dans un contrôleur rend le code difficile à tester et à maintenir. Pour garder une application claire, on sépare la gestion HTTP (**Contrôleur mince**) de la logique métier (**Classe Service** ➔ **Modèle Eloquent**).
+Au Sprint 0, vous avez créé un contrôleur simple pour afficher une page. Quand l'application lit des données dans la base de données, mettre tout le code dans le contrôleur le rend vite long et difficile à tester.
 
-Cet atelier vous apprend à concevoir cette architecture en 2 couches et à écrire vos choix techniques dans un **ADR** (*Architecture Decision Record*).
+Pour garder un code clair, on sépare le travail en **2 parties** :
+- Le **Contrôleur léger** reçoit la demande du navigateur et renvoie la page.
+- Une classe **Service** s'occupe de chercher et préparer les données.
+
+Cet atelier vous apprend cette organisation simple et comment noter un choix technique dans un **ADR** (*Architecture Decision Record*).
 
 ## 2. Ce que vous devez apprendre
-- Comparer un contrôleur obèse (*Fat Controller*) et un contrôleur mince qui appelle un Service.
-- Comprendre l'inversion de contrôle (IoC) et l'injection de dépendances dans Laravel.
-- Structurer un **ADR** (Contexte, Décision, Conséquences, Alternatives).
-- Modéliser une table (`erDiagram`) et un flux HTTP (statut 200 et erreur 404) avec `sequenceDiagram` en **Mermaid**.
+- Comprendre la différence entre un contrôleur trop chargé et un contrôleur léger qui appelle un Service.
+- Connaître les 3 parties simples d'un **ADR** : le contexte (le problème), la décision (le choix) et les conséquences (avantages / limites).
+- Dessiner un schéma simple en **Mermaid** montrant le trajet d'une demande (page trouvée `200` ou page absente `404`).
 
 ## 3. Travail à faire
-Ancrez vos illustrations et votre exemple d'ADR sur votre **Projet Technique individuel** (la solution de référence du formateur dans `solution-ua-lab/` illustre le cas modèle **TodoList**, sans format Slide).
+Ancrez vos exemples et votre exemple d'ADR sur votre **Projet Technique individuel** *(cet atelier ne contient pas de solution formateur)*.
 
-1. **Étape 1 — Comparer les deux approches :** Expliquez pourquoi déléguer les requêtes Eloquent à un Service facilite les tests.
-2. **Étape 2 — Rédiger un exemple d'ADR :** Structurez un ADR court avec les 4 sections (Contexte, Décision, Conséquences, Alternatives).
-3. **Étape 3 — Tracer le diagramme de séquence :** Écrivez un `sequenceDiagram` Mermaid montrant le trajet Route ➔ Contrôleur ➔ Service ➔ Modèle (cas 200 et 404).
+1. **Étape 1 — Comparer les deux façons de coder :** Expliquez avec vos mots pourquoi séparer le Contrôleur et le Service rend le code plus facile à lire et à tester.
+2. **Étape 2 — Écrire un exemple d'ADR simple :** Rédigez un ADR court avec 3 sections : *Contexte*, *Décision* et *Conséquences*.
+3. **Étape 3 — Tracer le schéma des échanges :** Écrivez un `sequenceDiagram` Mermaid simple montrant : Navigateur ➔ Route ➔ Contrôleur ➔ Service ➔ Base de données (cas `200` et cas `404`).
 
-## 4. Pistes de recherche active
-- Pourquoi faut-il éviter d'écrire des requêtes Eloquent directement dans un contrôleur ?
-- Comment Laravel crée-t-il automatiquement une classe Service passée dans le constructeur d'un contrôleur ?
-- Quelles sont les 4 sections clés d'un ADR ?
-- Comment représenter une branche alternative (`alt` 200 vs 404) dans un `sequenceDiagram` Mermaid ?
-
-## 5. Livrables attendus & Critères de validation
+## 4. Livrables attendus & Critères de validation
 - **Livrable apprenant :** `tutoriels/architecture/architecture-deux-couches-adr/separation-responsabilites/decouvrir-separation-responsabilites.md`
 - **Critères de validation :**
-  - La séparation Contrôleur mince ➔ Service ➔ Modèle Eloquent est clairement expliquée.
-  - La structure d'un ADR et un `sequenceDiagram` Mermaid valide sont présentés.
+  - La séparation Contrôleur léger ➔ Service ➔ Base de données est expliquée simplement.
+  - Un ADR court (Contexte, Décision, Conséquences) et un schéma Mermaid valide sont présents.
   - Les exemples sont ancrés sur votre Projet Technique individuel.
 
-## 6. Glossaire
-- **ADR :** Document court qui garde la trace d'une décision d'architecture technique.
-- **IoC :** Mécanisme de Laravel qui injecte automatiquement les dépendances dans le constructeur d'une classe.
+## 5. Glossaire
+- **ADR :** Fiche courte qui garde la trace d'un choix d'architecture (problème, choix, conséquences).
+- **Service :** Classe PHP qui regroupe la logique de recherche et de préparation des données.

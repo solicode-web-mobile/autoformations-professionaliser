@@ -1,5 +1,5 @@
 ---
-title: "Architecture en 2 couches (MVC + Service) et ADR-01"
+title: "Organiser l'application en 2 parties et écrire un choix technique (ADR)"
 layout: ua
 code: "UA.312.11"
 slug: "architecture-deux-couches-adr"
@@ -8,13 +8,12 @@ ordre: 2
 competence: "C.312"
 domaine: "D.312.1"
 objectif: >
-  Séparer le code en deux couches (Contrôleur mince et classe Service), dessiner les diagrammes de données et de séquence en Mermaid, puis écrire la décision d'architecture ADR-01.
+  Séparer le code d'une application Web en deux parties simples (recevoir la demande du navigateur et traiter les données) puis noter ce choix dans une fiche courte.
 description: >
-  Séparer le code en deux couches (Contrôleur mince et classe Service), dessiner les diagrammes de données et de séquence en Mermaid, puis écrire la décision d'architecture ADR-01.
+  Séparer le code d'une application Web en deux parties simples (recevoir la demande du navigateur et traiter les données) puis noter ce choix dans une fiche courte.
 notions:
-  - "Architecture Decision Record (ADR) : Document court qui explique un choix technique : contexte, décision et conséquences."
-  - "Contrôleur mince : Contrôleur léger qui reçoit la requête HTTP et appelle un Service."
-  - "Injection de dépendances (IoC) : Laravel fournit automatiquement le Service demandé dans le constructeur du contrôleur."
-  - "Diagramme de séquence HTTP en Mermaid : Schéma montrant le trajet de la requête (succès 200 et erreur 404)."
-  - "Séparation des responsabilités : Séparer les vues, la logique métier (Service) et l'accès aux données (Eloquent)."
+  - "Fiche de choix technique (ADR) : Document court qui explique un choix : le problème, la décision et le résultat."
+  - "Contrôleur léger : Contrôleur simple qui reçoit la page demandée et appelle un Service."
+  - "Schéma simple des échanges : Dessiner le trajet d'une demande (page trouvée 200 ou page absente 404)."
+  - "Séparation des rôles : Séparer les pages affichées, la gestion des données (Service) et la base de données."
 ---
