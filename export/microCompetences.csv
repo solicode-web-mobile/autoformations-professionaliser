@@ -5,10 +5,10 @@ permalink: /export/microCompetences.csv
 {%- capture newline %}
 {% endcapture -%}
 "ordre","code","titre","sous_titre","competence_reference","lien","description","reference"
-{%- assign domaines = site.domaines | sort: "ordre" -%}
+{%- assign domaines = site.domaines | sort: "code" -%}
 {%- for p in domaines -%}
   {%- assign comp = site.competences | where: "code", p.competence | first -%}
-  {%- assign _ordre   = p.ordre -%}
+  {%- assign _ordre   = p.ordre | default: p.nav_order | default: forloop.index -%}
   {%- assign _code    = (p.code | append: "") | strip -%}
   {%- assign _titre   = (p.title | append: "") | strip | replace: '"','""' | replace: '\n',' ' | replace: '\r',' ' -%}
   {%- assign _soustitre = "" -%}
