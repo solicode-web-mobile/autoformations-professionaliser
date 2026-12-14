@@ -3,7 +3,7 @@ title: "Tests automatiques PHPUnit sur les données et les pages"
 layout: ua
 code: "UA.331.12"
 slug: "tests-unitaires-feature-couches"
-type: "ua-lab-non-guide"
+type: "ua-tuto"
 ordre: 6
 competence: "C.331"
 domaine: "D.331.1"

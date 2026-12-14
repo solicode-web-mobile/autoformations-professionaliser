@@ -3,7 +3,7 @@ title: "Couches Applicatives : Service, Contrôleurs Minces, Blade et 404"
 layout: ua
 code: "UA.321.13"
 slug: "services-controleurs-vues-blade"
-type: "ua-lab-non-guide"
+type: "ua-tuto"
 ordre: 5
 competence: "C.321"
 domaine: "D.321.1"

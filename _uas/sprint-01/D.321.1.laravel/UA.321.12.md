@@ -3,7 +3,7 @@ title: "Base de données MySQL : Table des articles et données de test"
 layout: ua
 code: "UA.321.12"
 slug: "eloquent-migrations-seeder"
-type: "ua-lab-non-guide"
+type: "ua-tuto"
 ordre: 4
 competence: "C.321"
 domaine: "D.321.1"
