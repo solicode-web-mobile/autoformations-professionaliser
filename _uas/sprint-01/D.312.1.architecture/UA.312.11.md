@@ -14,6 +14,6 @@ description: >
 notions:
   - "Fiche de choix technique (ADR) : Document court qui explique un choix : le problème, la décision et le résultat."
   - "Contrôleur léger : Contrôleur simple qui reçoit la page demandée et appelle un Service."
-  - "Schéma simple des échanges : Dessiner le trajet d'une demande (page trouvée 200 ou page absente 404)."
+  - "Schéma simple des échanges : Dessiner le trajet d'une demande entre les couches de l'application."
   - "Séparation des rôles : Séparer les pages affichées, la gestion des données (Service) et la base de données."
 ---
