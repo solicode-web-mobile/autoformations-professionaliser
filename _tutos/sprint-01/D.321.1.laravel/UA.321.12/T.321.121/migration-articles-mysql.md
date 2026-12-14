@@ -20,7 +20,7 @@ Dans le Sprint 0, votre page `/hello` n'utilisait pas de base de données. Dans 
 
 Vous allez configurer le fichier `.env`, créer la migration `articles` et exécuter la migration pour créer la table.
 
-## 2. Notions Essentielles
+## 3. Notions Essentielles
 
 ### 2.1 Pourquoi utiliser `.env` (et ne pas le mettre dans Git) ?
 Le fichier `.env` contient les réglages privés de votre machine : mot de passe MySQL, nom de la base et clé `APP_KEY`.
@@ -35,12 +35,12 @@ Sans migrations, chaque développeur crée ses tables à la main dans MySQL. Tr�
 - Toute l'équipe obtient exactement les mêmes tables avec une seule commande : `php artisan migrate`.
 - La méthode `up()` crée la table, et la méthode `down()` la supprime en cas d'annulation.
 
-## 3. Pratique & Réalisation Guidée
+## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Configurer la base `blog_laureats_s1` dans `.env` :**
    Vérifiez dans `src/.env` les lignes de connexion MySQL :
 
-```env
+```ini
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -104,6 +104,11 @@ php artisan migrate
 php artisan db:table articles
 ```
 
-## 4. Livrable attendu
+## 5. Livrable attendu
 - **Fichier créé :** `src/database/migrations/*_create_articles_table.php`
 - **Résultat vérifié :** `php artisan db:table articles` affiche toutes les colonnes de la table `articles` dans `blog_laureats_s1`.
+
+## 6. Glossaire
+- **`.env` :** fichier local privé qui stocke les paramètres sensibles (base de données, mots de passe, `APP_KEY`), exclu de Git.
+- **Migration :** fichier PHP versionné dans Git qui crée ou modifie les tables de la base de données de façon identique pour toute l'équipe.
+- **Index (`index()`) :** structure ajoutée sur une colonne pour accélérer les recherches SQL.

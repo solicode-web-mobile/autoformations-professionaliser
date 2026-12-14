@@ -18,7 +18,7 @@ branche: "sprint1"
 ## 1. Contexte & Objectif
 Les contrôleurs appellent les vues `home` et `articles.show`. Au lieu de copier l'en-tête et le pied de page dans chaque fichier, vous allez créer un **layout maître** (`layouts/app.blade.php`) puis la page d'accueil (`home.blade.php`).
 
-## 2. Notions Essentielles
+## 3. Notions Essentielles
 
 ### 2.1 Héritage Blade (`@yield`, `@extends`, `@section`)
 - **`@yield('content')`** dans `layouts/app.blade.php` : définit une zone vide qui sera remplie par chaque page enfant.
@@ -28,7 +28,7 @@ Les contrôleurs appellent les vues `home` et `articles.show`. Au lieu de copier
 - **`@forelse ($articles as $article) ... @empty ... @endforelse` :** parcourt les articles et affiche un message si la liste est vide.
 - **`{% raw %}{{ $articles->links() }}{% endraw %}` :** génère automatiquement les boutons *Précédent / Suivant*.
 
-## 3. Pratique & Réalisation Guidée
+## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Ajouter l'icône du site `src/public/favicon.svg` :**
 
@@ -93,6 +93,11 @@ php artisan serve
 ```
    Ouvrez `http://127.0.0.1:8000/` : la liste des articles publiés s'affiche avec l'icône `BL` dans l'onglet.
 
-## 4. Livrable attendu
+## 5. Livrable attendu
 - **Fichiers créés :** `src/public/favicon.svg`, `src/resources/views/layouts/app.blade.php`, `src/resources/views/home.blade.php`
 - **Résultat vérifié :** la page `/` affiche les articles publiés sans les brouillons.
+
+## 6. Glossaire
+- **Layout maître (`layouts/app.blade.php`) :** gabarit HTML commun (en-tête, navigation, pied de page) réutilisé par toutes les pages.
+- **`@yield` / `@section` :** directives Blade qui définissent une zone dans le layout (`@yield`) et son contenu dans la vue enfant (`@section`).
+- **`@forelse` :** boucle Blade qui gère directement le cas où la liste est vide avec `@empty`.

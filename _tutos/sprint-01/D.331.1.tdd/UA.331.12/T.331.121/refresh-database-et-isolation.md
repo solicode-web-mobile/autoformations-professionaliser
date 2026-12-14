@@ -19,7 +19,7 @@ branche: "sprint1"
 Dans le Sprint 0, vous avez écrit `HelloWorldTest` sans base de données. Dans ce Sprint 1, vos pages lisent des articles dans MySQL.
 Vous allez comprendre à quoi servent les tests automatisés, préparer `.env.testing` et comprendre le rôle de `RefreshDatabase`.
 
-## 2. Notions Essentielles
+## 3. Notions Essentielles
 
 ### 2.1 À quoi servent les tests automatisés et quels sont leurs 2 types ?
 Un **test automatisé** vérifie en quelques secondes que votre code fonctionne toujours après une modification, sans tout tester à la main dans le navigateur.
@@ -31,7 +31,7 @@ On utilise 2 types de tests :
 - **Base dédiée (`blog_laureats_s1_test`) :** les tests ne doivent jamais effacer vos vrais articles de développement (`blog_laureats_s1`).
 - **Ce que fait `RefreshDatabase` :** avant d'exécuter les tests, Laravel crée les tables dans `blog_laureats_s1_test`. Ensuite, après **chaque** test, il annule les ajouts pour remettre la base à zéro. Ainsi, un test ne gêne jamais le test suivant.
 
-## 3. Pratique & Réalisation Guidée
+## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Créer `.env.testing` et générer sa clé `APP_KEY` :**
    Dans `src/`, exécutez :
@@ -53,6 +53,11 @@ php artisan migrate --env=testing
 php artisan test
 ```
 
-## 4. Livrable attendu
+## 5. Livrable attendu
 - **Fichier configuré :** `src/.env.testing` (avec `DB_DATABASE=blog_laureats_s1_test` et `APP_KEY` générée)
 - **Résultat vérifié :** `php artisan test` exécute les tests existants sans erreur `MissingAppKeyException` ni erreur MySQL.
+
+## 6. Glossaire
+- **Test Unitaire (`tests/Unit/`) :** test rapide qui vérifie une classe ou une méthode isolée.
+- **Test Feature (`tests/Feature/`) :** test qui simule une requête HTTP complète et vérifie la réponse retournée.
+- **`RefreshDatabase` :** trait Laravel qui réinitialise la base de test après chaque test pour garantir leur indépendance.

@@ -19,7 +19,7 @@ branche: "sprint1"
 Dans le Sprint 1, vous avez choisi une architecture en 2 couches : **Contrôleur léger ➔ Service métier**.
 Vous allez créer `ArticleService` pour regrouper la lecture des articles et le calcul du temps de lecture, puis tester chaque méthode dans la console.
 
-## 2. Notions Essentielles
+## 3. Notions Essentielles
 
 ### 2.1 Pourquoi créer un Service ?
 Un contrôleur doit rester court : il reçoit la demande HTTP et affiche la vue.
@@ -30,7 +30,7 @@ La classe **Service** (`app/Services/ArticleService.php`) contient les règles m
 - **`getPublishedArticleOrFail(int $id)` :** cherche un article publié avec `find($id)`. S'il est absent ou brouillon, elle lance une erreur `ModelNotFoundException`.
 - **`calculateReadingTime(string $content)` :** retire les balises HTML (`strip_tags`), compte les mots (`str_word_count`) et divise par 200 mots par minute (`max(1, ...)`).
 
-## 3. Pratique & Réalisation Guidée
+## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Créer `src/app/Services/ArticleService.php` :**
 
@@ -91,6 +91,11 @@ $service->calculateReadingTime('Un texte court de test');
 exit
 ```
 
-## 4. Livrable attendu
+## 5. Livrable attendu
 - **Fichier créé :** `src/app/Services/ArticleService.php`
 - **Résultat vérifié :** les 3 appels dans Tinker retournent le nombre d'articles publiés, le titre de l'article `1` et `1` minute de lecture.
+
+## 6. Glossaire
+- **Service métier :** classe PHP qui regroupe les règles métier et les requêtes vers les modèles, hors des contrôleurs.
+- **Pagination (`LengthAwarePaginator`) :** découpage d'une longue liste d'éléments en plusieurs pages avec le nombre total de résultats.
+- **`ModelNotFoundException` :** exception lancée par Laravel lorsqu'un enregistrement demandé n'existe pas.

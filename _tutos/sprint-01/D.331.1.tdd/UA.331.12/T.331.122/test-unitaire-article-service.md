@@ -18,7 +18,7 @@ branche: "sprint1"
 ## 1. Contexte & Objectif
 Vous allez écrire un **test unitaire** pour `ArticleService` afin de prouver qu'il retourne uniquement les articles publiés, qu'il rejette les brouillons et qu'il calcule bien le temps de lecture.
 
-## 2. Notions Essentielles
+## 3. Notions Essentielles
 
 ### 2.1 Préparer chaque test avec `setUp()`
 La méthode `setUp()` s'exécute automatiquement avant chaque méthode de test. On y crée `$this->articleService = new ArticleService();` pour éviter de le répéter.
@@ -27,7 +27,7 @@ La méthode `setUp()` s'exécute automatiquement avant chaque méthode de test. 
 Si l'on demande un brouillon ou un ID inexistant à `getPublishedArticleOrFail()`, le service doit lancer `ModelNotFoundException`.
 On écrit `$this->expectException(ModelNotFoundException::class);` juste avant l'appel pour vérifier que l'erreur est bien déclenchée.
 
-## 3. Pratique & Réalisation Guidée
+## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Générer le test unitaire :**
 
@@ -90,6 +90,11 @@ class ArticleServiceTest extends TestCase
 php artisan test --filter=ArticleServiceTest
 ```
 
-## 4. Livrable attendu
+## 5. Livrable attendu
 - **Fichier créé :** `src/tests/Unit/ArticleServiceTest.php`
 - **Résultat vérifié :** tous les tests de `ArticleServiceTest` passent au vert (`PASS`).
+
+## 6. Glossaire
+- **`setUp()` :** méthode exécutée automatiquement avant chaque test pour préparer les objets nécessaires.
+- **`expectException(...)` :** assertion PHPUnit qui vérifie qu'une erreur précise est bien lancée.
+- **Assertion (`assertSame`) :** vérification qui compare la valeur obtenue avec la valeur attendue.

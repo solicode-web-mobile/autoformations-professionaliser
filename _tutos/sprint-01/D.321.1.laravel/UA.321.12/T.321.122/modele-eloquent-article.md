@@ -18,7 +18,7 @@ branche: "sprint1"
 ## 1. Contexte & Objectif
 La table `articles` existe maintenant dans MySQL. Vous allez créer le modèle PHP `Article` pour lire et enregistrer des articles sans écrire de SQL à la main, puis le tester dans la console.
 
-## 2. Notions Essentielles
+## 3. Notions Essentielles
 
 ### 2.1 Qu'est-ce qu'un ORM (*Object-Relational Mapping*) ?
 Un **ORM** fait le pont entre votre base de données relationnelle (MySQL) et vos objets PHP.
@@ -31,7 +31,7 @@ Un **ORM** fait le pont entre votre base de données relationnelle (MySQL) et vo
 - **`casts()` :** convertit automatiquement les données lues depuis MySQL (`is_published` devient un `boolean`, `published_at` devient un objet date `datetime`, `reading_time` devient un `integer`).
 - **`scopePublished(Builder $query)` :** filtre réutilisable qui garde uniquement les articles publiés (`is_published = true`, `published_at` non nul et déjà atteint).
 
-## 3. Pratique & Réalisation Guidée
+## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Générer le modèle `Article` :**
 
@@ -109,6 +109,12 @@ $a->delete();
 exit
 ```
 
-## 4. Livrable attendu
+## 5. Livrable attendu
 - **Fichier créé :** `src/app/Models/Article.php`
 - **Résultat vérifié :** `Article::published()->count()` retourne `1` dans Tinker avant suppression de la ligne de test.
+
+## 6. Glossaire
+- **ORM (*Object-Relational Mapping*) :** outil qui relie les tables d'une base de données aux classes PHP pour manipuler les données comme des objets.
+- **Eloquent :** l'ORM intégré à Laravel.
+- **`#[Fillable]` :** attribut qui définit la liste des colonnes autorisées lors d'une insertion ou mise à jour en masse.
+- **Scope (`scopePublished`) :** filtre réutilisable défini sur un modèle Eloquent.

@@ -18,13 +18,13 @@ branche: "sprint1"
 ## 1. Contexte & Objectif
 Votre modèle `Article` fonctionne. Pour afficher des articles sur le site et écrire des tests plus tard, vous devez remplir la table `articles` avec des données réalistes.
 
-## 2. Notions Essentielles
+## 3. Notions Essentielles
 
 ### 2.1 Différence entre Factory et Seeder
 - **Factory (`ArticleFactory`) :** fabrique de fausses données générées automatiquement avec `fake()`. On ajoute aussi une méthode `draft()` (`$this->state(...)`) pour créer facilement un brouillon.
 - **Seeder (`ArticleSeeder`) :** script qui insère les données de démarrage dans la base locale (des articles réalistes + des brouillons).
 
-## 3. Pratique & Réalisation Guidée
+## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Créer `ArticleFactory` :**
 
@@ -90,6 +90,11 @@ php artisan db:seed
 php artisan tinker --execute="echo 'Total: ' . App\Models\Article::count() . ' | Publiés: ' . App\Models\Article::published()->count();"
 ```
 
-## 4. Livrable attendu
+## 5. Livrable attendu
 - **Fichiers créés :** `src/database/factories/ArticleFactory.php`, `src/database/seeders/ArticleSeeder.php`, `src/database/seeders/DatabaseSeeder.php`
 - **Résultat vérifié :** la commande Tinker affiche les articles enregistrés et sépare bien le total des articles publiés.
+
+## 6. Glossaire
+- **Factory :** classe qui génère automatiquement de fausses données réalistes pour les tests ou le développement.
+- **Seeder :** script qui insère un jeu de données initiales dans la base de données locale.
+- **State (`draft()`) :** variante d'une Factory qui modifie certains champs (par exemple pour créer un brouillon).

@@ -18,14 +18,14 @@ branche: "sprint1"
 ## 1. Contexte & Objectif
 `ArticleServiceTest` vérifie votre Service. Vous allez maintenant écrire un **test Feature** (`ArticleConsultationTest`) pour vérifier les vraies pages HTML retournées par `/` et `/articles/{id}`.
 
-## 2. Notions Essentielles
+## 3. Notions Essentielles
 
 ### 2.1 Vérifier ce qui est visible et ce qui est caché
 - **`$response->assertSee($titre)` :** vérifie que l'article publié apparaît dans le HTML.
 - **`$response->assertDontSee($brouillon)` :** vérifie qu'un article brouillon n'apparaît **pas** sur la page d'accueil.
 - **`$response->assertStatus(404)` :** vérifie qu'un brouillon ou un ID inconnu renvoie bien une erreur `404`.
 
-## 3. Pratique & Réalisation Guidée
+## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Générer le test Feature :**
 
@@ -84,6 +84,11 @@ class ArticleConsultationTest extends TestCase
 php artisan test
 ```
 
-## 4. Livrable attendu
+## 5. Livrable attendu
 - **Fichier créé :** `src/tests/Feature/ArticleConsultationTest.php`
 - **Résultat vérifié :** `php artisan test` passe à 100 % au vert (`HelloWorldTest`, `ArticleServiceTest`, `ArticleConsultationTest`). Vous avez obtenu le résultat complet du Sprint 1.
+
+## 6. Glossaire
+- **`$this->get(...)` :** méthode PHPUnit/Laravel qui simule une requête HTTP `GET` sur une route.
+- **`assertSee` / `assertDontSee` :** assertions qui vérifient qu'un texte est présent ou absent dans le HTML généré.
+- **`assertStatus(404)` :** assertion qui vérifie le code de réponse HTTP retourné par l'application.

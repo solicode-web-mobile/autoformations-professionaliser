@@ -18,7 +18,7 @@ branche: "sprint1"
 ## 1. Contexte & Objectif
 Votre `ArticleService` fonctionne. Vous allez maintenant créer les deux contrôleurs minces (`HomeController` et `ArticleController`) et configurer les routes dans `routes/web.php`.
 
-## 2. Notions Essentielles
+## 3. Notions Essentielles
 
 ### 2.1 L'injection de dépendances expliquée simplement
 Normalement, pour utiliser une classe, on écrit `$service = new ArticleService();`.
@@ -28,7 +28,7 @@ Avec l'**injection de dépendances**, vous écrivez simplement `ArticleService $
 - **`->name('articles.show')` :** donne un nom à l'URL pour ne pas écrire `/articles/...` en dur dans les vues.
 - **`->whereNumber('id')` :** accepte uniquement des chiffres pour `{id}` (ex. `/articles/1` est valide, `/articles/abc` est refusé).
 
-## 3. Pratique & Réalisation Guidée
+## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Créer `HomeController` :**
 
@@ -117,6 +117,11 @@ Route::get('/hello', [HelloWorldController::class, 'index'])->name('hello');
 php artisan route:list
 ```
 
-## 4. Livrable attendu
+## 5. Livrable attendu
 - **Fichiers créés/modifiés :** `HomeController.php`, `ArticleController.php`, `routes/web.php`
 - **Résultat vérifié :** `php artisan route:list` affiche les routes `home` (`/`), `articles.show` (`/articles/{id}`) et `hello` (`/hello`).
+
+## 6. Glossaire
+- **Contrôleur mince :** contrôleur qui délègue le travail au Service métier et retourne simplement la vue.
+- **Injection de dépendances :** mécanisme par lequel Laravel crée et fournit automatiquement les objets demandés dans `__construct(...)`.
+- **Route nommée (`->name(...)`) :** identifiant logique donné à une URL pour la générer proprement dans le code et les vues.
