@@ -17,7 +17,7 @@ livrable_sprint: "sprints/sprint-1.md"
 ---
 
 ## 1. Travail à Faire
-Analysez la User Story prioritaire **US-01**, découpez-la en tâches techniques concrètes (Base de données, Back-end, Front-end, Tests), rédigez la fiche d'engagement `sprints/sprint-1.md`, puis publiez les tâches dans les **Issues GitHub** du dépôt avant de démarrer le Sprint 1.
+Analysez la User Story prioritaire **US-01**, découpez-la en tâches techniques concrètes (Conception UML/ADR-01, Base de données, Back-end, Front-end, Tests et Clôture), rédigez la fiche d'engagement `sprints/sprint-1.md`, puis publiez les tâches dans les **Issues GitHub** du dépôt avant de démarrer le Sprint 1.
 
 > **Énoncé de US-01 — Lire un article (Epic 1, 2 pts) :**  
 > *« En tant que lecteur, je veux lire un article publié complet afin de découvrir les conseils d'un lauréat. »*
@@ -29,7 +29,7 @@ Analysez la User Story prioritaire **US-01**, découpez-la en tâches techniques
 
 ## 3. Étapes de Réalisation
 
-1. **Étape 1 — Découper US-01 en tâches techniques :** À partir de `scrum/product-backlog.md`, listez les tâches de **US-01** sur les 4 axes : Base de données, Back-end, Front-end et Tests.
+1. **Étape 1 — Découper US-01 en tâches techniques :** À partir de `scrum/product-backlog.md`, listez les tâches de **US-01** sur tous les axes du Sprint 1 : Conception (UML, ADR-01), Base de données, Back-end, Front-end, Tests et Clôture (DoD, Review, Rétrospective).
 2. **Étape 2 — Rédiger `sprints/sprint-1.md` :** Créez `sprints/sprint-1.md` avec l'objectif du Sprint 1 (Sprint Goal), les critères d'acceptation de **US-01**, le découpage des tâches et la Definition of Done du Sprint 1.
 3. **Étape 3 — Publier les tâches dans les Issues GitHub :** Créez une **Issue GitHub** par tâche sur votre dépôt en mentionnant `US-01`. *(Le tableau Kanban sera utilisé dans les sessions suivantes, après maîtrise de la gestion des Issues.)*
 
@@ -38,5 +38,5 @@ Analysez la User Story prioritaire **US-01**, découpez-la en tâches techniques
   - `sprints/sprint-1.md`
   - **Issues GitHub** créées sur votre dépôt pour chaque tâche technique de `US-01`.
 - **Critères de validation :**
-  - `sprints/sprint-1.md` relie clairement `US-01` aux tâches techniques (Base de données, Back-end, Front-end, Tests) et formalise la DoD.
+  - `sprints/sprint-1.md` relie clairement `US-01` à l'ensemble des tâches du Sprint 1 (Conception, Base de données, Back-end, Front-end, Tests, Clôture) et formalise la DoD.
   - Chaque tâche est publiée en Issue GitHub et reliée à `US-01`.
