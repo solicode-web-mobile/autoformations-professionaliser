@@ -24,7 +24,7 @@ data_code_solution: ""
 </script>
 
 ## 1. Contexte & Objectif
-Nous allons écrire un test **Feature** (`HelloWorldTest`) qui appelle la route `/hello` du **Blog des Lauréats** et vérifie automatiquement que la page répond bien (statut `200`) et affiche les informations PHP, Laravel et MySQL.
+Nous allons écrire un test **Feature** (`HelloWorldTest`) qui appelle la route `/hello` du **Blog des Lauréats** et vérifie automatiquement que la page répond bien (statut `200`) et affiche les versions PHP et Laravel.
 
 ## 2. Notions Essentielles
 
@@ -37,14 +37,30 @@ Avec `$this->get('/hello')`, PHPUnit envoie une requête `GET` vers votre applic
 
 ## 3. Pratique & Réalisation Guidée
 
-1. **Étape 1 — Générer `HelloWorldTest` :**
+1. **Étape 1 — Installer et configurer l'extension VS Code `PHPUnit & Pest Test Explorer` :**
+   Installez l'extension **`PHPUnit & Pest Test Explorer`** (`recca0120.vscode-phpunit` — [VS Marketplace](https://marketplace.visualstudio.com/items?itemName=recca0120.vscode-phpunit)) dans VS Code, puis ajoutez cette configuration dans `.vscode/settings.json` :
+
+```json
+{
+    "hide-files.files": [],
+    "phpunit.php": "C:\\php_8.5\\php.exe",
+    "phpunit.phpunit": "${workspaceFolder}/realisation-globale/src/vendor/bin/phpunit",
+    "phpunit.args": [
+        "-c",
+        "${workspaceFolder}/realisation-globale/src/phpunit.xml"
+    ],
+    "phpunit.saveBeforeTest": true
+}
+```
+
+2. **Étape 2 — Générer `HelloWorldTest` :**
    Dans le dossier `src/`, créez le test Feature :
 
 ```bash
 php artisan make:test HelloWorldTest
 ```
 
-2. **Étape 2 — Écrire le test de la route `/hello` :**
+3. **Étape 3 — Écrire le test de la route `/hello` :**
    Remplacez le contenu de `src/tests/Feature/HelloWorldTest.php` par :
 
 ```php
@@ -64,13 +80,12 @@ class HelloWorldTest extends TestCase
         $response->assertSee('Blog des Lauréats — Hello World');
         $response->assertSee('Laravel ' . app()->version());
         $response->assertSee('PHP ' . PHP_VERSION);
-        $response->assertSee('Connecté');
     }
 }
 ```
 
-3. **Étape 3 — Exécuter toute la suite de tests :**
-   Depuis le dossier `src/`, lancez :
+4. **Étape 4 — Exécuter toute la suite de tests :**
+   Lancez les tests depuis le Test Explorer VS Code (extension `PHPUnit & Pest Test Explorer`) ou en ligne de commande depuis `src/` :
 
 ```bash
 php artisan test
@@ -80,6 +95,6 @@ php artisan test
 - **Code source sous `src/` :** `src/tests/Feature/HelloWorldTest.php`
 - **Résultat de référence du formateur :** [HelloWorldTest.php (solution-imitation-n3)](https://github.com/labs-web/solution-imitation-n3/blob/main/sprint-00/src/tests/Feature/HelloWorldTest.php)
 - **Critères de validation :**
-  - Les tests utilisent uniquement la base `blog_laureats_test` (`.env.testing`).
-  - `HelloWorldTest` vérifie le statut 200 et les textes `Blog des Lauréats — Hello World`, `Laravel`, `PHP` et `Connecté`.
-  - `php artisan test` passe à 100 % au vert.
+  - L'extension `PHPUnit & Pest Test Explorer` (`recca0120.vscode-phpunit`) est installée et configurée dans `.vscode/settings.json`.
+  - `HelloWorldTest` vérifie le statut 200 et les textes `Blog des Lauréats — Hello World`, `Laravel` et `PHP`.
+  - `php artisan test` (ou le Test Explorer VS Code) passe à 100 % au vert.

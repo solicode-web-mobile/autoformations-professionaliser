@@ -1,7 +1,7 @@
 ---
 layout: tuto
 title: "Créer la route /hello et la vue Hello World"
-sous_titre: "Comprendre le cycle Route → Contrôleur → Vue Blade et afficher l'état MySQL sur /hello"
+sous_titre: "Comprendre le cycle Route → Contrôleur → Vue Blade et afficher la version de PHP sur /hello"
 slug: "creer-route-hello-world"
 slug_domaine: "laravel"
 slug_ua: "installation-hello-world-laravel"
@@ -24,14 +24,14 @@ data_code_solution: ""
 </script>
 
 ## 1. Contexte & Objectif
-Maintenant que Laravel et MySQL sont installés dans `src/`, nous allons créer la première page du **Blog des Lauréats** sur l'adresse `/hello`. Elle affichera la version de PHP, la version de Laravel et l'état de la connexion à MySQL.
+Maintenant que Laravel est installé dans `src/`, nous allons créer la première page du **Blog des Lauréats** sur l'adresse `/hello`. Elle affichera simplement la version de PHP et la version de Laravel, sans utiliser de base de données.
 
 ## 2. Notions Essentielles
 
 ### 2.1 Le cycle d'une requête dans Laravel (MVC)
 Quand un utilisateur ouvre `/hello` dans son navigateur, Laravel suit 3 étapes simples :
 1. **Route (`routes/web.php`) :** lit l'adresse `/hello` et appelle le bon contrôleur.
-2. **Contrôleur (`HelloWorldController`) :** prépare les données (versions PHP/Laravel et test MySQL).
+2. **Contrôleur (`HelloWorldController`) :** prépare les données (versions PHP et Laravel).
 3. **Vue Blade (`hello.blade.php`) :** affiche les données dans une page HTML stylisée avec Tailwind CSS.
 
 ### 2.2 Envoyer des données du contrôleur vers la vue
@@ -40,7 +40,7 @@ Dans un contrôleur, on utilise `return view('hello', [...]);` pour envoyer des 
 ## 3. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Créer `HelloWorldController` :**
-   La commande `php artisan make:controller` crée automatiquement la classe dans `src/app/Http/Controllers/`. Nous ajoutons ensuite la méthode `index()` pour vérifier la connexion MySQL et envoyer les informations à la vue :
+   La commande `php artisan make:controller` crée automatiquement la classe dans `src/app/Http/Controllers/`. Nous ajoutons ensuite la méthode `index()` pour envoyer les versions PHP et Laravel à la vue :
 
 ```bash
 php artisan make:controller HelloWorldController
@@ -54,27 +54,14 @@ php artisan make:controller HelloWorldController
 namespace App\Http\Controllers;
 
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\DB;
-use Throwable;
 
 class HelloWorldController extends Controller
 {
     public function index(): View
     {
-        $mysqlConnected = false;
-
-        try {
-            DB::connection()->getPdo();
-            $mysqlConnected = true;
-        } catch (Throwable) {
-            $mysqlConnected = false;
-        }
-
         return view('hello', [
             'phpVersion' => PHP_VERSION,
             'laravelVersion' => app()->version(),
-            'mysqlConnected' => $mysqlConnected,
-            'databaseName' => config('database.connections.mysql.database'),
         ]);
     }
 }
@@ -97,7 +84,7 @@ Route::get('/hello', [HelloWorldController::class, 'index'])->name('hello');
 ```
 
 3. **Étape 3 — Créer la vue `src/resources/views/hello.blade.php` :**
-   Les vues Blade sont placées dans `src/resources/views/` et utilisent des accolades doubles pour afficher les variables PHP en sécurité. Créez `src/resources/views/hello.blade.php` pour présenter les 3 cartes (PHP, Laravel, MySQL) avec Tailwind CSS :
+   Les vues Blade sont placées dans `src/resources/views/` et utilisent des accolades doubles pour afficher les variables PHP en sécurité. Créez `src/resources/views/hello.blade.php` pour présenter les 2 cartes (PHP et Laravel) avec Tailwind CSS :
 
 ```html
 {% raw %}
@@ -120,11 +107,11 @@ Route::get('/hello', [HelloWorldController::class, 'index'])->name('hello');
                     Blog des Lauréats — Hello World
                 </h1>
                 <p class="mt-1 text-sm text-slate-600">
-                    Vérification de la pile PHP 8.5, Laravel 13, Tailwind CSS et MySQL 8.0.
+                    Vérification de la pile PHP {{ $phpVersion }}, Laravel 13 et Tailwind CSS.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Runtime PHP</p>
                     <p class="mt-1 text-lg font-bold text-slate-900">PHP {{ $phpVersion }}</p>
@@ -133,17 +120,6 @@ Route::get('/hello', [HelloWorldController::class, 'index'])->name('hello');
                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Framework</p>
                     <p class="mt-1 text-lg font-bold text-slate-900">Laravel {{ $laravelVersion }}</p>
-                </div>
-
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Base de données MySQL</p>
-                    @if($mysqlConnected)
-                        <p class="mt-1 text-lg font-bold text-emerald-700">Connecté</p>
-                        <p class="mt-1 text-xs text-slate-600">Base : {{ $databaseName }}</p>
-                    @else
-                        <p class="mt-1 text-lg font-bold text-amber-700">Non connecté</p>
-                        <p class="mt-1 text-xs text-slate-600">Base cible : {{ $databaseName }}</p>
-                    @endif
                 </div>
             </div>
         </div>
@@ -154,7 +130,7 @@ Route::get('/hello', [HelloWorldController::class, 'index'])->name('hello');
 ```
 
 4. **Étape 4 — Vérifier dans le navigateur :**
-   La commande `php artisan serve` démarre un serveur de développement local sur le port 8000. Ouvrez `http://127.0.0.1:8000/hello` dans votre navigateur pour vérifier que les 3 cartes et le statut `Connecté` s'affichent bien :
+   La commande `php artisan serve` démarre un serveur de développement local sur le port 8000. Ouvrez `http://127.0.0.1:8000/hello` dans votre navigateur pour vérifier que les versions PHP et Laravel s'affichent bien :
 
 ```bash
 php artisan serve
@@ -168,4 +144,4 @@ php artisan serve
 - **Résultat de référence du formateur :** [hello.blade.php (solution-imitation-n3)](https://github.com/labs-web/solution-imitation-n3/blob/main/sprint-00/src/resources/views/hello.blade.php)
 - **Critères de validation :**
   - La page `/hello` s'affiche avec un statut HTTP 200.
-  - Les versions PHP, Laravel et le statut `Connecté` de MySQL apparaissent à l'écran.
+  - Les versions de PHP et de Laravel apparaissent à l'écran (sans base de données).
