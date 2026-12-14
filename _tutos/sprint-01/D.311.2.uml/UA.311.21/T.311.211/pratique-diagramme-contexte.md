@@ -29,8 +29,23 @@ Cet atelier vous fait pratiquer le diagramme de contexte et le diagramme de cas 
 Ancrez vos diagrammes et exemples sur votre **Projet Technique individuel** *(cet atelier ne contient pas de solution formateur)*.
 
 1. **Étape 1 — Identifier les acteurs :** Listez les acteurs primaires et secondaires de votre Projet Technique.
-2. **Étape 2 — Dessiner le diagramme de contexte :** Rédigez un bloc `flowchart LR` Mermaid montrant le système comme une boîte noire.
-3. **Étape 3 — Modéliser les cas d'utilisation :** Écrivez les cas d'utilisation principaux en Mermaid et reliez-les à vos besoins.
+2. **Étape 2 — Dessiner le diagramme de contexte (`usecase-beta`) :** Utilisez la syntaxe officielle [Mermaid Use Case (`usecase-beta`)](https://mermaid.js.org/syntax/usecase.html) en représentant le système comme un rectangle `[...]` et les messages sur les liens (`Acteur -- Message -- Systeme`) :
+
+```mermaid
+usecase-beta
+actor Visiteur("Visiteur")
+Blog[Blog des Lauréats]
+Visiteur -- Consulte les articles -- Blog
+```
+
+3. **Étape 3 — Modéliser les cas d'utilisation (`usecase-beta`) :** Écrivez les cas d'utilisation principaux entre parenthèses `(...)` (`Cas(Libellé)`) reliés à vos besoins :
+
+```mermaid
+usecase-beta
+actor Visiteur("Visiteur")
+Lire(Consulter la liste des articles)
+Visiteur -- Demande la page -- Lire
+```
 
 ## 4. Livrables attendus & Critères de validation
 - **Livrable apprenant :** `tutoriels/uml/modelisation-uml-contexte-uc/pratique-diagramme-contexte/decouvrir-pratique-diagramme-contexte.md`

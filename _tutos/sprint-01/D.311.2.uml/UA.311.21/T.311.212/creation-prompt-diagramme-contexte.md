@@ -26,8 +26,8 @@ Modélisez le diagramme de contexte (acteurs `Visiteur` et `Lauréat`) et les ca
 ## 3. Étapes de Réalisation
 
 1. **Étape 1 — Créer le fichier de conception :** Ouvrez ou créez le fichier `docs/conception/uml-contexte-usecases.md`.
-2. **Étape 2 — Écrire le diagramme de contexte boîte noire :** Ajoutez un bloc `flowchart LR` isolant le système *Blog des Lauréats* et ses acteurs externes (`Visiteur`, `Lauréat`).
-3. **Étape 3 — Modéliser les cas d'utilisation de US-01 :** Décrivez en Mermaid les cas d'utilisation du Sprint 1 (*Consulter la page d'accueil*, *Lire un article publié*) et reliez-les à `US-01`.
+2. **Étape 2 — Écrire le diagramme de contexte boîte noire (`usecase-beta`) :** Utilisez la syntaxe officielle [Mermaid Use Case](https://mermaid.js.org/syntax/usecase.html) avec `usecase-beta`, le système entre crochets (`Blog[Blog des Lauréats]`) et ses acteurs externes (`Visiteur`, `Lauréat`) reliés par `Acteur -- Message -- Blog`.
+3. **Étape 3 — Modéliser les cas d'utilisation de US-01 (`usecase-beta`) :** Décrivez en `usecase-beta` (ellipses `(...)` dans un `systemBoundary "Blog des Lauréats"`) les cas d'utilisation du Sprint 1 (*Consulter la liste des articles publiés*, *Lire un article publié*) et reliez-les à `US-01`.
 
 ## 4. Livrables & Critères de Validation
 - **Livrable attendu :** `docs/conception/uml-contexte-usecases.md`.
