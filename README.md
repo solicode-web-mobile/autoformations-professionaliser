@@ -11,7 +11,28 @@ Rédige les supports finaux et publie le portail web d'autoformation Jekyll N3 (
 
 ---
 
-## 2. Initialisation & Synchronisation du Poste (Instruction Concepteur)
+## 2. Installation du Site Jekyll (Uniquement le Sous-Module `core`)
+
+Pour faire fonctionner le site Jekyll localement sans cloner les sous-modules IA et Data-Hubs, initialisez **uniquement** le sous-module `core` (`autoformation-core.git`) :
+
+```powershell
+git clone https://github.com/solicode-web-mobile/autoformations-professionaliser.git
+cd autoformations-professionaliser
+git submodule update --init core
+bundle install
+bundle exec jekyll serve
+```
+
+Si ce dépôt est déjà monté dans le Hub `ai-spartel-workbench/autoformation-n3/` et que tous les sous-modules ont été initialisés par erreur :
+
+```powershell
+git -C autoformation-n3 submodule deinit -f .agents .base-agents data-projets data-n3 data-solution-n3 consultation-yml
+git -C autoformation-n3 submodule update --init core
+```
+
+---
+
+## 3. Initialisation & Synchronisation du Poste Agent (Optionnel — Mode Autonome)
 
 Cet espace de travail a été amorcé par la compétence **`ai-workbench`** (Jour 0).  
 Pour équiper complètement cet agent (compétences métiers et sous-modules partagés), exécutez la compétence socle **`agent-dev`** :
@@ -28,7 +49,7 @@ Cette commande effectue automatiquement :
 
 ---
 
-## 3. Commandes Utiles de l'Agent
+## 4. Commandes Utiles de l'Agent
 
 ### Vérifier la synchronisation (mode prévisualisation) :
 ```powershell
@@ -48,7 +69,7 @@ node .base-agents/skills/skills-dev/scripts/validate-skills.cjs
 
 ---
 
-## 4. Règles de Gouvernance Actives (`.agents/rules/`)
+## 5. Règles de Gouvernance Actives (`.agents/rules/`)
 Les règles de gouvernance directes sont extraites dans `.agents/rules/` :
 - `01-persona-editeur-publication-n3.md`
 - `02-interaction.md`
