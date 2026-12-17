@@ -1,12 +1,12 @@
 ---
 title: "Contrôler la qualité (DoD) et clôturer le Sprint 1"
 layout: ua
-code: "UA.351.24"
+code: "UA.352.12"
 slug: "cloture-sprint1"
 type: "ua-tache"
 ordre: 8
-competence: "C.351"
-domaine: "D.351.2"
+competence: "C.352"
+domaine: "D.352.1"
 objectif: >
   Vérifier la conformité à la Definition of Done, préparer le backlog du Sprint 2 et clôturer le Sprint 1 par la Review et la Rétrospective.
 description: >

@@ -3,12 +3,12 @@ layout: tuto
 title: "Contrôler la qualité et rédiger le rapport DoD (Sprint 1)"
 sous_titre: "Vérifier chaque critère binaire OK/KO et valider les 11 tests PHPUnit"
 slug: "controle-qualite-rapport-dod-s1"
-slug_domaine: "realisation-projet"
+slug_domaine: "realisation-projet-sprints"
 slug_ua: "cloture-sprint1"
 permalink: /tutos/controle-qualite-rapport-dod-s1/
-tuto_id: "T.351.241"
+tuto_id: "T.352.121"
 version: "normal"
-ua: "UA.351.24"
+ua: "UA.352.12"
 type: "tuto-tache"
 etape: 1140
 nav_order: 1

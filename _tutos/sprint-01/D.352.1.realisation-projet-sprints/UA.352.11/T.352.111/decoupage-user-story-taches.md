@@ -3,12 +3,12 @@ layout: tuto
 title: "Planifier le Sprint 1, découper US-01 et publier les Issues GitHub"
 sous_titre: "Rédiger sprints/sprint-1.md et publier les tâches techniques de US-01 dans GitHub Issues"
 slug: "decoupage-user-story-taches"
-slug_domaine: "realisation-projet"
+slug_domaine: "realisation-projet-sprints"
 slug_ua: "cadrage-execution-sprint1"
 permalink: /tutos/decoupage-user-story-taches/
-tuto_id: "T.351.231"
+tuto_id: "T.352.111"
 version: "normal"
-ua: "UA.351.23"
+ua: "UA.352.11"
 type: "tuto-tache"
 etape: 1000
 nav_order: 1

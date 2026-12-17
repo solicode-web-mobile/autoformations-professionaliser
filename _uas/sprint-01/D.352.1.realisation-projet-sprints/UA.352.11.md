@@ -1,12 +1,12 @@
 ---
 title: "Planifier le Sprint 1 et analyser US-01"
 layout: ua
-code: "UA.351.23"
+code: "UA.352.11"
 slug: "cadrage-execution-sprint1"
 type: "ua-tache"
 ordre: 1
-competence: "C.351"
-domaine: "D.351.2"
+competence: "C.352"
+domaine: "D.352.1"
 objectif: >
   Découper la User Story US-01 en tâches techniques et préparer la fiche d'engagement du Sprint 1.
 description: >

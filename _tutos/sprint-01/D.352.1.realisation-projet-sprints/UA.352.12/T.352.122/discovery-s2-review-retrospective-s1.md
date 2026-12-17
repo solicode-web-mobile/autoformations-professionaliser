@@ -3,12 +3,12 @@ layout: tuto
 title: "Clôturer le Sprint 1 (Discovery S2, Review et Rétrospective)"
 sous_titre: "Affiner le backlog du Sprint 2, animer la Review 1 et faire le bilan"
 slug: "discovery-s2-review-retrospective-s1"
-slug_domaine: "realisation-projet"
+slug_domaine: "realisation-projet-sprints"
 slug_ua: "cloture-sprint1"
 permalink: /tutos/discovery-s2-review-retrospective-s1/
-tuto_id: "T.351.242"
+tuto_id: "T.352.122"
 version: "normal"
-ua: "UA.351.24"
+ua: "UA.352.12"
 type: "tuto-tache"
 etape: 1141
 nav_order: 2

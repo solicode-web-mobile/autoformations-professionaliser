@@ -27,14 +27,14 @@ description: |
   4. **Valider et clôturer :** mener des tests d'utilisabilité, vérifier la Definition of Done et préparer le Sprint 2.
 
 uas:
-  - "UA.351.23"
+  - "UA.352.11"
   - "UA.312.11"
   - "UA.311.21"
   - "UA.321.12"
   - "UA.321.13"
   - "UA.331.12"
   - "UA.311.13"
-  - "UA.351.24"
+  - "UA.352.12"
 
 prototype:
   - "Prototype 1"
