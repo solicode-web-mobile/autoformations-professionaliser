@@ -30,13 +30,13 @@ Analysez la User Story prioritaire **US-01**, découpez-la en tâches techniques
 ## 3. Étapes de Réalisation
 
 1. **Étape 1 — Découper US-01 en tâches techniques :** À partir de `scrum/product-backlog.md`, listez les tâches de **US-01** sur tous les axes du Sprint 1 : Conception (UML, ADR-01), Base de données, Back-end, Front-end, Tests et Clôture (DoD, Review, Rétrospective).
-2. **Étape 2 — Rédiger `sprints/sprint-1.md` :** Créez `sprints/sprint-1.md` avec l'objectif du Sprint 1 (Sprint Goal), les critères d'acceptation de **US-01**, le découpage des tâches et la Definition of Done du Sprint 1.
-3. **Étape 3 — Publier les tâches dans les Issues GitHub :** Créez une **Issue GitHub** par tâche sur votre dépôt en mentionnant `US-01`. *(Le tableau Kanban sera utilisé dans les sessions suivantes, après maîtrise de la gestion des Issues.)*
+2. **Étape 2 — Rédiger `sprints/sprint-1.md` :** Créez `sprints/sprint-1.md` avec le niveau d'encadrement (`Découvrir (Imiter)`), l'objectif du Sprint 1 (Sprint Goal), les critères d'acceptation de **US-01**, la liste des **Issues** avec le **message de commit** associé à chaque Issue (incluant `Closes #X`), et la Definition of Done du Sprint 1.
+3. **Étape 3 — Publier les tâches dans les Issues GitHub :** Créez une **Issue GitHub** par tâche sur votre dépôt en mentionnant `US-01`. Pendant la réalisation de la session de formation, **chaque Issue doit être fermée automatiquement par son commit** en ajoutant `Closes #<numéro>` dans le message de commit correspondant. *(Le tableau Kanban sera utilisé dans les sessions suivantes, après maîtrise de la gestion des Issues.)*
 
 ## 4. Livrables & Critères de Validation
 - **Livrables attendus :**
-  - `sprints/sprint-1.md`
+  - `sprints/sprint-1.md` (incluant le niveau d'encadrement, les Issues et les messages de commit).
   - **Issues GitHub** créées sur votre dépôt pour chaque tâche technique de `US-01`.
 - **Critères de validation :**
-  - `sprints/sprint-1.md` relie clairement `US-01` à l'ensemble des tâches du Sprint 1 (Conception, Base de données, Back-end, Front-end, Tests, Clôture) et formalise la DoD.
-  - Chaque tâche est publiée en Issue GitHub et reliée à `US-01`.
+  - `sprints/sprint-1.md` relie clairement `US-01` à l'ensemble des Issues du Sprint 1, précise le message de commit de chaque Issue et formalise la DoD.
+  - Chaque tâche est publiée en Issue GitHub, reliée à `US-01`, et fermée par son commit (`Closes #X`) durant la réalisation de la session.
