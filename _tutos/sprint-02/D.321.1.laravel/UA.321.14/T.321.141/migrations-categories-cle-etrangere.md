@@ -47,13 +47,13 @@ Si la table parent n'existe pas encore, MySQL refuse de créer la clé étrangè
 ### 3.2 Clé étrangère `foreignId()->constrained()->restrictOnDelete()` et `down()`
 Une **clé étrangère** relie une ligne d'une table enfant à une ligne d'une table parent. Avec `restrictOnDelete()`, MySQL bloque la suppression d'une catégorie qui contient encore au moins un article.
 
-**Exemple simplifié (Blog — table `billets` reliée à `rubriques`) :**
+**Exemple simplifié (Blog — table `articles` reliée à `categories`) :**
 
 ```php
 public function up(): void
 {
-    Schema::table('billets', function (Blueprint $table) {
-        $table->foreignId('rubrique_id')
+    Schema::table('articles', function (Blueprint $table) {
+        $table->foreignId('category_id')
             ->nullable()
             ->constrained()
             ->restrictOnDelete();
@@ -62,14 +62,14 @@ public function up(): void
 
 public function down(): void
 {
-    Schema::table('billets', function (Blueprint $table) {
-        $table->dropConstrainedForeignId('rubrique_id');
+    Schema::table('articles', function (Blueprint $table) {
+        $table->dropConstrainedForeignId('category_id');
     });
 }
 ```
 
-- `nullable()` permet d'ajouter la colonne sans erreur même si la table contient déjà des lignes.
-- `constrained()` relie automatiquement `rubrique_id` à la colonne `id` de la table `rubriques`.
+- `nullable()` permet d'ajouter la colonne sans erreur même si la table contient déjà des articles.
+- `constrained()` relie automatiquement `category_id` à la colonne `id` de la table `categories`.
 - Dans `down()`, `dropConstrainedForeignId()` supprime d'abord la contrainte MySQL puis la colonne, afin que `migrate:rollback` fonctionne sans erreur.
 
 ## 4. Pratique & Réalisation Guidée
