@@ -31,7 +31,7 @@ On écrit `$this->expectException(ModelNotFoundException::class);` juste avant l
 
 1. **Étape 1 — Générer le test unitaire :**
 
-```powershell
+```bash
 php artisan make:test ArticleServiceTest --unit
 ```
 
@@ -86,7 +86,7 @@ class ArticleServiceTest extends TestCase
 
 3. **Étape 3 — Exécuter le test unitaire :**
 
-```powershell
+```bash
 php artisan test --filter=ArticleServiceTest
 ```
 

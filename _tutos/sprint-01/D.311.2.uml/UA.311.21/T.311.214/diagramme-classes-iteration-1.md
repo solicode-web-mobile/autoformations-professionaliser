@@ -21,7 +21,7 @@ L'Analyse fonctionnelle du Sprint 1 est terminée. Vous passez maintenant à la 
 
 Vous allez apprendre la différence entre **vue statique** et **vue dynamique**, puis créer l'**Itération 1** du **diagramme de classes statique**.
 
-## 2. Fichiers de départ (à compléter)
+## 2. Fichiers de départ
 - Appuyez-vous sur les fonctionnalités décrites dans `docs/analyse/uml-cas-sprint-1-iteration-1.md` pour identifier les données métier à modéliser.
 
 ## 3. Notions Essentielles

@@ -36,20 +36,20 @@ On utilise 2 types de tests :
 1. **Étape 1 — Créer `.env.testing` et générer sa clé `APP_KEY` :**
    Dans `src/`, exécutez :
 
-```powershell
+```bash
 cp .env.testing.example .env.testing
 php artisan key:generate --env=testing
 ```
 
 2. **Étape 2 — Créer la base de test et lancer les migrations :**
 
-```powershell
+```bash
 php artisan migrate --env=testing
 ```
 
 3. **Étape 3 — Tester immédiatement l'environnement PHPUnit :**
 
-```powershell
+```bash
 php artisan test
 ```
 

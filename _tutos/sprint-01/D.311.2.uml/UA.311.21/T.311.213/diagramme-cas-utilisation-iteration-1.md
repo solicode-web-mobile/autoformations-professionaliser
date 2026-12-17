@@ -21,7 +21,7 @@ Vous avez délimité les acteurs externes du **Blog des Lauréats** dans l'Itér
 
 Vous allez maintenant poursuivre la phase **Analyse** en modélisant les **cas d'utilisation** du Sprint 1 selon deux vues : **par Acteur** et **par Sprint**.
 
-## 2. Fichiers de départ (à compléter)
+## 2. Fichiers de départ
 - Appuyez-vous sur `docs/analyse/uml-contexte-iteration-1.md` *(qui reste inchangé)* et sur le périmètre fonctionnel du Sprint 1 (`sprints/sprint-1.md`).
 
 ## 3. Notions Essentielles

@@ -21,7 +21,7 @@ Vous démarrez la phase **Analyse** pour le **Blog des Lauréats**.
 
 À partir des fiches personas du Sprint 0, vous allez tracer l'**Itération 1** du **diagramme de contexte** du Blog.
 
-## 2. Fichiers de départ (à compléter)
+## 2. Fichiers de départ
 - Consultez `docs/analyse/personas.md` et `scrum/product-backlog.md` issus du Sprint 0 pour identifier les acteurs externes du système.
 
 ## 3. Notions Essentielles

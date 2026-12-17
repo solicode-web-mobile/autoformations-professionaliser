@@ -13,33 +13,61 @@ type: "tuto-sequence"
 etape: 1061
 nav_order: 2
 branche: "sprint1"
+livrable_sprint: "src/app/Models/Article.php"
 ---
 
 ## 1. Contexte & Objectif
 La table `articles` existe maintenant dans MySQL. Vous allez créer le modèle PHP `Article` pour lire et enregistrer des articles sans écrire de SQL à la main, puis le tester dans la console.
 
+## 2. Fichiers de départ
+- La table `articles` créée par votre migration dans `T.321.121`.
+
 ## 3. Notions Essentielles
 
-### 2.1 Qu'est-ce qu'un ORM (*Object-Relational Mapping*) ?
-Un **ORM** fait le pont entre votre base de données relationnelle (MySQL) et vos objets PHP.
-- Chaque table devient une classe PHP (ex. `articles` ➔ `Article`).
-- Chaque ligne de la table devient un objet PHP.
-- Dans Laravel, l'ORM s'appelle **Eloquent**.
+### 3.1 Qu'est-ce qu'un ORM (*Object-Relational Mapping*) ?
+Un **ORM** fait le pont entre les tables d'une base de données relationnelle et des objets PHP :
+- chaque table correspond à une classe PHP (ex. table `livres` ➔ classe `Livre`),
+- chaque ligne de la table devient un objet PHP que l'on lit ou modifie directement.
+Dans Laravel, l'ORM intégré s'appelle **Eloquent**.
 
-### 2.2 `#[Fillable]`, `casts()` et `scopePublished()`
-- **`#[Fillable([...])]` (Mass Assignment) :** liste les colonnes autorisées lors d'un `Article::create([...])`. Cela protège l'application contre les modifications non voulues.
-- **`casts()` :** convertit automatiquement les données lues depuis MySQL (`is_published` devient un `boolean`, `published_at` devient un objet date `datetime`, `reading_time` devient un `integer`).
-- **`scopePublished(Builder $query)` :** filtre réutilisable qui garde uniquement les articles publiés (`is_published = true`, `published_at` non nul et déjà atteint).
+```mermaid
+flowchart LR
+    DB[("Base MySQL (tables)")] <--> ORM["ORM Eloquent"]
+    ORM <--> PHP["Code PHP (Objets Modèles)"]
+```
+
+### 3.2 `#[Fillable]`, `casts()` et Scope local sur un exemple simplifié
+Pour sécuriser et simplifier un modèle `Livre`, on utilise trois mécanismes :
+- **`#[Fillable([...])]` :** liste blanche des colonnes autorisées lors d'une création en masse (`Livre::create([...])`).
+- **`casts()` :** convertit automatiquement les colonnes vers le bon type PHP (ex. `disponible` devient `boolean`, `publie_le` devient une date `datetime`).
+- **Scope local (`scopeDisponible`) :** filtre réutilisable pour écrire `Livre::disponible()->get()` au lieu de répéter `where(...)` partout.
+
+```php
+#[Fillable(['titre', 'disponible'])]
+class Livre extends Model
+{
+    protected function casts(): array
+    {
+        return ['disponible' => 'boolean'];
+    }
+
+    public function scopeDisponible(Builder $query): Builder
+    {
+        return $query->where('disponible', true);
+    }
+}
+```
 
 ## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Générer le modèle `Article` :**
 
-```powershell
+```bash
 php artisan make:model Article
 ```
 
 2. **Étape 2 — Compléter `src/app/Models/Article.php` :**
+   Ajoutez `#[Fillable]`, `casts()`, `scopePublished()` *(le trait `HasFactory` prépare aussi l'utilisation de la Factory dans le tutoriel suivant `T.321.123`)* :
 
 ```php
 <?php
@@ -88,9 +116,10 @@ class Article extends Model
 3. **Étape 3 — Tester le modèle dans la console (`php artisan tinker`) :**
    Ouvrez Tinker pour vérifier que votre modèle crée et filtre un article :
 
-```powershell
+```bash
 php artisan tinker
 ```
+
    Dans la console Tinker, tapez :
 
 ```php

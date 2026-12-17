@@ -29,7 +29,7 @@ branche: "sprint1"
 
 1. **Étape 1 — Générer le test Feature :**
 
-```powershell
+```bash
 php artisan make:test ArticleConsultationTest
 ```
 
@@ -80,7 +80,7 @@ class ArticleConsultationTest extends TestCase
 
 3. **Étape 3 — Exécuter toute la suite de tests du Sprint 1 :**
 
-```powershell
+```bash
 php artisan test
 ```
 

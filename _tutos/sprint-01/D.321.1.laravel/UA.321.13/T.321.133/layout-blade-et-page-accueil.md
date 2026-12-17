@@ -87,7 +87,7 @@ Les contrôleurs appellent les vues `home` et `articles.show`. Au lieu de copier
 4. **Étape 4 — Tester dans le navigateur :**
    Compilez les styles et lancez le serveur :
 
-```powershell
+```bash
 npm run build
 php artisan serve
 ```

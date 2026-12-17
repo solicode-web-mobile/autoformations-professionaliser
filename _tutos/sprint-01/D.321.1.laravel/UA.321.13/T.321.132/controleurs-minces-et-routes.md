@@ -32,7 +32,7 @@ Avec l'**injection de dépendances**, vous écrivez simplement `ArticleService $
 
 1. **Étape 1 — Créer `HomeController` :**
 
-```powershell
+```bash
 php artisan make:controller HomeController
 ```
 
@@ -64,7 +64,7 @@ class HomeController extends Controller
 
 2. **Étape 2 — Créer `ArticleController` :**
 
-```powershell
+```bash
 php artisan make:controller ArticleController
 ```
 
@@ -113,7 +113,7 @@ Route::get('/hello', [HelloWorldController::class, 'index'])->name('hello');
 
 4. **Étape 4 — Tester les routes enregistrées :**
 
-```powershell
+```bash
 php artisan route:list
 ```
 

@@ -78,7 +78,7 @@ class ArticleService
 2. **Étape 2 — Tester `ArticleService` dans la console (`php artisan tinker`) :**
    Vérifiez les 3 méthodes directement dans Tinker avant de créer les contrôleurs :
 
-```powershell
+```bash
 php artisan tinker
 ```
    Dans Tinker, exécutez :

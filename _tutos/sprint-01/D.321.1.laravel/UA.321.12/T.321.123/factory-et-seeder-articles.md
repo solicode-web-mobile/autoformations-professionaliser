@@ -13,22 +13,49 @@ type: "tuto-sequence"
 etape: 1062
 nav_order: 3
 branche: "sprint1"
+livrable_sprint: "src/database/seeders/ArticleSeeder.php"
 ---
 
 ## 1. Contexte & Objectif
-Votre modèle `Article` fonctionne. Pour afficher des articles sur le site et écrire des tests plus tard, vous devez remplir la table `articles` avec des données réalistes.
+Votre modèle `Article` fonctionne. Pour afficher des articles sur le site et écrire des tests automatisés plus tard, vous devez préparer une **Factory** (pour les tests) et un **Seeder** (pour peupler la base locale).
+
+## 2. Fichiers de départ
+- `src/app/Models/Article.php` (issu de `T.321.122`).
+- `src/database/seeders/DatabaseSeeder.php` (à compléter pour appeler `ArticleSeeder`).
 
 ## 3. Notions Essentielles
 
-### 2.1 Différence entre Factory et Seeder
-- **Factory (`ArticleFactory`) :** fabrique de fausses données générées automatiquement avec `fake()`. On ajoute aussi une méthode `draft()` (`$this->state(...)`) pour créer facilement un brouillon.
-- **Seeder (`ArticleSeeder`) :** script qui insère les données de démarrage dans la base locale (des articles réalistes + des brouillons).
+### 3.1 Différence entre Factory et Seeder
+- **Factory :** fabrique de fausses données générées automatiquement avec `fake()`, utilisée surtout dans les tests automatisés. Une méthode d'état (`state`) permet de créer une variante en une ligne.
+- **Seeder :** script qui insère le jeu de données initial dans la base de développement. En utilisant `updateOrCreate(...)`, on peut relancer le Seeder sans créer de doublons.
+
+```mermaid
+flowchart LR
+    F["Factory (fake() + state)"] --> T["Tests automatisés"]
+    S["Seeder (updateOrCreate)"] --> D["Base de développement locale"]
+```
+
+**Exemple simplifié (`LivreFactory` & `LivreSeeder`) :**
+
+```php
+// Dans une Factory : état personnalisé pour un livre indisponible
+public function indisponible(): static
+{
+    return $this->state(fn () => ['disponible' => false]);
+}
+
+// Dans un Seeder : insertion sans doublon sur le titre
+Livre::query()->updateOrCreate(
+    ['slug' => 'clean-code'],
+    ['titre' => 'Clean Code', 'disponible' => true]
+);
+```
 
 ## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Créer `ArticleFactory` :**
 
-```powershell
+```bash
 php artisan make:factory ArticleFactory --model=Article
 ```
 
@@ -77,24 +104,24 @@ class ArticleFactory extends Factory
 
 2. **Étape 2 — Créer `ArticleSeeder` et l'appeler dans `DatabaseSeeder` :**
 
-```powershell
+```bash
 php artisan make:seeder ArticleSeeder
 ```
 
-   Dans `src/database/seeders/ArticleSeeder.php`, insérez au moins 3 articles publiés et 1 brouillon (voir [ArticleSeeder.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/database/seeders/ArticleSeeder.php)), puis appelez `$this->call(ArticleSeeder::class);` dans `DatabaseSeeder.php`.
+   Dans `src/database/seeders/ArticleSeeder.php`, insérez 5 articles publiés et 1 brouillon avec `Article::query()->updateOrCreate(['slug' => ...], $article)` (voir [ArticleSeeder.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/database/seeders/ArticleSeeder.php)), puis appelez `$this->call(ArticleSeeder::class);` dans `DatabaseSeeder.php`.
 
-3. **Étape 3 — Exécuter le Seeder et tester en console :**
+3. **Étape 3 — Exécuter le Seeder et vérifier en console :**
 
-```powershell
+```bash
 php artisan db:seed
 php artisan tinker --execute="echo 'Total: ' . App\Models\Article::count() . ' | Publiés: ' . App\Models\Article::published()->count();"
 ```
 
 ## 5. Livrable attendu
-- **Fichiers créés :** `src/database/factories/ArticleFactory.php`, `src/database/seeders/ArticleSeeder.php`, `src/database/seeders/DatabaseSeeder.php`
-- **Résultat vérifié :** la commande Tinker affiche les articles enregistrés et sépare bien le total des articles publiés.
+- **Fichiers créés/modifiés :** `src/database/factories/ArticleFactory.php`, `src/database/seeders/ArticleSeeder.php`, `src/database/seeders/DatabaseSeeder.php`
+- **Résultat vérifié :** la commande Tinker affiche `Total: 6 | Publiés: 5`.
 
 ## 6. Glossaire
-- **Factory :** classe qui génère automatiquement de fausses données réalistes pour les tests ou le développement.
+- **Factory :** classe qui génère automatiquement de fausses données réalistes pour les tests automatisés.
 - **Seeder :** script qui insère un jeu de données initiales dans la base de données locale.
 - **State (`draft()`) :** variante d'une Factory qui modifie certains champs (par exemple pour créer un brouillon).
