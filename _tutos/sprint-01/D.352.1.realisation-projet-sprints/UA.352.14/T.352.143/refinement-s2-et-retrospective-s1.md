@@ -21,7 +21,7 @@ Affinez les User Stories candidates du Sprint 2 (`US-02`, `US-03A`, `US-03B`) se
 
 ## 2. Prérequis
 - **Base requise :** Critères **INVEST**, différence entre *Definition of Ready* (DoR) et *Definition of Done* (DoD), et animation d'une Sprint Retrospective à 4 piliers.
-- **Fichiers de départ :** `sprints/pv-review-1.md` et `scrum/product-backlog.md` (branche `sprint1`).
+- **Fichiers de départ :** `sprints/pv-review-1.md` et `scrum/product-backlog-iteration-1.md` (branche `sprint1`).
 
 ## 3. Étapes de Réalisation
 

@@ -1,9 +1,6 @@
 {% assign is_atelier = false %}
-{% assign is_tache = false %}
 {% if page.type contains "atelier" %}
   {% assign is_atelier = true %}
-{% elsif page.type contains "tach" or page.type contains "tâch" %}
-  {% assign is_tache = true %}
 {% endif %}
 
 {% if is_atelier and page.livrables and page.livrables.size > 0 %}
@@ -57,65 +54,4 @@
     </div>
   </div>
 </div>
-{% elsif is_tache %}
-  {% assign target_depot = page.depot_cible %}
-  {% assign target_branch = "" %}
-  {% if target_depot == nil or target_depot == "" %}
-    {% for sess in site.sessions %}
-      {% if sess.uas contains page.ua %}
-        {% if sess.branche_imitation and site.depot_imitation_url %}
-          {% assign target_branch = sess.branche_imitation %}
-          {% assign target_depot = site.depot_imitation_url | append: "/tree/" | append: sess.branche_imitation %}
-          {% break %}
-        {% elsif sess.depot_cible %}
-          {% assign target_depot = sess.depot_cible %}
-          {% break %}
-        {% endif %}
-      {% endif %}
-    {% endfor %}
-  {% endif %}
-
-  {% assign target_link = target_depot %}
-  {% if target_depot and target_depot != "" and page.livrable_sprint and page.livrable_sprint != "" %}
-    {% assign target_link = target_depot | append: "/" | append: page.livrable_sprint %}
-  {% endif %}
-
-  {% if target_link and target_link != "" %}
-  <div class="tuto-solution-section tuto-solution-section--tache" id="tuto-solution-section">
-    <div class="tuto-solution-toggle-wrapper">
-      <button
-        type="button"
-        class="btn-toggle-solution tuto-solution-toggle-btn"
-        id="btn-toggle-solution"
-        aria-expanded="false"
-        aria-controls="tuto-solution-container"
-      >
-        <span class="tuto-solution-toggle-icon">📦</span>
-        <span class="tuto-solution-toggle-text">Afficher le livrable de référence du sprint (GitHub)</span>
-        <span class="tuto-solution-toggle-arrow">▼</span>
-      </button>
-    </div>
-
-    <div class="tuto-solution-container" id="tuto-solution-container" hidden>
-      <div class="tuto-solution-card">
-        <div class="tuto-solution-header">
-          <span class="tuto-solution-badge">📦 Livrable du Sprint — Projet d'Imitation</span>
-          <h3 class="tuto-solution-title">Résultat de référence réalisé par le formateur</h3>
-        </div>
-        <p class="tuto-solution-desc">
-          Comparez votre production avec le livrable exact du dépôt d'imitation sur GitHub :
-        </p>
-        <div class="tuto-solution-links">
-          <a href="{{ target_link }}" class="tuto-solution-btn tuto-solution-btn-doc" target="_blank" rel="noopener noreferrer" title="Ouvrir le livrable de référence sur GitHub">
-            <span class="tuto-solution-icon">🔗</span>
-            <div class="tuto-solution-text">
-              <strong>{% if page.livrable_sprint and page.livrable_sprint != "" %}{{ page.livrable_sprint }}{% else %}Branche du sprint sur GitHub{% endif %}</strong>
-              <small>{{ target_link }}</small>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-  {% endif %}
 {% endif %}

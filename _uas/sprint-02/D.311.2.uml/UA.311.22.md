@@ -4,7 +4,7 @@ layout: ua
 code: "UA.311.22"
 slug: "modelisation-uml-iteration-2"
 type: "ua-tuto"
-ordre: 4
+ordre: 3
 competence: "C.311"
 domaine: "D.311.2"
 objectif: >

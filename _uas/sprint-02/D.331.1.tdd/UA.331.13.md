@@ -4,7 +4,7 @@ layout: ua
 code: "UA.331.13"
 slug: "tests-phpunit-categories-filtrage"
 type: "ua-tuto"
-ordre: 7
+ordre: 6
 competence: "C.331"
 domaine: "D.331.1"
 objectif: >

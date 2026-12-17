@@ -4,7 +4,7 @@ layout: ua
 code: "UA.352.16"
 slug: "cloture-sprint2"
 type: "ua-tache"
-ordre: 8
+ordre: 7
 competence: "C.352"
 domaine: "D.352.1"
 objectif: >

@@ -4,7 +4,7 @@ layout: ua
 code: "UA.321.15"
 slug: "crud-categories-filtrage-preline"
 type: "ua-tuto"
-ordre: 6
+ordre: 5
 competence: "C.321"
 domaine: "D.321.1"
 objectif: >

@@ -4,7 +4,7 @@ layout: ua
 code: "UA.321.14"
 slug: "migrations-relations-eloquent-categories"
 type: "ua-tuto"
-ordre: 5
+ordre: 4
 competence: "C.321"
 domaine: "D.321.1"
 objectif: >
