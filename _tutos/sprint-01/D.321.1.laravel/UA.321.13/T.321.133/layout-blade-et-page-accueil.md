@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Créer le layout maître app.blade.php et la page d'accueil"
-sous_titre: "Partager la structure HTML avec @extends/@yield et afficher la liste sur / (sans pagination)"
+title: "Découvrir Blade, créer le Layout maître et compiler les assets"
+sous_titre: "Comprendre Blade, le Layout (schéma SVG), npm run build et créer app.blade.php"
 slug: "layout-blade-et-page-accueil"
 slug_domaine: "laravel"
 slug_ua: "services-controleurs-vues-blade"
@@ -13,42 +13,59 @@ type: "tuto-sequence"
 etape: 1082
 nav_order: 3
 branche: "sprint1"
-livrable_sprint: "src/resources/views/home.blade.php"
+livrable_sprint: "src/resources/views/layouts/app.blade.php"
 ---
 
 ## 1. Contexte & Objectif
-Les contrôleurs appellent les vues `home` et `articles.show`. Vous allez d'abord comprendre ce que sont **Blade** et un **Layout**, puis ajouter l'icône du site, créer le layout maître (`layouts/app.blade.php`) et la page d'accueil (`home.blade.php`).
+Les contrôleurs appellent des vues `.blade.php`. Avant de créer la page d'accueil (`T.321.134`), vous allez découvrir **Blade**, comprendre le rôle d'un **Layout maître** et savoir pourquoi exécuter `npm run build`.
+
+Vous allez ensuite créer l'icône du site et le layout maître, puis compiler les styles.
 
 ## 2. Fichiers de départ
 - `docs/conception/maquettes/index.html` et `docs/conception/ui-kit.md` (design de référence du Sprint 0).
-- `src/app/Http/Controllers/HomeController.php` (créé dans `T.321.132`).
 
 ## 3. Notions Essentielles
 
 ### 3.1 C'est quoi Blade et pourquoi l'utiliser ?
 **Blade** est le moteur de gabarits (vues) intégré à Laravel.
-Sans Blade, il faut mélanger des balises `<?php echo ...; ?>` et des boucles `<?php foreach (...) { ?>` au milieu du HTML, ce qui rend la page difficile à lire.
-Avec Blade :
-- on écrit `{% raw %}{{ $titre }}{% endraw %}` pour afficher une variable simplement et en sécurité,
-- on utilise des directives claires qui commencent par `@` (`@if`, `@forelse`, `@extends`),
-- Laravel compile ensuite ces vues en PHP rapide en arrière-plan.
+En PHP pur, afficher un titre et tester une condition oblige à écrire du code lourd au milieu du HTML. Avec Blade, on utilise des raccourcis propres :
+
+**Exemple simplifié (comparaison PHP brut vs Blade) :**
+
+```php
+<!-- PHP brut : long à écrire et à lire -->
+<h1><?php echo htmlspecialchars($livre->titre, ENT_QUOTES, 'UTF-8'); ?></h1>
+<?php if ($livre->disponible): ?>
+    <span>Disponible</span>
+<?php endif; ?>
+```
+
+```html
+{% raw %}
+<!-- Avec Blade : court, lisible et sécurisé -->
+<h1>{{ $livre->titre }}</h1>
+@if ($livre->disponible)
+    <span>Disponible</span>
+@endif
+{% endraw %}
+```
+
+- `{% raw %}{{ $livre->titre }}{% endraw %}` remplace `echo htmlspecialchars(...)` : il affiche la valeur **et** protège automatiquement contre les scripts dangereux.
+- `@if (...) ... @endif` remplace `<?php if (...): ?> ... <?php endif; ?>`.
+- Laravel compile ensuite vos fichiers `.blade.php` en PHP rapide en arrière-plan.
 
 ### 3.2 C'est quoi un Layout et pourquoi l'utiliser ?
 Un **Layout** (*gabarit maître*) est une page HTML commune qui contient les zones partagées par tout le site : `<head>`, menu de navigation et pied de page.
 - **Pourquoi l'utiliser ?** Pour éviter de copier-coller le même en-tête et le même pied de page dans chaque vue. Si vous changez le menu, vous le modifiez **à un seul endroit**.
-- Dans le layout, `@yield('content')` réserve une zone vide.
-- Dans chaque page enfant, `@extends('layouts.app')` et `@section('content')` remplissent cette zone.
+- Dans le layout, `@yield('content')` réserve un emplacement libre.
+- Dans chaque vue enfant, `@extends('layouts.app')` et `@section('content')` remplissent cet emplacement :
 
-```mermaid
-flowchart LR
-    LAY["Layout maître : en-tête + @yield('content') + pied de page"] --> V1["Vue Accueil (@extends + @section)"]
-    LAY --> V2["Vue Détail (@extends + @section)"]
-```
+![Héritage d'un Layout maître Blade]({{ '/images-tutos/laravel/T.321.133/layout-blade-heritage.svg' | relative_url }})
 
-### 3.3 Directives `@forelse` et `route()` sur un exemple simplifié
-Sur un exemple de liste `$livres` :
-- **`@forelse ($livres as $livre) ... @empty ... @endforelse` :** affiche chaque carte et prévoit un message clair si la liste est vide.
-- **`{% raw %}{{ route('livres.show', $livre->id) }}{% endraw %}` :** génère l'URL à partir du nom de la route.
+### 3.3 Pourquoi exécuter `npm run build` ?
+Dans Laravel, le design utilise **Tailwind CSS** et l'outil **Vite**.
+- Les classes Tailwind écrites dans vos fichiers Blade doivent être analysées pour fabriquer un seul fichier CSS final propre et léger.
+- **Vite** s'occupe de ce travail : `npm run build` lit vos vues, génère les fichiers finaux optimisés et les place dans `public/build/`. Sans cette commande, la page s'affiche sans vos nouveaux styles Tailwind.
 
 ## 4. Pratique & Réalisation Guidée
 
@@ -62,6 +79,7 @@ Sur un exemple de liste `$livres` :
 ```
 
 2. **Étape 2 — Créer `src/resources/views/layouts/app.blade.php` :**
+   Créez le layout maître contenant `<link rel="icon" ...>`, `@vite(...)`, l'en-tête, `@yield('content')` et le pied de page :
 
 ```html
 {% raw %}
@@ -103,23 +121,19 @@ Sur un exemple de liste `$livres` :
 {% endraw %}
 ```
 
-3. **Étape 3 — Créer `src/resources/views/home.blade.php` (sans pagination) :**
-   Utilisez `@extends('layouts.app')` et `@forelse ($articles as $article)` pour afficher chaque carte d'article avec son lien `{% raw %}{{ route('articles.show', $article->id) }}{% endraw %}` *(la pagination sera ajoutée dans `T.321.135`)* (voir [home.blade.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/resources/views/home.blade.php)).
-
-4. **Étape 4 — Compiler les styles et tester dans le navigateur :**
+3. **Étape 3 — Compiler les assets avec `npm run build` :**
 
 ```bash
 npm run build
-php artisan serve
 ```
 
-   Ouvrez `http://127.0.0.1:8000/` : la liste des 5 articles publiés s'affiche (sans le brouillon) avec l'icône `BL` dans l'onglet.
+   Vérifiez que la commande se termine sans erreur et génère les fichiers dans `src/public/build/`.
 
 ## 5. Livrable attendu
-- **Fichiers créés :** `src/public/favicon.svg`, `src/resources/views/layouts/app.blade.php`, `src/resources/views/home.blade.php`
-- **Résultat vérifié :** la page `/` affiche les articles publiés avec l'icône `favicon.svg` et masque les brouillons.
+- **Fichiers créés :** `src/public/favicon.svg`, `src/resources/views/layouts/app.blade.php`
+- **Résultat vérifié :** `npm run build` compile les fichiers CSS et JS dans `src/public/build/` sans erreur.
 
 ## 6. Glossaire
 - **Blade :** moteur de gabarits de Laravel qui simplifie l'écriture des vues HTML avec des directives `@...` et `{% raw %}{{ ... }}{% endraw %}`.
-- **Layout maître (`layouts/app.blade.php`) :** gabarit HTML commun (en-tête, navigation, pied de page) réutilisé par toutes les pages.
-- **Directive `@forelse` :** boucle Blade qui gère directement le cas où une liste est vide grâce à `@empty`.
+- **Layout maître Blade :** gabarit HTML commun (en-tête, navigation, pied de page) réutilisé par toutes les pages via `@yield` et `@extends`.
+- **Vite (`npm run build`) :** outil qui compile et optimise les styles Tailwind CSS et scripts JavaScript dans `public/build/`.

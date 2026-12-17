@@ -6,12 +6,12 @@ slug: "vue-detail-article-et-404"
 slug_domaine: "laravel"
 slug_ua: "services-controleurs-vues-blade"
 permalink: /tutos/vue-detail-article-et-404/
-tuto_id: "T.321.134"
+tuto_id: "T.321.135"
 version: "normal"
 ua: "UA.321.13"
 type: "tuto-sequence"
-etape: 1083
-nav_order: 4
+etape: 1084
+nav_order: 5
 branche: "sprint1"
 livrable_sprint: "src/resources/views/articles/show.blade.php"
 ---

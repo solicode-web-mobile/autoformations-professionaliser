@@ -6,24 +6,24 @@ slug: "pagination-page-accueil"
 slug_domaine: "laravel"
 slug_ua: "services-controleurs-vues-blade"
 permalink: /tutos/pagination-page-accueil/
-tuto_id: "T.321.135"
+tuto_id: "T.321.136"
 version: "normal"
 ua: "UA.321.13"
 type: "tuto-sequence"
-etape: 1084
-nav_order: 5
+etape: 1085
+nav_order: 6
 branche: "sprint1"
 livrable_sprint: "src/resources/views/home.blade.php"
 ---
 
 ## 1. Contexte & Objectif
-Votre page d'accueil affiche déjà les articles publiés (`T.321.133`) et votre page de détail fonctionne (`T.321.134`).
+Votre page d'accueil affiche déjà les articles publiés (`T.321.134`) et votre page de détail fonctionne (`T.321.135`).
 Vous allez maintenant ajouter la **pagination** pour n'afficher que 9 articles par page, en faisant évoluer le Service, le Contrôleur et la vue d'accueil.
 
 ## 2. Fichiers de départ
 - `src/app/Services/ArticleService.php` (créé dans `T.321.131`, à modifier).
 - `src/app/Http/Controllers/HomeController.php` (créé dans `T.321.132`, à modifier).
-- `src/resources/views/home.blade.php` (créé dans `T.321.133`, à modifier).
+- `src/resources/views/home.blade.php` (créé dans `T.321.134`, à modifier).
 
 ## 3. Notions Essentielles
 
@@ -32,9 +32,11 @@ Si votre site contient 50 ou 200 éléments, tout charger et tout afficher sur u
 La **pagination** découpe la liste en plusieurs pages (ex. 9 éléments par page) avec des boutons *Précédent / Suivant*.
 
 ### 3.2 Comment fonctionnent `paginate($perPage)` et `links()` ?
+**`->paginate($perPage)`** est une nouvelle méthode Eloquent : au lieu de `->get()` qui charge toutes les lignes, elle demande à MySQL uniquement les `$perPage` lignes de la page demandée (`LIMIT / OFFSET`) et renvoie un objet **`LengthAwarePaginator`** qui connaît aussi le nombre total de pages.
+
 Sur un exemple simplifié (`$livres`) :
-- Dans le Service, remplacer `->get()` par `->paginate($perPage)` retourne un objet **`LengthAwarePaginator`** qui connaît les éléments de la page active et le nombre total de pages.
-- Dans la vue Blade, `{% raw %}{{ $livres->links() }}{% endraw %}` génère automatiquement les liens HTML (`?page=1`, `?page=2`…).
+- Dans le Service, remplacer `->get()` par `->paginate($perPage)` prépare la pagination côté base de données.
+- Dans la vue Blade, `{% raw %}{{ $livres->links() }}{% endraw %}` génère automatiquement les boutons HTML (`?page=1`, `?page=2`…).
 
 ```mermaid
 flowchart LR

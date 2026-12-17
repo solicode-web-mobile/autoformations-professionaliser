@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Créer ArticleService (logique métier et lecture des articles)"
-sous_titre: "Séparer les requêtes Eloquent des contrôleurs (sans pagination) et tester le service dans Tinker"
+title: "Créer ArticleService (Eloquent, query() et lecture des articles)"
+sous_titre: "Comprendre Eloquent, query(), isoler les requêtes sans pagination et tester dans Tinker"
 slug: "service-article-pagination"
 slug_domaine: "laravel"
 slug_ua: "services-controleurs-vues-blade"
@@ -18,7 +18,7 @@ livrable_sprint: "src/app/Services/ArticleService.php"
 
 ## 1. Contexte & Objectif
 Dans le Sprint 1, vous avez choisi l'architecture **MVC + Couche Service**.
-Vous allez créer une première version simple de `ArticleService` pour lire les articles publiés (sans pagination pour le moment) et calculer le temps de lecture, puis tester chaque méthode dans la console *(la pagination sera ajoutée à la fin dans `T.321.135`)*.
+Vous allez comprendre comment **Eloquent** exécute des requêtes avec `query()`, puis créer une première version simple de `ArticleService` (sans pagination pour le moment) et la tester dans Tinker *(la pagination sera ajoutée à la fin dans `T.321.136`)*.
 
 ## 2. Fichiers de départ
 - `docs/architecture/adr-01-consultation-article.md` (rôle de la couche Service métier).
@@ -36,22 +36,33 @@ flowchart LR
     SVC --> MOD["Modèle Eloquent"]
 ```
 
-### 3.2 Collection d'objets (`get()`) et gestion d'absence (`ModelNotFoundException`)
-Sur un exemple simplifié (`LivreService`) :
-- **Collection (`get()`) :** retourne la liste des objets trouvés en base sous forme de `Collection` Laravel.
-- **Élément absent (`ModelNotFoundException`) :** si une recherche ne trouve rien (ou trouve un élément non autorisé), le service lance explicitement une exception `ModelNotFoundException`.
+### 3.2 Comment fonctionne Eloquent et à quoi sert `Livre::query()` (`query()`) ?
+**Eloquent** transforme vos appels de méthodes PHP en requêtes SQL préparées (sécurisées contre les injections SQL), exécute le SQL dans MySQL et vous renvoie des objets PHP.
+
+Pour construire une requête étape par étape sur un exemple simplifié (`LivreService`), on utilise **`Livre::query()`** :
+- **`Livre::query()` :** démarre un **constructeur de requête** (*Query Builder*) vide et propre sur la table du modèle `Livre`. On peut ainsi enchaîner plusieurs filtres proprement.
+- **`->disponible()` :** applique le scope local `scopeDisponible()` défini sur le modèle.
+- **`->latest('publie_le')` :** trie les résultats du plus récent au plus ancien (`ORDER BY publie_le DESC`).
+- **`->get()` :** exécute enfin la requête SQL et retourne une **`Collection`** (liste) d'objets `Livre`.
+- **`->find($id)` :** exécute la requête pour **une seule ligne** par son `id` (retourne l'objet `Livre`, ou `null` si absent).
+- **`ModelNotFoundException` :** si l'objet est `null` ou non autorisé, le service lance cette exception pour signaler l'absence.
 
 ```php
 class LivreService
 {
     public function listDisponibles(): Collection
     {
-        return Livre::query()->disponible()->get();
+        return Livre::query()
+            ->disponible()
+            ->latest('publie_le')
+            ->get();
     }
 
     public function getDisponibleOrFail(int $id): Livre
     {
-        $livre = Livre::query()->disponible()->find($id);
+        $livre = Livre::query()
+            ->disponible()
+            ->find($id);
 
         if ($livre === null) {
             throw (new ModelNotFoundException())->setModel(Livre::class, [$id]);
@@ -131,5 +142,6 @@ exit
 
 ## 6. Glossaire
 - **Service métier :** classe PHP qui regroupe les règles métier et les requêtes vers les modèles, hors des contrôleurs.
+- **Query Builder (`query()`) :** constructeur Eloquent qui permet d'enchaîner des filtres et des tris avant d'exécuter la requête SQL.
 - **Collection Eloquent :** liste d'objets modèles retournée par `get()`.
 - **`ModelNotFoundException` :** exception lancée par Laravel lorsqu'un enregistrement demandé n'existe pas ou n'est pas accessible.

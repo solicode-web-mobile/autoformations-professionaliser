@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="100%" role="img" aria-labelledby="svg-title">
+  <title id="svg-title">Héritage d'un Layout maître Blade</title>
+  <defs>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+
+  <!-- Fond global -->
+  <rect x="1" y="1" width="818" height="338" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="410" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0F172A">Héritage d'un Layout maître Blade (@yield → @extends / @section)</text>
+
+  <!-- Bloc principal : Layout maître -->
+  <rect x="30" y="55" width="280" height="258" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="170" y="80" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1E1B4B">Layout maître</text>
+  <text x="170" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="600" fill="#4F46E5">layouts/app.blade.php</text>
+
+  <!-- Header commun -->
+  <rect x="50" y="114" width="240" height="40" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="170" y="139" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">En-tête &amp; Menu communs</text>
+
+  <!-- Zone @yield -->
+  <rect x="50" y="166" width="240" height="76" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="170" y="199" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#5B21B6">@yield('content')</text>
+  <text x="170" y="221" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#6D28D9">Zone libre remplie par chaque vue</text>
+
+  <!-- Footer commun -->
+  <rect x="50" y="254" width="240" height="40" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="170" y="279" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">Pied de page commun</text>
+
+  <!-- Flèches vers les vues enfants -->
+  <path d="M 312 188 C 365 188, 375 135, 424 135" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+  <path d="M 312 218 C 365 218, 375 275, 424 275" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Vue enfant 1 -->
+  <rect x="430" y="55" width="360" height="118" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="450" y="80" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">Vue Accueil</text>
+  <text x="545" y="80" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#475569">index.blade.php</text>
+  <text x="450" y="101" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="600" fill="#4F46E5">@extends('layouts.app')</text>
+  <rect x="450" y="114" width="320" height="44" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="610" y="141" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#5B21B6">@section('content') : Liste</text>
+
+  <!-- Vue enfant 2 -->
+  <rect x="430" y="195" width="360" height="118" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="450" y="220" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">Vue Détail</text>
+  <text x="535" y="220" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#475569">show.blade.php</text>
+  <text x="450" y="241" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="600" fill="#4F46E5">@extends('layouts.app')</text>
+  <rect x="450" y="254" width="320" height="44" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="610" y="281" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#5B21B6">@section('content') : Fiche</text>
+</svg>
