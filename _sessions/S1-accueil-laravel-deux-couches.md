@@ -13,7 +13,7 @@ depot_cible: "https://github.com/labs-web/solution-imitation-n3/tree/main/sprint
 statut: "À venir"
 
 objectif: >
-  À la fin de cette session, vous serez capable de créer la page d'accueil dynamique et la page d'un article sous Laravel, avec une base de données MySQL, une architecture en 2 couches (Contrôleur et Service), une page d'erreur 404 et des tests automatiques PHPUnit.
+  À la fin de cette session, vous serez capable de créer la page d'accueil dynamique et la page d'un article sous Laravel, avec une base de données MySQL, une architecture MVC + Couche Service, une page d'erreur 404 et des tests automatiques PHPUnit.
 
 prerequis:
   - "Socle technique et maquette d'accueil validés au Sprint S0 (branche s0-maquette-accueil-cadrage)."
@@ -21,10 +21,10 @@ prerequis:
 description: |
   Pendant cette session, vous avancez en 4 grandes étapes :
 
-  1. **Planifier et concevoir :** découper la User Story US-01, choisir l'architecture en 2 couches (ADR-01) et dessiner les diagrammes UML en Mermaid.
-  2. **Créer la base de données et les couches :** configurer la table `articles` avec Eloquent, créer `ArticleService`, les contrôleurs minces et les vues Blade (avec erreur 404).
-  3. **Tester l'application :** écrire des tests unitaires et Feature PHPUnit avec `RefreshDatabase` sur la base de test MySQL.
-  4. **Valider et clôturer :** mener des tests d'utilisabilité, vérifier la Definition of Done et préparer le Sprint 2.
+  1. **Planifier, choisir l'architecture et modéliser :** découper la User Story US-01 (`sprint-1.md` + Issues), choisir l'architecture **MVC + Couche Service** (`ADR-01`) et tracer les diagrammes UML (**Itération 1** : contexte, cas d'utilisation et classes statiques).
+  2. **Créer la base de données et les couches :** configurer la table `articles` avec Eloquent, créer `ArticleService`, les contrôleurs minces, les vues Blade (avec pagination et page `404`).
+  3. **Tester automatiquement l'application :** isoler la base de test (`blog_laureats_s1_test`) avec `RefreshDatabase` et écrire `ArticleServiceTest` et `ArticleConsultationTest`.
+  4. **Valider et clôturer :** vérifier la Definition of Done, animer la Sprint Review 1 (avec test de l'application par les utilisateurs), affiner le backlog du Sprint 2 et réaliser la Rétrospective 1.
 
 uas:
   - "UA.352.13"
@@ -33,11 +33,18 @@ uas:
   - "UA.321.12"
   - "UA.321.13"
   - "UA.331.12"
-  - "UA.311.13"
   - "UA.352.14"
 
 prototype:
   - "Prototype 1"
+
+live_coding:
+  titre: "Épreuve Certificative : Live Coding (40 min)"
+  duree: 40
+  modalite: "Individuel, 40 minutes sans assistance (65 % de la note)"
+  support: "Projet Technique (Portfolio Développeur)"
+  objectif: "Écrire le service métier `ProjectService` pour récupérer les projets actifs ordonnés par date, créer le contrôleur mince `HomeController` avec injection du service, déclarer la route nommée `web.php` et concevoir la vue Blade responsive sous Preline UI avec gestion de la collection vide."
+  exclusions: "Aucune analyse préalable, aucun diagramme UML, aucun ADR, aucun Design Thinking, aucun backlog Scrum."
 
 projet_fil_rouge:
   - "Sprint 1"

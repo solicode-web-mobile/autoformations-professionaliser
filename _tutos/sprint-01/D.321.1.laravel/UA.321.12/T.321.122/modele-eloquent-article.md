@@ -1,7 +1,7 @@
 ---
 layout: tuto
 title: "Créer le modèle Eloquent Article (ORM, Fillable, Casts, Scope)"
-sous_titre: "Manipuler la table articles en PHP avec Eloquent et filtrer les articles publiés"
+sous_titre: "Représenter la table articles en objet PHP et tester dans Tinker"
 slug: "modele-eloquent-article"
 slug_domaine: "laravel"
 slug_ua: "eloquent-migrations-seeder"

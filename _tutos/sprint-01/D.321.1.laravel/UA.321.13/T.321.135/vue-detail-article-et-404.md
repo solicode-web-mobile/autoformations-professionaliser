@@ -1,7 +1,7 @@
 ---
 layout: tuto
 title: "Créer la page de détail d'un article et la page d'erreur 404"
-sous_titre: "Afficher un article complet et personnaliser la réponse HTTP 404"
+sous_titre: "Afficher un article sécurisé, gérer l'erreur 404 et tester les deux cas"
 slug: "vue-detail-article-et-404"
 slug_domaine: "laravel"
 slug_ua: "services-controleurs-vues-blade"

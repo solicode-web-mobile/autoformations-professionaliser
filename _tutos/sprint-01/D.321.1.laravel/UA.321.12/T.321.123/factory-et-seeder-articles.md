@@ -1,7 +1,7 @@
 ---
 layout: tuto
 title: "Générer des articles avec ArticleFactory et ArticleSeeder"
-sous_titre: "Remplir la base MySQL avec des données de test réalistes"
+sous_titre: "Peupler la base MySQL avec des données de test et vérifier dans Tinker"
 slug: "factory-et-seeder-articles"
 slug_domaine: "laravel"
 slug_ua: "eloquent-migrations-seeder"

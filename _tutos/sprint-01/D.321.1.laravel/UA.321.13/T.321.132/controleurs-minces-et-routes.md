@@ -1,7 +1,7 @@
 ---
 layout: tuto
 title: "Créer HomeController, ArticleController et les routes"
-sous_titre: "Utiliser l'injection de dépendances et déclarer les routes nommées du blog"
+sous_titre: "Comprendre l'injection de dépendances et vérifier les routes avec Artisan"
 slug: "controleurs-minces-et-routes"
 slug_domaine: "laravel"
 slug_ua: "services-controleurs-vues-blade"

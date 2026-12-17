@@ -1,22 +1,21 @@
 ---
-title: "Projet Technique — Portfolio Développeur : Page d'Accueil & Détail Projet (2 Couches)"
+title: "Projet Technique — Portfolio Développeur : Page d'Accueil & Détail Projet (MVC + Couche Service)"
 layout: prototype
 code: "Prototype 1"
 session: "S1"
 
 travail_a_faire: >
-  Transposer en autonomie individuelle les acquis du Sprint 1 sur votre **Portfolio Développeur** sous Laravel :
+  Réaliser uniquement la **partie technique** du Sprint 1 sur votre **Portfolio Développeur** sous Laravel :
 
-  1. **Modélisation & Architecture 2 Couches :** Formaliser le diagramme de contexte et cas d'utilisation en Mermaid, rédiger l'ADR-01 et modéliser le schéma de données (`erDiagram` et diagramme de séquence HTTP 200/404).
+  1. **Base de données MySQL :** Configurer `.env`, créer la migration de la table `projects`, le modèle Eloquent `Project` (`#[Fillable]`, `casts()`, `scopePublished()`), `ProjectFactory` et `ProjectSeeder`, puis vérifier les données dans Tinker.
 
-  2. **Persistance MySQL & Couches Applicatives :** Créer la migration de la table `projects`, le modèle Eloquent `Project`, sa Factory et son Seeder ; implémenter `ProjectService`, le contrôleur mince `HomeController` (avec injection IoC), la route nommée dans `web.php`, les vues Blade responsives sous Tailwind CSS / Preline UI et la gestion de l'erreur 404.
+  2. **Couches Applicatives Laravel & Vues Blade :** Implémenter `ProjectService` (listing paginé, lecture par ID avec `ModelNotFoundException`), les contrôleurs minces `HomeController` et `ProjectController` (avec injection de dépendances), les routes nommées dans `web.php`, l'icône `favicon.svg`, le layout maître Blade (`app.blade.php`), la page d'accueil paginée (`home.blade.php` sous Tailwind CSS / Preline UI), la vue de détail et la page d'erreur `404`.
 
-  3. **Tests Automatisés & Épreuve Live Coding (40 min) :** Couvrir `ProjectService` et les routes publiques par des tests PHPUnit avec `RefreshDatabase` sur MySQL de test, et réaliser la tranche verticale Live Coding (40 min chrono) : service métier `ProjectService`, contrôleur mince `HomeController`, route nommée et vue Blade responsive gérant la collection vide.
+  3. **Tests Automatisés PHPUnit & Épreuve Live Coding (40 min) :** Configurer `.env.testing` sur une base dédiée avec `RefreshDatabase`, écrire `ProjectServiceTest` (Unit) et `ProjectConsultationTest` (Feature : accueil `200`, détail `200`, brouillon/absent `404`), puis s'entraîner au Live Coding (40 min chrono) sur la tranche verticale : `ProjectService` + contrôleur mince `HomeController` + route nommée + vue Blade responsive gérant la liste vide.
 
 livrable:
-  - "Diagramme de contexte et cas d'utilisation Mermaid (`docs/conception/contexte-cas-utilisation.md`)"
-  - "ADR-01 et schéma de données (`docs/architecture/adr-01-architecture-couches.md`, `docs/architecture/schema-donnees.md`)"
   - "Persistance MySQL : migration `projects`, modèle `Project`, `ProjectFactory` et `ProjectSeeder`"
-  - "Couches applicatives : `ProjectService`, contrôleur mince `HomeController`, routes, vues Blade (layout maître + 404)"
+  - "Service métier : `ProjectService` (liste publiée paginée et consultation sécurisée)"
+  - "Contrôleurs minces, routes nommées et vues Blade (`favicon.svg`, layout maître, accueil paginé, détail, page `404`)"
   - "Tests PHPUnit (Unit & Feature) au vert avec `RefreshDatabase`"
 ---
