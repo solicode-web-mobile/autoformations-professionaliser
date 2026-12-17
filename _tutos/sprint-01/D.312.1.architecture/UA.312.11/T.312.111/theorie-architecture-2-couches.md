@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Découvrir l'architecture en 2 parties et l'ADR"
-sous_titre: "Comprendre pourquoi séparer la couche de présentation de la couche métier et comment écrire un ADR simple"
+title: "Comprendre les responsabilités et l'architecture MVC"
+sous_titre: "Séparer Modèle, Vue et Contrôleur et repérer les limites d'un Contrôleur qui fait tout"
 slug: "separation-responsabilites"
 slug_domaine: "architecture"
 slug_ua: "architecture-deux-couches-adr"
@@ -9,40 +9,69 @@ permalink: /tutos/separation-responsabilites/
 tuto_id: "T.312.111"
 version: "normal"
 ua: "UA.312.11"
-type: "tuto-atelier"
+type: "tuto-sequence"
 etape: 1020
 nav_order: 1
 branche: "sprint1"
 ---
 
-## 1. Contexte & Enjeux
-Dans une application Web, si l'on regroupe au même endroit la réception des demandes utilisateur, les règles métier et l'accès aux données, le système devient vite difficile à lire, à faire évoluer et à tester.
+## 1. Contexte & Objectif
+Dans le Sprint 0, votre page `/hello` était très simple. Dans ce Sprint 1, le **Blog des Lauréats** affiche la liste des articles publiés et la page d'un article.
 
-Pour garder une organisation claire, on sépare l'application en **2 couches principales** :
-- **Couche Contrôleur (Présentation) :** reçoit la demande de l'utilisateur et renvoie la réponse ou la vue.
-- **Couche Service (Métier) :** traite les règles métier et communique avec la base de données.
+Avant d'écrire du code, vous devez savoir comment ranger les fichiers de votre application. Ce tutoriel vous apprend ce qu'est une **responsabilité**, puis comment fonctionne l'architecture **MVC** (*Modèle — Vue — Contrôleur*).
 
-Cet atelier vous apprend cette séparation des responsabilités et comment documenter un choix d'architecture dans un **ADR** (*Architecture Decision Record*).
+## 3. Notions Essentielles
 
-## 2. Ce que vous devez apprendre
-- Comprendre la différence entre une architecture tout-en-un et une architecture en 2 couches (Contrôleur léger ➔ Service métier).
-- Connaître les 3 parties simples d'un **ADR** : le contexte (le problème), la décision (le choix) et les conséquences (avantages / limites).
-- Dessiner un schéma simple en **Mermaid** montrant le trajet d'une demande entre les couches de l'application.
+### 3.1 C'est quoi une responsabilité ?
+Une **responsabilité** est un rôle précis donné à une partie de votre programme.
+- Afficher une page HTML est une responsabilité.
+- Lire des articles dans la base de données est une autre responsabilité.
+- Recevoir la demande du navigateur est une troisième responsabilité.
 
-## 3. Travail à faire
-Ancrez vos exemples et votre exemple d'ADR sur votre **Projet Technique individuel** *(cet atelier ne contient pas de solution formateur)*.
+Si vous mettez toutes les responsabilités dans un seul bloc de code, le code devient long, difficile à lire et difficile à tester.
 
-1. **Étape 1 — Comparer les deux architectures :** Expliquez avec vos mots pourquoi séparer la couche Contrôleur et la couche Service rend l'application plus claire, plus évolutive et plus facile à tester.
-2. **Étape 2 — Écrire un exemple d'ADR simple :** Rédigez un ADR court avec 3 sections : *Contexte*, *Décision* et *Conséquences*.
-3. **Étape 3 — Tracer le schéma des échanges :** Écrivez un `sequenceDiagram` Mermaid simple montrant le flux entre les couches : Utilisateur ➔ Contrôleur ➔ Service métier ➔ Base de données ➔ Vue.
+### 3.2 L'architecture MVC (*Modèle — Vue — Contrôleur*)
+Pour éviter ce mélange, les frameworks Web modernes (comme Laravel) utilisent l'architecture **MVC**. Elle sépare l'application en **3 responsabilités** :
+- **Modèle (`M`) :** gère les données et communique avec la base de données.
+- **Vue (`V`) :** affiche les données en HTML à l'utilisateur.
+- **Contrôleur (`C`) :** reçoit la demande du navigateur, demande les données au Modèle et renvoie la Vue.
 
-## 4. Livrables attendus & Critères de validation
-- **Livrable apprenant :** `tutoriels/architecture/architecture-deux-couches-adr/separation-responsabilites/decouvrir-separation-responsabilites.md`
-- **Critères de validation :**
-  - La séparation Contrôleur léger ➔ Service métier ➔ Base de données est expliquée sans entrer dans les détails d'un framework.
-  - Un ADR court (Contexte, Décision, Conséquences) et un schéma Mermaid valide sont présents.
-  - Les exemples sont ancrés sur votre Projet Technique individuel.
+```mermaid
+flowchart LR
+    USER["Utilisateur / Navigateur"] --> CTRL["Contrôleur (C)"]
+    CTRL <--> MODEL["Modèle (M)"]
+    MODEL <--> DB[("Base de Données")]
+    CTRL --> VIEW["Vue (V)"]
+```
 
-## 5. Glossaire
-- **ADR :** Fiche courte qui garde la trace d'un choix d'architecture (problème, choix, conséquences).
-- **Service métier :** Couche chargée de la logique métier et de la préparation des données entre le Contrôleur et la base de données.
+### 3.3 La limite d'un Contrôleur qui grossit
+Dans un petit projet, le **Contrôleur** parle directement au **Modèle**.
+Mais quand le projet grandit, le Contrôleur reçoit trop de règles métier :
+- filtrer uniquement les articles publiés,
+- calculer le temps de lecture,
+- vérifier si l'article existe ou renvoyer une erreur.
+
+Le Contrôleur reprend alors trop de responsabilités. Dans le tutoriel suivant (`T.312.112`), nous allons résoudre ce problème en ajoutant une **couche Service** à **MVC**.
+
+## 4. Pratique & Réalisation Guidée
+
+1. **Étape 1 — Classer les responsabilités du Blog des Lauréats en MVC :**
+   Sur le besoin `US-01` (afficher la page d'accueil et la page d'un article), identifiez le rôle de chaque partie :
+   - Quelle partie affiche la carte HTML d'un article ? ➔ **Vue**.
+   - Quelle partie lit la table des articles ? ➔ **Modèle**.
+   - Quelle partie reçoit l'URL `/` ou `/articles/1` ? ➔ **Contrôleur**.
+2. **Étape 2 — Repérer les règles métier à sortir du Contrôleur :**
+   Listez les règles de `US-01` qui ne concernent ni l'affichage HTML, ni la simple lecture SQL :
+   - ne montrer que les articles publiés,
+   - calculer les minutes de lecture,
+   - bloquer l'accès à un brouillon.
+
+## 5. Livrable attendu
+- **Validation des notions :** vous distinguez clairement les 3 rôles **MVC** et vous comprenez pourquoi il ne faut pas surcharger le Contrôleur avec les règles métier (suite directe dans `T.312.112`).
+
+## 6. Glossaire
+- **Responsabilité :** rôle précis attribué à une partie d'une application.
+- **MVC :** architecture qui sépare une application Web en 3 rôles (*Modèle*, *Vue*, *Contrôleur*).
+- **Modèle (`M`) :** partie chargée des données et des échanges avec la base de données.
+- **Vue (`V`) :** partie chargée de l'affichage HTML pour l'utilisateur.
+- **Contrôleur (`C`) :** partie qui reçoit la demande HTTP et coordonne la réponse.
