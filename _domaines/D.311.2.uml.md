@@ -6,5 +6,5 @@ mini-code: "uml"
 slug: "uml"
 competence: "C.311"
 capacite_finale: >
-  Délimiter les frontières fonctionnelles du système avec le diagramme de contexte et cartographier les cas d'utilisation macro en syntaxe déclarative Mermaid.js avec traçabilité vers le Product Backlog.
+  Délimiter les frontières fonctionnelles du système avec le diagramme de contexte, modéliser les cas d'utilisation et structurer le diagramme de classes statique de façon itérative et incrémentale.
 ---
