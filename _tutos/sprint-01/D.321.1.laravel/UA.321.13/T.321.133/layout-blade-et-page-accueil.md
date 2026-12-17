@@ -13,20 +13,43 @@ type: "tuto-sequence"
 etape: 1082
 nav_order: 3
 branche: "sprint1"
+livrable_sprint: "src/resources/views/home.blade.php"
 ---
 
 ## 1. Contexte & Objectif
-Les contrôleurs appellent les vues `home` et `articles.show`. Au lieu de copier l'en-tête et le pied de page dans chaque fichier, vous allez créer un **layout maître** (`layouts/app.blade.php`) puis la page d'accueil (`home.blade.php`).
+Les contrôleurs appellent les vues `home` et `articles.show`. Vous allez d'abord comprendre ce que sont **Blade** et un **Layout**, puis ajouter l'icône du site, créer le layout maître (`layouts/app.blade.php`) et la page d'accueil (`home.blade.php`).
+
+## 2. Fichiers de départ
+- `docs/conception/maquettes/index.html` et `docs/conception/ui-kit.md` (design de référence du Sprint 0).
+- `src/app/Http/Controllers/HomeController.php` (créé dans `T.321.132`).
 
 ## 3. Notions Essentielles
 
-### 2.1 Héritage Blade (`@yield`, `@extends`, `@section`)
-- **`@yield('content')`** dans `layouts/app.blade.php` : définit une zone vide qui sera remplie par chaque page enfant.
-- **`@extends('layouts.app')`** et **`@section('content')`** dans `home.blade.php` : réutilisent le menu et le pied de page communs.
+### 3.1 C'est quoi Blade et pourquoi l'utiliser ?
+**Blade** est le moteur de gabarits (vues) intégré à Laravel.
+Sans Blade, il faut mélanger des balises `<?php echo ...; ?>` et des boucles `<?php foreach (...) { ?>` au milieu du HTML, ce qui rend la page difficile à lire.
+Avec Blade :
+- on écrit `{% raw %}{{ $titre }}{% endraw %}` pour afficher une variable simplement et en sécurité,
+- on utilise des directives claires qui commencent par `@` (`@if`, `@forelse`, `@extends`),
+- Laravel compile ensuite ces vues en PHP rapide en arrière-plan.
 
-### 2.2 Boucle `@forelse` et pagination
-- **`@forelse ($articles as $article) ... @empty ... @endforelse` :** parcourt les articles et affiche un message si la liste est vide.
-- **`{% raw %}{{ $articles->links() }}{% endraw %}` :** génère automatiquement les boutons *Précédent / Suivant*.
+### 3.2 C'est quoi un Layout et pourquoi l'utiliser ?
+Un **Layout** (*gabarit maître*) est une page HTML commune qui contient les zones partagées par tout le site : `<head>`, menu de navigation et pied de page.
+- **Pourquoi l'utiliser ?** Pour éviter de copier-coller le même en-tête et le même pied de page dans chaque vue. Si vous changez le menu, vous le modifiez **à un seul endroit**.
+- Dans le layout, `@yield('content')` réserve une zone vide.
+- Dans chaque page enfant, `@extends('layouts.app')` et `@section('content')` remplissent cette zone.
+
+```mermaid
+flowchart LR
+    LAY["Layout maître : en-tête + @yield('content') + pied de page"] --> V1["Vue Accueil (@extends + @section)"]
+    LAY --> V2["Vue Détail (@extends + @section)"]
+```
+
+### 3.3 Directives `@forelse`, `route()` et pagination sur un exemple simplifié
+Sur un exemple de liste `$livres` :
+- **`@forelse ($livres as $livre) ... @empty ... @endforelse` :** affiche chaque carte et prévoit un message clair si la liste est vide.
+- **`{% raw %}{{ route('livres.show', $livre->id) }}{% endraw %}` :** génère l'URL à partir du nom de la route.
+- **`{% raw %}{{ $livres->links() }}{% endraw %}` :** affiche automatiquement les boutons *Précédent / Suivant*.
 
 ## 4. Pratique & Réalisation Guidée
 
@@ -84,20 +107,21 @@ Les contrôleurs appellent les vues `home` et `articles.show`. Au lieu de copier
 3. **Étape 3 — Créer `src/resources/views/home.blade.php` :**
    Utilisez `@extends('layouts.app')` et `@forelse ($articles as $article)` pour afficher chaque carte d'article avec son lien `{% raw %}{{ route('articles.show', $article->id) }}{% endraw %}` et `{% raw %}{{ $articles->links() }}{% endraw %}` (voir [home.blade.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/resources/views/home.blade.php)).
 
-4. **Étape 4 — Tester dans le navigateur :**
-   Compilez les styles et lancez le serveur :
+4. **Étape 4 — Compiler les styles et tester dans le navigateur :**
 
 ```bash
 npm run build
 php artisan serve
 ```
-   Ouvrez `http://127.0.0.1:8000/` : la liste des articles publiés s'affiche avec l'icône `BL` dans l'onglet.
+
+   Ouvrez `http://127.0.0.1:8000/` : la liste des 5 articles publiés s'affiche (sans le brouillon) avec l'icône `BL` dans l'onglet.
 
 ## 5. Livrable attendu
 - **Fichiers créés :** `src/public/favicon.svg`, `src/resources/views/layouts/app.blade.php`, `src/resources/views/home.blade.php`
-- **Résultat vérifié :** la page `/` affiche les articles publiés sans les brouillons.
+- **Résultat vérifié :** la page `/` affiche les articles publiés avec l'icône `favicon.svg` et masque les brouillons.
 
 ## 6. Glossaire
+- **Blade :** moteur de gabarits de Laravel qui simplifie l'écriture des vues HTML avec des directives `@...` et `{% raw %}{{ ... }}{% endraw %}`.
 - **Layout maître (`layouts/app.blade.php`) :** gabarit HTML commun (en-tête, navigation, pied de page) réutilisé par toutes les pages.
-- **`@yield` / `@section` :** directives Blade qui définissent une zone dans le layout (`@yield`) et son contenu dans la vue enfant (`@section`).
-- **`@forelse` :** boucle Blade qui gère directement le cas où la liste est vide avec `@empty`.
+- **Directive `@forelse` :** boucle Blade qui gère directement le cas où une liste est vide grâce à `@empty`.
+- **Pagination Blade :** liens de navigation générés automatiquement par `links()`.

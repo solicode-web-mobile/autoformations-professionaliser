@@ -13,40 +13,46 @@ type: "tuto-sequence"
 etape: 1083
 nav_order: 4
 branche: "sprint1"
+livrable_sprint: "src/resources/views/articles/show.blade.php"
 ---
 
 ## 1. Contexte & Objectif
 Sur la page d'accueil `/`, chaque carte pointe vers `/articles/{id}`. Vous allez créer la vue de détail `articles/show.blade.php` et la page personnalisée `errors/404.blade.php` pour les articles introuvables ou brouillons.
 
+## 2. Fichiers de départ
+- `src/resources/views/layouts/app.blade.php` (créé dans `T.321.133`).
+- `src/app/Http/Controllers/ArticleController.php` (créé dans `T.321.132`).
+
 ## 3. Notions Essentielles
 
-### 2.1 Affichage sécurisé contre les failles XSS (`e(...)`)
-Pour afficher le texte complet d'un article avec ses retours à la ligne, on écrit :
-`{!! nl2br(e($article->content)) !!}`
-- `e(...)` nettoie le texte pour bloquer tout code JavaScript dangereux (faille XSS).
-- `nl2br(...)` transforme les retours à la ligne en balises `<br>`.
+### 3.1 Protection contre les failles XSS (`{% raw %}{{ }}{% endraw %}` et `nl2br(e(...))`)
+Une **faille XSS** se produit si un utilisateur malveillant enregistre du code JavaScript dans un texte et que le site l'affiche tel quel.
+Sur un exemple simplifié (`$livre->resume`) :
+- `{% raw %}{{ $livre->titre }}{% endraw %}` échappe automatiquement tout HTML dangereux.
+- Pour conserver les retours à la ligne d'un long texte tout en gardant la sécurité XSS, on écrit :
+  `{% raw %}{!! nl2br(e($livre->resume)) !!}{% endraw %}`
+  - `e(...)` nettoie le texte contre les failles XSS,
+  - `nl2br(...)` transforme ensuite les sauts de ligne en balises `<br>`.
 
-### 2.2 Comment Laravel gère l'erreur `404`
-Quand `ArticleService::getPublishedArticleOrFail($id)` lance `ModelNotFoundException`, Laravel renvoie automatiquement une réponse HTTP **404**.
-S'il existe un fichier `resources/views/errors/404.blade.php`, Laravel l'affiche à la place de la page d'erreur par défaut.
+### 3.2 Conversion automatique en réponse HTTP `404`
+Quand un service lève `ModelNotFoundException` parce qu'un élément est introuvable ou non publié, Laravel renvoie automatiquement une réponse HTTP **404**.
+S'il existe une vue d'erreur personnalisée pour le code `404` héritant du layout du site, Laravel l'affiche à la place de la page d'erreur technique par défaut.
 
 ## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Créer `src/resources/views/articles/show.blade.php` :**
-   Affichez le titre (`$article->title`), l'auteur (`$article->author_name`), la date (`$article->published_at?->format('d/m/Y')`), le temps de lecture (`$article->reading_time`) et le contenu `{!! nl2br(e($article->content)) !!}`, avec un bouton de retour vers `{% raw %}{{ route('home') }}{% endraw %}` (voir [show.blade.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/resources/views/articles/show.blade.php)).
-
+   Affichez le titre (`$article->title`), l'auteur (`$article->author_name`), la date (`$article->published_at?->format('d/m/Y')`), le temps de lecture (`$article->reading_time`) et le contenu `{% raw %}{!! nl2br(e($article->content)) !!}{% endraw %}`, avec un lien de retour vers `{% raw %}{{ route('home') }}{% endraw %}` (voir [show.blade.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/resources/views/articles/show.blade.php)).
 2. **Étape 2 — Créer `src/resources/views/errors/404.blade.php` :**
-   Créez une page claire héritant de `layouts.app` qui explique que l'article est introuvable et propose un bouton vers `{% raw %}{{ route('home') }}{% endraw %}` (voir [404.blade.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/resources/views/errors/404.blade.php)).
-
-3. **Étape 3 — Tester dans le navigateur :**
-   - Cliquez sur un article depuis `http://127.0.0.1:8000/` ➔ la page `/articles/1` s'affiche.
-   - Ouvrez `http://127.0.0.1:8000/articles/9999` ➔ votre page `404` personnalisée s'affiche.
+   Créez une vue claire héritant de `layouts.app` qui explique que l'article est introuvable et propose un bouton vers `{% raw %}{{ route('home') }}{% endraw %}` (voir [404.blade.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/resources/views/errors/404.blade.php)).
+3. **Étape 3 — Tester les deux cas dans le navigateur :**
+   - Cliquez sur un article depuis `http://127.0.0.1:8000/` ➔ la page `/articles/1` s'affiche (`200`).
+   - Ouvrez `http://127.0.0.1:8000/articles/9999` (ou l'ID du brouillon) ➔ votre page `404` personnalisée s'affiche.
 
 ## 5. Livrable attendu
 - **Fichiers créés :** `src/resources/views/articles/show.blade.php`, `src/resources/views/errors/404.blade.php`
-- **Résultat vérifié :** un article publié s'affiche en entier et un ID inconnu ou brouillon affiche la page `404`.
+- **Résultat vérifié :** un article publié s'affiche en entier et un ID inconnu ou brouillon affiche la vue `404` avec statut HTTP `404`.
 
 ## 6. Glossaire
-- **XSS (*Cross-Site Scripting*) :** faille de sécurité permettant d'injecter du code JavaScript malveillant dans une page HTML.
-- **`e(...)` :** fonction Blade/Laravel qui échappe les caractères HTML dangereux pour bloquer les failles XSS.
-- **Page `404` personnalisée (`errors/404.blade.php`) :** vue affichée automatiquement par Laravel lorsqu'une ressource est introuvable.
+- **Faille XSS (*Cross-Site Scripting*) :** faille de sécurité permettant d'injecter du code JavaScript malveillant dans une page HTML.
+- **Fonction `e(...)` :** fonction Laravel qui échappe les caractères HTML dangereux pour bloquer les failles XSS.
+- **Statut HTTP `404` :** code de réponse HTTP retourné lorsqu'une ressource demandée est introuvable ou inaccessible.

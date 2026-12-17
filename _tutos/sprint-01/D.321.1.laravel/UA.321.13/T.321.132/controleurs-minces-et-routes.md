@@ -13,20 +13,38 @@ type: "tuto-sequence"
 etape: 1081
 nav_order: 2
 branche: "sprint1"
+livrable_sprint: "src/app/Http/Controllers/HomeController.php"
 ---
 
 ## 1. Contexte & Objectif
-Votre `ArticleService` fonctionne. Vous allez maintenant créer les deux contrôleurs minces (`HomeController` et `ArticleController`) et configurer les routes dans `routes/web.php`.
+Votre `ArticleService` fonctionne. Vous allez maintenant créer les deux contrôleurs minces (`HomeController` et `ArticleController`) et déclarer les routes dans `routes/web.php` tout en conservant la route `/hello` du Sprint 0.
+
+## 2. Fichiers de départ
+- `src/app/Services/ArticleService.php` (créé dans `T.321.131`).
+- `src/routes/web.php` (issu du Sprint 0, contenant déjà la route `/hello`).
 
 ## 3. Notions Essentielles
 
-### 2.1 L'injection de dépendances expliquée simplement
-Normalement, pour utiliser une classe, on écrit `$service = new ArticleService();`.
-Avec l'**injection de dépendances**, vous écrivez simplement `ArticleService $articleService` dans les paramètres de `__construct(...)`. Laravel crée automatiquement l'objet et le « donne » au contrôleur quand une page est demandée.
+### 3.1 L'injection de dépendances expliquée simplement
+Normalement, pour utiliser un service, on écrit `$service = new LivreService();`.
+Avec l'**injection de dépendances**, vous écrivez simplement `LivreService $livreService` dans les paramètres de `__construct(...)`. Laravel crée l'objet automatiquement et le donne au contrôleur à chaque requête.
 
-### 2.2 Routes nommées et contrainte numérique
-- **`->name('articles.show')` :** donne un nom à l'URL pour ne pas écrire `/articles/...` en dur dans les vues.
-- **`->whereNumber('id')` :** accepte uniquement des chiffres pour `{id}` (ex. `/articles/1` est valide, `/articles/abc` est refusé).
+```mermaid
+flowchart LR
+    IOC["Conteneur Laravel"] -- "crée et injecte LivreService" --> CTRL["LivreController"]
+```
+
+### 3.2 Contrôleur mince, routes nommées et `whereNumber('id')`
+Sur un exemple simplifié (`LivreController`) :
+- Un **contrôleur mince** ne contient aucune requête Eloquent : il appelle le Service et retourne `view(...)`.
+- **`->name('livres.show')` :** donne un nom à l'URL pour ne pas écrire `/livres/...` en dur dans les vues.
+- **`->whereNumber('id')` :** accepte uniquement des chiffres pour `{id}` (ex. `/livres/1` passe, `/livres/abc` est refusé).
+
+```php
+Route::get('/livres/{id}', [LivreController::class, 'show'])
+    ->whereNumber('id')
+    ->name('livres.show');
+```
 
 ## 4. Pratique & Réalisation Guidée
 
@@ -94,7 +112,7 @@ class ArticleController extends Controller
 }
 ```
 
-3. **Étape 3 — Mettre à jour `src/routes/web.php` :**
+3. **Étape 3 — Mettre à jour `src/routes/web.php` (en gardant `hello`) :**
 
 ```php
 <?php
@@ -111,17 +129,18 @@ Route::get('/articles/{id}', [ArticleController::class, 'show'])
 Route::get('/hello', [HelloWorldController::class, 'index'])->name('hello');
 ```
 
-4. **Étape 4 — Tester les routes enregistrées :**
+4. **Étape 4 — Vérifier les routes enregistrées :**
 
 ```bash
 php artisan route:list
 ```
 
 ## 5. Livrable attendu
-- **Fichiers créés/modifiés :** `HomeController.php`, `ArticleController.php`, `routes/web.php`
+- **Fichiers créés/modifiés :** `src/app/Http/Controllers/HomeController.php`, `src/app/Http/Controllers/ArticleController.php`, `src/routes/web.php`
 - **Résultat vérifié :** `php artisan route:list` affiche les routes `home` (`/`), `articles.show` (`/articles/{id}`) et `hello` (`/hello`).
 
 ## 6. Glossaire
-- **Contrôleur mince :** contrôleur qui délègue le travail au Service métier et retourne simplement la vue.
 - **Injection de dépendances :** mécanisme par lequel Laravel crée et fournit automatiquement les objets demandés dans `__construct(...)`.
+- **Contrôleur mince :** contrôleur qui délègue la logique métier au Service et retourne simplement la vue.
 - **Route nommée (`->name(...)`) :** identifiant logique donné à une URL pour la générer proprement dans le code et les vues.
+- **`whereNumber` :** contrainte de route qui accepte uniquement un paramètre numérique entier.
