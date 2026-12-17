@@ -26,7 +26,7 @@ La table `articles` existe maintenant dans MySQL. Vous allez créer le modèle P
 
 ### 3.1 Qu'est-ce qu'un ORM (*Object-Relational Mapping*) ?
 Un **ORM** fait le pont entre les tables d'une base de données relationnelle et des objets PHP :
-- chaque table correspond à une classe PHP (ex. table `livres` ➔ classe `Livre`),
+- chaque table correspond à une classe PHP (ex. table `articles` ➔ classe `Article`),
 - chaque ligne de la table devient un objet PHP que l'on lit ou modifie directement.
 Dans Laravel, l'ORM intégré s'appelle **Eloquent**.
 
@@ -36,24 +36,24 @@ flowchart LR
     ORM <--> PHP["Code PHP (Objets Modèles)"]
 ```
 
-### 3.2 `#[Fillable]`, `casts()` et Scope local sur un exemple simplifié
-Pour sécuriser et simplifier un modèle `Livre`, on utilise trois mécanismes :
-- **`#[Fillable([...])]` :** liste blanche des colonnes autorisées lors d'une création en masse (`Livre::create([...])`).
-- **`casts()` :** convertit automatiquement les colonnes vers le bon type PHP (ex. `disponible` devient `boolean`, `publie_le` devient une date `datetime`).
-- **Scope local (`scopeDisponible`) :** filtre réutilisable pour écrire `Livre::disponible()->get()` au lieu de répéter `where(...)` partout.
+### 3.2 `#[Fillable]`, `casts()` et Scope local sur un `Article` simplifié
+Pour sécuriser et simplifier un modèle `Article` *(exemple minimal à 2 champs)*, on utilise trois mécanismes :
+- **`#[Fillable([...])]` :** liste blanche des colonnes autorisées lors d'une création en masse (`Article::create([...])`).
+- **`casts()` :** convertit automatiquement les colonnes vers le bon type PHP (ex. `publie` devient `boolean`, `publie_le` devient une date `datetime`).
+- **Scope local (`scopePublie`) :** filtre réutilisable pour écrire `Article::publie()->get()` au lieu de répéter `where(...)` partout.
 
 ```php
-#[Fillable(['titre', 'disponible'])]
-class Livre extends Model
+#[Fillable(['titre', 'publie'])]
+class Article extends Model
 {
     protected function casts(): array
     {
-        return ['disponible' => 'boolean'];
+        return ['publie' => 'boolean'];
     }
 
-    public function scopeDisponible(Builder $query): Builder
+    public function scopePublie(Builder $query): Builder
     {
-        return $query->where('disponible', true);
+        return $query->where('publie', true);
     }
 }
 ```

@@ -35,20 +35,20 @@ Pour garder des schémas clairs au fil des sprints, on sépare deux vues :
 ### 3.2 Relation `extend` sur un exemple simplifié
 Quand un cas optionnel complète un cas principal, on utilise la relation **`extend`**.
 
-**Exemple simplifié (Bibliothèque) :**
-Le *Lecteur* peut *Rechercher un livre*, et depuis un résultat il peut *Consulter la fiche du livre* (`extend`).
+**Exemple simplifié (Blog) :**
+L'*Auteur* peut *Publier un article*, et avant de valider il peut *Prévisualiser avant publication* (`extend`).
 
 ```mermaid
 usecase-beta
-actor Lecteur("Lecteur")
+actor Auteur("Auteur")
 
-systemBoundary "Cas d'utilisation : Lecteur (Exemple)"
-    UC_A("Rechercher un livre")
-    UC_B("Consulter la fiche du livre")
+systemBoundary "Cas d'utilisation : Auteur (Exemple simplifié)"
+    UC_A("Publier un article")
+    UC_B("Prévisualiser avant publication")
 end
 
-Lecteur -- UC_A
-Lecteur -- UC_B
+Auteur -- UC_A
+Auteur -- UC_B
 UC_B ..> : extend UC_A
 ```
 

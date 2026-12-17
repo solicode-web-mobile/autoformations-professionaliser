@@ -40,15 +40,14 @@ flowchart LR
 ### 3.2 Syntaxe d'une classe sur un exemple simplifié (`classDiagram`)
 Un **diagramme de classes** déclare chaque entité métier avec son nom et la liste de ses attributs (`+type nom`).
 
-**Exemple simplifié (Bibliothèque) :**
+**Exemple simplifié (Blog — 3 attributs) :**
 
 ```mermaid
 classDiagram
-    class Livre {
+    class Article {
         +int id
         +string titre
-        +string auteur
-        +boolean disponible
+        +boolean publie
     }
 ```
 

@@ -26,24 +26,24 @@ Votre `ArticleService` fonctionne. Vous allez maintenant créer les deux contrô
 ## 3. Notions Essentielles
 
 ### 3.1 L'injection de dépendances expliquée simplement
-Normalement, pour utiliser un service, on écrit `$service = new LivreService();`.
-Avec l'**injection de dépendances**, vous écrivez simplement `LivreService $livreService` dans les paramètres de `__construct(...)`. Laravel crée l'objet automatiquement et le donne au contrôleur à chaque requête.
+Normalement, pour utiliser un service, on écrit `$service = new ArticleService();`.
+Avec l'**injection de dépendances**, vous écrivez simplement `ArticleService $articleService` dans les paramètres de `__construct(...)`. Laravel crée l'objet automatiquement et le donne au contrôleur à chaque requête.
 
 ```mermaid
 flowchart LR
-    IOC["Conteneur Laravel"] -- "crée et injecte LivreService" --> CTRL["LivreController"]
+    IOC["Conteneur Laravel"] -- "crée et injecte ArticleService" --> CTRL["ArticleController"]
 ```
 
 ### 3.2 Contrôleur mince, routes nommées et `whereNumber('id')`
-Sur un exemple simplifié (`LivreController`) :
+Sur une version simplifiée pour le Blog :
 - Un **contrôleur mince** ne contient aucune requête Eloquent : il appelle le Service et retourne `view(...)`.
-- **`->name('livres.show')` :** donne un nom à l'URL pour ne pas écrire `/livres/...` en dur dans les vues.
-- **`->whereNumber('id')` :** accepte uniquement des chiffres pour `{id}` (ex. `/livres/1` passe, `/livres/abc` est refusé).
+- **`->name('articles.detail')` :** donne un nom à l'URL pour ne pas écrire `/articles/...` en dur dans les vues.
+- **`->whereNumber('id')` :** accepte uniquement des chiffres pour `{id}` (ex. `/articles/1` passe, `/articles/abc` est refusé).
 
 ```php
-Route::get('/livres/{id}', [LivreController::class, 'show'])
+Route::get('/articles/{id}', [ArticleController::class, 'show'])
     ->whereNumber('id')
-    ->name('livres.show');
+    ->name('articles.detail');
 ```
 
 ## 4. Pratique & Réalisation Guidée

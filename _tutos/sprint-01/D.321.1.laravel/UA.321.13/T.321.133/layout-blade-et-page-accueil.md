@@ -30,27 +30,27 @@ Vous allez ensuite créer l'icône du site et le layout maître, puis compiler l
 **Blade** est le moteur de gabarits (vues) intégré à Laravel.
 En PHP pur, afficher un titre et tester une condition oblige à écrire du code lourd au milieu du HTML. Avec Blade, on utilise des raccourcis propres :
 
-**Exemple simplifié (comparaison PHP brut vs Blade) :**
+**Exemple simplifié (comparaison PHP brut vs Blade sur un article) :**
 
 ```php
 <!-- PHP brut : long à écrire et à lire -->
-<h1><?php echo htmlspecialchars($livre->titre, ENT_QUOTES, 'UTF-8'); ?></h1>
-<?php if ($livre->disponible): ?>
-    <span>Disponible</span>
+<h1><?php echo htmlspecialchars($article->titre, ENT_QUOTES, 'UTF-8'); ?></h1>
+<?php if ($article->publie): ?>
+    <span>Publié</span>
 <?php endif; ?>
 ```
 
 ```html
 {% raw %}
 <!-- Avec Blade : court, lisible et sécurisé -->
-<h1>{{ $livre->titre }}</h1>
-@if ($livre->disponible)
-    <span>Disponible</span>
+<h1>{{ $article->titre }}</h1>
+@if ($article->publie)
+    <span>Publié</span>
 @endif
 {% endraw %}
 ```
 
-- `{% raw %}{{ $livre->titre }}{% endraw %}` remplace `echo htmlspecialchars(...)` : il affiche la valeur **et** protège automatiquement contre les scripts dangereux.
+- `{% raw %}{{ $article->titre }}{% endraw %}` remplace `echo htmlspecialchars(...)` : il affiche la valeur **et** protège automatiquement contre les scripts dangereux.
 - `@if (...) ... @endif` remplace `<?php if (...): ?> ... <?php endif; ?>`.
 - Laravel compile ensuite vos fichiers `.blade.php` en PHP rapide en arrière-plan.
 

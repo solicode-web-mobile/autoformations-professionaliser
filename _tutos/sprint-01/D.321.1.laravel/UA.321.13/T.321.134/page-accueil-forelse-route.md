@@ -25,32 +25,32 @@ Le layout maître `layouts/app.blade.php` est prêt (`T.321.133`). Vous allez ma
 
 ## 3. Notions Essentielles
 
-### 3.1 Boucle `@forelse / @empty` et `route()` sur un exemple simplifié (`$livres`)
-Souvent, une liste de données peut être **vide** (aucun résultat en base).
+### 3.1 Boucle `@forelse / @empty` et `route()` sur un exemple simplifié du Blog
+Souvent, une liste d'articles peut être **vide** (aucun résultat en base).
 En Blade, **`@forelse ... @empty ... @endforelse`** combine une boucle `@foreach` et une condition `@if ($liste->isEmpty())` en un seul bloc lisible :
 
 ```html
 {% raw %}
 <section>
-    @forelse ($livres as $livre)
+    @forelse ($listeArticles as $art)
         <article>
-            <h2>{{ $livre->titre }}</h2>
-            <p>Auteur : {{ $livre->auteur }}</p>
-            <a href="{{ route('livres.show', $livre->id) }}">
-                Lire la fiche
+            <h2>{{ $art->titre }}</h2>
+            <p>Auteur : {{ $art->auteur }}</p>
+            <a href="{{ route('articles.detail', $art->id) }}">
+                Lire l'article
             </a>
         </article>
     @empty
-        <p>Aucun livre disponible pour le moment.</p>
+        <p>Aucun article disponible pour le moment.</p>
     @endforelse
 </section>
 {% endraw %}
 ```
 
 Explication ligne par ligne :
-- **`@forelse ($livres as $livre)` :** si `$livres` contient des éléments, répète le bloc `<article>...</article>` pour chaque `$livre`.
-- **`{% raw %}{{ route('livres.show', $livre->id) }}{% endraw %}` :** cherche la route nommée `livres.show` (déclarée sur `/livres/{id}`), remplace `{id}` par `$livre->id` (ex. `5`) et génère l'URL `/livres/5`.
-- **`@empty` :** s'affiche uniquement lorsque la liste `$livres` est vide.
+- **`@forelse ($listeArticles as $art)` :** si `$listeArticles` contient des éléments, répète le bloc `<article>...</article>` pour chaque `$art`.
+- **`{% raw %}{{ route('articles.detail', $art->id) }}{% endraw %}` :** cherche la route nommée `articles.detail` (déclarée sur `/articles/{id}`), remplace `{id}` par `$art->id` (ex. `5`) et génère l'URL `/articles/5`.
+- **`@empty` :** s'affiche uniquement lorsque la liste `$listeArticles` est vide.
 
 ## 4. Pratique & Réalisation Guidée
 

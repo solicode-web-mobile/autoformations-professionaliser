@@ -29,12 +29,12 @@ Vous allez configurer une base de test séparée dans `src/.env.testing` et comp
 ### 3.1 À quoi servent les tests automatisés et quels sont leurs 2 types ?
 Un **test automatisé** vérifie en quelques secondes que votre code fonctionne toujours après une modification, sans tout retester à la main dans le navigateur.
 On utilise 2 types de tests :
-- **Test Unitaire :** vérifie une seule classe ou méthode isolée (ex. un `CatalogueService`).
+- **Test Unitaire :** vérifie une seule classe ou méthode isolée (ex. `ArticleService`).
 - **Test Feature :** simule une requête HTTP complète, de la route jusqu'au HTML affiché.
 
 ### 3.2 Pourquoi séparer la base de test et générer sa propre `APP_KEY` ?
-Vos tests créent, modifient et suppriment des lignes en base. Ils ne doivent **jamais** toucher à votre base de développement (ex. `bdd_bibliotheque`).
-- **Base dédiée :** le fichier `.env.testing` et `phpunit.xml` pointent vers une base séparée (ex. `bdd_bibliotheque_test`).
+Vos tests créent, modifient et suppriment des articles en base. Ils ne doivent **jamais** toucher à votre base de développement (ex. `blog_dev`).
+- **Base dédiée :** le fichier `.env.testing` et `phpunit.xml` pointent vers une base séparée (ex. `blog_test`).
 - **Clé `APP_KEY` dédiée :** Laravel chiffre les sessions et cookies lors des tests HTTP. Il faut donc générer une clé `APP_KEY` propre à l'environnement `testing` pour éviter l'erreur `MissingAppKeyException`.
 
 ### 3.3 Comment fonctionne le trait `RefreshDatabase` ?

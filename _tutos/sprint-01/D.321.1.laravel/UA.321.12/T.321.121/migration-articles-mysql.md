@@ -44,9 +44,9 @@ flowchart LR
     ART --> DB[("Tables MySQL identiques partout")]
 ```
 
-**Exemple simplifié (table `livres`) :**
-- `up()` crée la table avec ses colonnes (`id()`, `string('titre')`, `timestamps()`).
-- `down()` supprime la table si on annule la migration (`Schema::dropIfExists('livres')`).
+**Exemple simplifié (table `articles` à 2 colonnes simples) :**
+- `up()` crée la table avec ses colonnes de base (`id()`, `string('titre')`, `timestamps()`).
+- `down()` supprime la table si on annule la migration (`Schema::dropIfExists('articles')`).
 
 ```php
 <?php
@@ -59,7 +59,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('livres', function (Blueprint $table) {
+        Schema::create('articles', function (Blueprint $table) {
             $table->id();
             $table->string('titre');
             $table->timestamps();
@@ -68,7 +68,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('livres');
+        Schema::dropIfExists('articles');
     }
 };
 ```

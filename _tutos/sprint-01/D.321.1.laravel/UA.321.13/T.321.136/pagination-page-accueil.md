@@ -34,21 +34,21 @@ La **pagination** découpe la liste en plusieurs pages (ex. 9 éléments par pag
 ### 3.2 Comment fonctionnent `paginate($perPage)` et `links()` ?
 **`->paginate($perPage)`** est une nouvelle méthode Eloquent : au lieu de `->get()` qui charge toutes les lignes, elle demande à MySQL uniquement les `$perPage` lignes de la page demandée (`LIMIT / OFFSET`) et renvoie un objet **`LengthAwarePaginator`** qui connaît aussi le nombre total de pages.
 
-Sur un exemple simplifié (`$livres`) :
-- Dans le Service, remplacer `->get()` par `->paginate($perPage)` prépare la pagination côté base de données.
-- Dans la vue Blade, `{% raw %}{{ $livres->links() }}{% endraw %}` génère automatiquement les boutons HTML (`?page=1`, `?page=2`…).
+Sur une version simplifiée du Blog :
+- Dans le Service, remplacer `->get()` par `->paginate($parPage)` prépare la pagination côté base de données.
+- Dans la vue Blade, `{% raw %}{{ $listeArticles->links() }}{% endraw %}` génère automatiquement les boutons HTML (`?page=1`, `?page=2`…).
 
 ```mermaid
 flowchart LR
-    SVC["paginate(9)"] --> PAG["LengthAwarePaginator"]
+    SVC["paginate(5)"] --> PAG["LengthAwarePaginator"]
     PAG --> BLADE["Affichage des boutons links()"]
 ```
 
 ```php
 // Exemple simplifié dans un Service
-public function listDisponibles(int $perPage = 9): LengthAwarePaginator
+public function listPublies(int $parPage = 5): LengthAwarePaginator
 {
-    return Livre::query()->disponible()->paginate($perPage);
+    return Article::query()->publie()->paginate($parPage);
 }
 ```
 

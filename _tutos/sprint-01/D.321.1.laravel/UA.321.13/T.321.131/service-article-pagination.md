@@ -36,39 +36,39 @@ flowchart LR
     SVC --> MOD["Modèle Eloquent"]
 ```
 
-### 3.2 Comment fonctionne Eloquent et à quoi sert `Livre::query()` (`query()`) ?
+### 3.2 Comment fonctionne Eloquent et à quoi sert `Article::query()` (`query()`) ?
 **Eloquent** transforme vos appels de méthodes PHP en requêtes SQL préparées (sécurisées contre les injections SQL), exécute le SQL dans MySQL et vous renvoie des objets PHP.
 
-Pour construire une requête étape par étape sur un exemple simplifié (`LivreService`), on utilise **`Livre::query()`** :
-- **`Livre::query()` :** démarre un **constructeur de requête** (*Query Builder*) vide et propre sur la table du modèle `Livre`. On peut ainsi enchaîner plusieurs filtres proprement.
-- **`->disponible()` :** applique le scope local `scopeDisponible()` défini sur le modèle.
+Pour construire une requête étape par étape sur une version simplifiée d'`ArticleService`, on utilise **`Article::query()`** :
+- **`Article::query()` :** démarre un **constructeur de requête** (*Query Builder*) vide et propre sur la table du modèle `Article`. On peut ainsi enchaîner plusieurs filtres proprement.
+- **`->publie()` :** applique le scope local `scopePublie()` défini sur le modèle.
 - **`->latest('publie_le')` :** trie les résultats du plus récent au plus ancien (`ORDER BY publie_le DESC`).
-- **`->get()` :** exécute enfin la requête SQL et retourne une **`Collection`** (liste) d'objets `Livre`.
-- **`->find($id)` :** exécute la requête pour **une seule ligne** par son `id` (retourne l'objet `Livre`, ou `null` si absent).
-- **`ModelNotFoundException` :** si l'objet est `null` ou non autorisé, le service lance cette exception pour signaler l'absence.
+- **`->get()` :** exécute enfin la requête SQL et retourne une **`Collection`** (liste) d'objets `Article`.
+- **`->find($id)` :** exécute la requête pour **une seule ligne** par son `id` (retourne l'objet `Article`, ou `null` si absent).
+- **`ModelNotFoundException` :** si l'objet est `null` ou non publié, le service lance cette exception pour signaler l'absence.
 
 ```php
-class LivreService
+class ArticleService
 {
-    public function listDisponibles(): Collection
+    public function listPublies(): Collection
     {
-        return Livre::query()
-            ->disponible()
+        return Article::query()
+            ->publie()
             ->latest('publie_le')
             ->get();
     }
 
-    public function getDisponibleOrFail(int $id): Livre
+    public function getPublieOrFail(int $id): Article
     {
-        $livre = Livre::query()
-            ->disponible()
+        $article = Article::query()
+            ->publie()
             ->find($id);
 
-        if ($livre === null) {
-            throw (new ModelNotFoundException())->setModel(Livre::class, [$id]);
+        if ($article === null) {
+            throw (new ModelNotFoundException())->setModel(Article::class, [$id]);
         }
 
-        return $livre;
+        return $article;
     }
 }
 ```

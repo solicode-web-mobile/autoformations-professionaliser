@@ -27,13 +27,13 @@ Le test unitaire du Service passe (`T.331.122`). Vous allez maintenant écrire u
 ## 3. Notions Essentielles
 
 ### 3.1 Simuler une requête HTTP avec `$this->get()` et `route()`
-Dans un test Feature, `$this->get(...)` appelle une URL comme le ferait un visiteur dans son navigateur. On peut passer une URL directe ou le helper `route()` :
+Dans un test Feature, `$this->get(...)` appelle une URL comme le ferait un visiteur dans son navigateur. Sur une version simplifiée du Blog, on peut passer une URL directe ou le helper `route()` :
 
 ```php
-$livre = Livre::factory()->create(['titre' => 'Architecture Web']);
+$article = Article::factory()->create(['titre' => 'Découvrir Laravel']);
 
-$reponseAccueil = $this->get('/livres');
-$reponseDetail = $this->get(route('livres.show', $livre->id));
+$reponseAccueil = $this->get('/');
+$reponseDetail = $this->get(route('articles.detail', $article->id));
 ```
 
 ### 3.2 Vérifier le statut HTTP et le contenu HTML affiché
@@ -41,7 +41,7 @@ Une fois la réponse reçue dans `$response`, on enchaîne les assertions :
 
 ```php
 $response->assertStatus(200);
-$response->assertSee('Architecture Web');
+$response->assertSee('Découvrir Laravel');
 $response->assertDontSee('Brouillon Privé');
 ```
 

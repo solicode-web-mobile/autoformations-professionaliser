@@ -30,17 +30,17 @@ Vous démarrez la phase **Analyse** pour le **Blog des Lauréats**.
 Le **diagramme de contexte** montre l'application au centre comme une **boîte noire** : on voit avec qui elle échange, sans montrer son code interne.
 Tout autour, on place les **acteurs** externes (utilisateurs humains ou autres systèmes) qui dialoguent avec elle.
 
-**Exemple simplifié (Bibliothèque) :**
-Dans une bibliothèque en ligne, deux acteurs échangent avec le système : le *Lecteur* (qui consulte le catalogue) et le *Bibliothécaire* (qui ajoute les livres).
+**Exemple simplifié (Blog) :**
+Dans un blog simple, deux acteurs échangent avec le système : le *Visiteur* (qui lit les articles) et l'*Auteur* (qui rédige un article).
 
 ```mermaid
 usecase-beta
-actor Lecteur("Lecteur")
-actor Biblio("Bibliothécaire")
-Sys[Système Bibliothèque]
+actor Visiteur("Visiteur")
+actor Auteur("Auteur")
+Sys[Blog]
 
-Lecteur -- Recherche et emprunte des livres -- Sys
-Biblio -- Ajoute et gère les livres -- Sys
+Visiteur -- Lit les articles -- Sys
+Auteur -- Rédige un article -- Sys
 ```
 
 ### 3.2 Itérations et syntaxe Mermaid (`usecase-beta`)

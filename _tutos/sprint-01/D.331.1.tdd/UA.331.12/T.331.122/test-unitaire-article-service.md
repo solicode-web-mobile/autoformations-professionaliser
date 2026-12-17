@@ -34,34 +34,34 @@ Dès qu'un test unitaire utilise la base de données ou les outils Laravel, on i
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class LivreServiceTest extends TestCase
+class ArticleServiceTest extends TestCase
 {
     use RefreshDatabase;
 }
 ```
 
 ### 3.2 Préparer chaque test avec `setUp()`
-La méthode `setUp()` s'exécute automatiquement avant **chaque** méthode de test. On appelle toujours `parent::setUp()` en premier pour démarrer Laravel, puis on crée l'objet à tester :
+La méthode `setUp()` s'exécute automatiquement avant **chaque** méthode de test. On appelle toujours `parent::setUp()` en premier pour démarrer Laravel, puis on crée le service à tester :
 
 ```php
-private LivreService $livreService;
+private ArticleService $service;
 
 protected function setUp(): void
 {
     parent::setUp();
-    $this->livreService = new LivreService();
+    $this->service = new ArticleService();
 }
 ```
 
-### 3.3 Créer des données de test avec une `Factory` et `now()`
-Pour tester un tri par date ou un état brouillon sans dépendre des données de développement, chaque test fabrique ses propres lignes en base :
+### 3.3 Créer des articles de test avec une `Factory` et `now()`
+Pour tester un tri par date ou un brouillon sans dépendre de la base de développement, chaque test fabrique ses propres articles *(exemple simplifié à 2 champs)* :
 
 ```php
-$ancien = Livre::factory()->create([
-    'titre' => 'Ancien Livre',
+$ancien = Article::factory()->create([
+    'titre' => 'Ancien Article',
     'publie_le' => now()->subDays(5),
 ]);
-$brouillon = Livre::factory()->draft()->create();
+$brouillon = Article::factory()->brouillon()->create();
 ```
 
 - `now()->subDays(5)` retourne une date de 5 jours dans le passé (et `now()->subHour()` une heure dans le passé).

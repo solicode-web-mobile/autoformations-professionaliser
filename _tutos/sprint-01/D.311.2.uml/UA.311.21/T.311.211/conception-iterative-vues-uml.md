@@ -43,10 +43,10 @@ Dans un projet agile, chaque sprint ajoute de nouvelles fonctionnalités. On fai
 2. **Création uniquement si le diagramme change :** si un diagramme ne change pas au Sprint 2, on ne crée pas de version pour l'Itération 2. S'il change ensuite au Sprint 3, on passe directement à l'**Itération 3** tout en gardant l'**Itération 1**.
 3. **Aucun diagramme n'est marqué « Terminé » :** un diagramme peut toujours évoluer si un futur sprint apporte un nouveau besoin.
 
-**Exemple simplifié (projet Bibliothèque) :**
-- *Sprint 1 (Itération 1) :* on crée le diagramme des acteurs (*Lecteur*, *Bibliothécaire*).
-- *Sprint 2 :* on ajoute seulement une recherche par catégorie pour le *Lecteur* ➔ aucun nouvel acteur, donc le diagramme des acteurs reste à l'**Itération 1** (rien à créer au Sprint 2).
-- *Sprint 3 (Itération 3) :* un *Fournisseur* externe apparaît ➔ on crée directement l'**Itération 3** du diagramme des acteurs sans créer d'Itération 2.
+**Exemple simplifié (Blog) :**
+- *Sprint 1 (Itération 1) :* on crée le diagramme des acteurs du Blog avec 2 acteurs simples (*Visiteur*, *Auteur*).
+- *Sprint 2 :* on ajoute seulement un tri des articles pour le *Visiteur* ➔ aucun nouvel acteur, donc le diagramme des acteurs reste à l'**Itération 1** (rien à créer au Sprint 2).
+- *Sprint 3 (Itération 3) :* un *Modérateur* apparaît ➔ on crée directement l'**Itération 3** du diagramme des acteurs sans créer d'Itération 2.
 
 ```mermaid
 flowchart LR

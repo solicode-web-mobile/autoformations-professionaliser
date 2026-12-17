@@ -35,19 +35,19 @@ flowchart LR
     S["Seeder (updateOrCreate)"] --> D["Base de développement locale"]
 ```
 
-**Exemple simplifié (`LivreFactory` & `LivreSeeder`) :**
+**Exemple simplifié (Factory et Seeder pour un `Article` minimal) :**
 
 ```php
-// Dans une Factory : état personnalisé pour un livre indisponible
-public function indisponible(): static
+// Dans une Factory : état personnalisé pour un article brouillon
+public function brouillon(): static
 {
-    return $this->state(fn () => ['disponible' => false]);
+    return $this->state(fn () => ['publie' => false]);
 }
 
-// Dans un Seeder : insertion sans doublon sur le titre
-Livre::query()->updateOrCreate(
-    ['slug' => 'clean-code'],
-    ['titre' => 'Clean Code', 'disponible' => true]
+// Dans un Seeder : insertion sans doublon sur le slug
+Article::query()->updateOrCreate(
+    ['slug' => 'premier-article'],
+    ['titre' => 'Premier article du blog', 'publie' => true]
 );
 ```
 

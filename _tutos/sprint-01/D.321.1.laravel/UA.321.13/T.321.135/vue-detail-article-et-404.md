@@ -27,10 +27,10 @@ Sur la page d'accueil `/`, chaque carte pointe vers `/articles/{id}`. Vous allez
 
 ### 3.1 Protection contre les failles XSS (`{% raw %}{{ }}{% endraw %}` et `nl2br(e(...))`)
 Une **faille XSS** se produit si un utilisateur malveillant enregistre du code JavaScript dans un texte et que le site l'affiche tel quel.
-Sur un exemple simplifié (`$livre->resume`) :
-- `{% raw %}{{ $livre->titre }}{% endraw %}` échappe automatiquement tout HTML dangereux.
+Sur un exemple simplifié (`$article`) :
+- `{% raw %}{{ $article->titre }}{% endraw %}` échappe automatiquement tout HTML dangereux.
 - Pour conserver les retours à la ligne d'un long texte tout en gardant la sécurité XSS, on écrit :
-  `{% raw %}{!! nl2br(e($livre->resume)) !!}{% endraw %}`
+  `{% raw %}{!! nl2br(e($article->contenu)) !!}{% endraw %}`
   - `e(...)` nettoie le texte contre les failles XSS,
   - `nl2br(...)` transforme ensuite les sauts de ligne en balises `<br>`.
 
