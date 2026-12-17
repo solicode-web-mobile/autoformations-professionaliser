@@ -1,7 +1,7 @@
 ---
 layout: tuto
 title: "Écrire le test Feature ArticleConsultationTest"
-sous_titre: "Vérifier les pages /, /articles/{id} et l'erreur 404 de bout en bout"
+sous_titre: "Tester les pages /, /articles/{id} et les erreurs 404 avec PHPUnit"
 slug: "test-feature-article-consultation"
 slug_domaine: "tdd"
 slug_ua: "tests-unitaires-feature-couches"
@@ -13,28 +13,52 @@ type: "tuto-sequence"
 etape: 1102
 nav_order: 3
 branche: "sprint1"
+livrable_sprint: "src/tests/Feature/ArticleConsultationTest.php"
 ---
 
 ## 1. Contexte & Objectif
-`ArticleServiceTest` vérifie votre Service. Vous allez maintenant écrire un **test Feature** (`ArticleConsultationTest`) pour vérifier les vraies pages HTML retournées par `/` et `/articles/{id}`.
+Le test unitaire du Service passe (`T.331.122`). Vous allez maintenant écrire un **test Feature** (`ArticleConsultationTest`) pour vérifier toute la chaîne HTTP : route, contrôleur, service et vue Blade sur `/` et `/articles/{id}`.
+
+## 2. Fichiers de départ
+- `src/routes/web.php` (routes publiques et route nommée `articles.show`).
+- `src/app/Http/Controllers/HomeController.php` et `src/app/Http/Controllers/ArticleController.php`.
+- `src/database/factories/ArticleFactory.php` (pour créer des articles publiés ou brouillons pendant les tests).
 
 ## 3. Notions Essentielles
 
-### 2.1 Vérifier ce qui est visible et ce qui est caché
-- **`$response->assertSee($titre)` :** vérifie que l'article publié apparaît dans le HTML.
-- **`$response->assertDontSee($brouillon)` :** vérifie qu'un article brouillon n'apparaît **pas** sur la page d'accueil.
-- **`$response->assertStatus(404)` :** vérifie qu'un brouillon ou un ID inconnu renvoie bien une erreur `404`.
+### 3.1 Simuler une requête HTTP avec `$this->get()` et `route()`
+Dans un test Feature, `$this->get(...)` appelle une URL comme le ferait un visiteur dans son navigateur. On peut passer une URL directe ou le helper `route()` :
+
+```php
+$livre = Livre::factory()->create(['titre' => 'Architecture Web']);
+
+$reponseAccueil = $this->get('/livres');
+$reponseDetail = $this->get(route('livres.show', $livre->id));
+```
+
+### 3.2 Vérifier le statut HTTP et le contenu HTML affiché
+Une fois la réponse reçue dans `$response`, on enchaîne les assertions :
+
+```php
+$response->assertStatus(200);
+$response->assertSee('Architecture Web');
+$response->assertDontSee('Brouillon Privé');
+```
+
+- **`assertStatus(200)` / `assertStatus(404)` :** vérifie que la page répond bien (`200 OK`) ou bloque l'accès (`404 Not Found` pour un brouillon ou un ID absent).
+- **`assertSee($texte)` :** vérifie que le texte attendu apparaît bien dans le HTML retourné.
+- **`assertDontSee($texte)` :** vérifie qu'une donnée privée (ex. un brouillon) n'apparaît **pas** dans la page.
 
 ## 4. Pratique & Réalisation Guidée
 
-1. **Étape 1 — Générer le test Feature :**
+1. **Étape 1 — Générer `src/tests/Feature/ArticleConsultationTest.php` :**
 
 ```bash
 php artisan make:test ArticleConsultationTest
 ```
 
-2. **Étape 2 — Compléter `src/tests/Feature/ArticleConsultationTest.php` :**
-   Écrivez les tests pour la page d'accueil `/`, la page de détail `route('articles.show', $article->id)`, un brouillon (`404`) et un ID inconnu (`404`) (voir [ArticleConsultationTest.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/tests/Feature/ArticleConsultationTest.php)) :
+2. **Étape 2 — Écrire les 4 scénarios de test Feature :**
+   Complétez `src/tests/Feature/ArticleConsultationTest.php` avec `use RefreshDatabase;` pour tester l'accueil, la page détail, un brouillon (`404`) et un ID inconnu (`404`) (référence : [ArticleConsultationTest.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/tests/Feature/ArticleConsultationTest.php)) :
 
 ```php
 <?php
@@ -68,12 +92,40 @@ class ArticleConsultationTest extends TestCase
         $response->assertDontSee($draft->title);
     }
 
+    public function test_visitor_can_read_a_published_article_detail_page(): void
+    {
+        $article = Article::factory()->create([
+            'title' => 'Comprendre Architecture Couches',
+            'author_name' => 'Sara Benjelloun',
+            'reading_time' => 5,
+            'is_published' => true,
+            'published_at' => now()->subDay(),
+        ]);
+
+        $response = $this->get(route('articles.show', $article->id));
+
+        $response->assertStatus(200);
+        $response->assertSee('Comprendre Architecture Couches');
+        $response->assertSee('Sara Benjelloun');
+        $response->assertSee('5 min de lecture');
+    }
+
     public function test_unpublished_article_returns_404(): void
     {
-        $draft = Article::factory()->draft()->create();
+        $draft = Article::factory()->draft()->create([
+            'title' => 'Article Non Publié',
+        ]);
 
-        $this->get(route('articles.show', $draft->id))
-            ->assertStatus(404);
+        $response = $this->get('/articles/' . $draft->id);
+
+        $response->assertStatus(404);
+    }
+
+    public function test_unknown_article_id_returns_404(): void
+    {
+        $response = $this->get('/articles/999999');
+
+        $response->assertStatus(404);
     }
 }
 ```
@@ -86,9 +138,9 @@ php artisan test
 
 ## 5. Livrable attendu
 - **Fichier créé :** `src/tests/Feature/ArticleConsultationTest.php`
-- **Résultat vérifié :** `php artisan test` passe à 100 % au vert (`HelloWorldTest`, `ArticleServiceTest`, `ArticleConsultationTest`). Vous avez obtenu le résultat complet du Sprint 1.
+- **Résultat vérifié :** `php artisan test` passe à 100 % au vert (`11 passed` : `ExampleTest`, `HelloWorldTest`, `ArticleServiceTest` et `ArticleConsultationTest`).
 
 ## 6. Glossaire
 - **`$this->get(...)` :** méthode PHPUnit/Laravel qui simule une requête HTTP `GET` sur une route.
+- **`assertStatus(200 / 404)` :** assertion qui vérifie le code HTTP retourné par l'application.
 - **`assertSee` / `assertDontSee` :** assertions qui vérifient qu'un texte est présent ou absent dans le HTML généré.
-- **`assertStatus(404)` :** assertion qui vérifie le code de réponse HTTP retourné par l'application.
