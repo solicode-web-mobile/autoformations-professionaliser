@@ -1,7 +1,7 @@
 ---
 layout: tuto
 title: "Créer le layout maître app.blade.php et la page d'accueil"
-sous_titre: "Partager la structure HTML avec @extends/@yield et afficher la liste paginée sur /"
+sous_titre: "Partager la structure HTML avec @extends/@yield et afficher la liste sur / (sans pagination)"
 slug: "layout-blade-et-page-accueil"
 slug_domaine: "laravel"
 slug_ua: "services-controleurs-vues-blade"
@@ -45,11 +45,10 @@ flowchart LR
     LAY --> V2["Vue Détail (@extends + @section)"]
 ```
 
-### 3.3 Directives `@forelse`, `route()` et pagination sur un exemple simplifié
+### 3.3 Directives `@forelse` et `route()` sur un exemple simplifié
 Sur un exemple de liste `$livres` :
 - **`@forelse ($livres as $livre) ... @empty ... @endforelse` :** affiche chaque carte et prévoit un message clair si la liste est vide.
 - **`{% raw %}{{ route('livres.show', $livre->id) }}{% endraw %}` :** génère l'URL à partir du nom de la route.
-- **`{% raw %}{{ $livres->links() }}{% endraw %}` :** affiche automatiquement les boutons *Précédent / Suivant*.
 
 ## 4. Pratique & Réalisation Guidée
 
@@ -104,8 +103,8 @@ Sur un exemple de liste `$livres` :
 {% endraw %}
 ```
 
-3. **Étape 3 — Créer `src/resources/views/home.blade.php` :**
-   Utilisez `@extends('layouts.app')` et `@forelse ($articles as $article)` pour afficher chaque carte d'article avec son lien `{% raw %}{{ route('articles.show', $article->id) }}{% endraw %}` et `{% raw %}{{ $articles->links() }}{% endraw %}` (voir [home.blade.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/resources/views/home.blade.php)).
+3. **Étape 3 — Créer `src/resources/views/home.blade.php` (sans pagination) :**
+   Utilisez `@extends('layouts.app')` et `@forelse ($articles as $article)` pour afficher chaque carte d'article avec son lien `{% raw %}{{ route('articles.show', $article->id) }}{% endraw %}` *(la pagination sera ajoutée dans `T.321.135`)* (voir [home.blade.php]({{ site.depot_imitation_url }}/blob/main/sprint-01/src/resources/views/home.blade.php)).
 
 4. **Étape 4 — Compiler les styles et tester dans le navigateur :**
 
@@ -124,4 +123,3 @@ php artisan serve
 - **Blade :** moteur de gabarits de Laravel qui simplifie l'écriture des vues HTML avec des directives `@...` et `{% raw %}{{ ... }}{% endraw %}`.
 - **Layout maître (`layouts/app.blade.php`) :** gabarit HTML commun (en-tête, navigation, pied de page) réutilisé par toutes les pages.
 - **Directive `@forelse` :** boucle Blade qui gère directement le cas où une liste est vide grâce à `@empty`.
-- **Pagination Blade :** liens de navigation générés automatiquement par `links()`.

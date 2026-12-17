@@ -73,7 +73,7 @@ class HomeController extends Controller
 
     public function index(): View
     {
-        $articles = $this->articleService->listPublishedArticles(9);
+        $articles = $this->articleService->listPublishedArticles();
 
         return view('home', compact('articles'));
     }

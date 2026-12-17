@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Créer ArticleService (logique métier et pagination)"
-sous_titre: "Séparer les requêtes Eloquent des contrôleurs et tester le service dans Tinker"
+title: "Créer ArticleService (logique métier et lecture des articles)"
+sous_titre: "Séparer les requêtes Eloquent des contrôleurs (sans pagination) et tester le service dans Tinker"
 slug: "service-article-pagination"
 slug_domaine: "laravel"
 slug_ua: "services-controleurs-vues-blade"
@@ -18,7 +18,7 @@ livrable_sprint: "src/app/Services/ArticleService.php"
 
 ## 1. Contexte & Objectif
 Dans le Sprint 1, vous avez choisi l'architecture **MVC + Couche Service**.
-Vous allez créer `ArticleService` pour regrouper la lecture des articles et le calcul du temps de lecture, puis tester chaque méthode dans la console.
+Vous allez créer une première version simple de `ArticleService` pour lire les articles publiés (sans pagination pour le moment) et calculer le temps de lecture, puis tester chaque méthode dans la console *(la pagination sera ajoutée à la fin dans `T.321.135`)*.
 
 ## 2. Fichiers de départ
 - `docs/architecture/adr-01-consultation-article.md` (rôle de la couche Service métier).
@@ -36,16 +36,17 @@ flowchart LR
     SVC --> MOD["Modèle Eloquent"]
 ```
 
-### 3.2 Pagination et gestion d'absence sur un exemple simplifié (`LivreService`)
-- **Pagination (`LengthAwarePaginator`) :** découpe une liste avec `paginate($perPage)` pour afficher quelques éléments par page (ex. 9 par page).
+### 3.2 Collection d'objets (`get()`) et gestion d'absence (`ModelNotFoundException`)
+Sur un exemple simplifié (`LivreService`) :
+- **Collection (`get()`) :** retourne la liste des objets trouvés en base sous forme de `Collection` Laravel.
 - **Élément absent (`ModelNotFoundException`) :** si une recherche ne trouve rien (ou trouve un élément non autorisé), le service lance explicitement une exception `ModelNotFoundException`.
 
 ```php
 class LivreService
 {
-    public function listDisponibles(int $perPage = 9): LengthAwarePaginator
+    public function listDisponibles(): Collection
     {
-        return Livre::query()->disponible()->paginate($perPage);
+        return Livre::query()->disponible()->get();
     }
 
     public function getDisponibleOrFail(int $id): Livre
@@ -64,7 +65,7 @@ class LivreService
 ## 4. Pratique & Réalisation Guidée
 
 1. **Étape 1 — Créer `src/app/Services/ArticleService.php` :**
-   Ajoutez les 3 méthodes (`listPublishedArticles(int $perPage = 9)`, `getPublishedArticleOrFail(int $id)` et `calculateReadingTime(string $content)` à 200 mots/min) :
+   Ajoutez les 3 méthodes (`listPublishedArticles()`, `getPublishedArticleOrFail(int $id)` et `calculateReadingTime(string $content)` à 200 mots/min) :
 
 ```php
 <?php
@@ -72,17 +73,17 @@ class LivreService
 namespace App\Services;
 
 use App\Models\Article;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ArticleService
 {
-    public function listPublishedArticles(int $perPage = 9): LengthAwarePaginator
+    public function listPublishedArticles(): Collection
     {
         return Article::query()
             ->published()
             ->latest('published_at')
-            ->paginate($perPage);
+            ->get();
     }
 
     public function getPublishedArticleOrFail(int $id): Article
@@ -118,7 +119,7 @@ php artisan tinker
 
 ```php
 $service = app(App\Services\ArticleService::class);
-$service->listPublishedArticles(9)->count();
+$service->listPublishedArticles()->count();
 $service->getPublishedArticleOrFail(1)->title;
 $service->calculateReadingTime('Un texte court de test');
 exit
@@ -130,5 +131,5 @@ exit
 
 ## 6. Glossaire
 - **Service métier :** classe PHP qui regroupe les règles métier et les requêtes vers les modèles, hors des contrôleurs.
-- **Pagination (`LengthAwarePaginator`) :** découpage d'une longue liste d'éléments en plusieurs pages avec le nombre total de résultats.
+- **Collection Eloquent :** liste d'objets modèles retournée par `get()`.
 - **`ModelNotFoundException` :** exception lancée par Laravel lorsqu'un enregistrement demandé n'existe pas ou n'est pas accessible.
