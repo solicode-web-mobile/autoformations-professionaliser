@@ -14,6 +14,6 @@ description: >
 notions:
   - "User Flow et cartographie de parcours d'interaction : Modéliser le parcours utilisateur du filtrage par catégorie et de l'état vide."
   - "Prototypage rapide d'interface responsive : Créer les maquettes HTML interactives du Sprint 2 avec Tailwind CSS et Preline UI."
-  - "Critères ergonomiques et heuristiques d'utilisabilité : Contrôler la clarté des maquettes avant le développement avec les heuristiques de Nielsen."
+  - "Critères ergonomiques et heuristiques d'utilisabilité : Contrôler la clarté des maquettes avant le développement avec les 10 heuristiques de Nielsen."
   - "Grille de test d'utilisabilité et scénarisation de tâches : Faire tester le prototype HTML par les utilisateurs et noter les ajustements UX."
 ---
