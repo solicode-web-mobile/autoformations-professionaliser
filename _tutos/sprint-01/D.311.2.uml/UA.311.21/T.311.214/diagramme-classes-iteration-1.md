@@ -17,38 +17,47 @@ livrable_sprint: "docs/conception/uml-classes-iteration-1.md"
 ---
 
 ## 1. Contexte & Objectif
-Les livrables d'**Analyse** (`docs/analyse/uml-*-iteration-1.md`) sont prêts. Vous passez maintenant à la **Conception** pour structurer les données du Blog.
+L'Analyse fonctionnelle du Sprint 1 est terminée. Vous passez maintenant à la sous-phase **Conception** pour structurer les données du **Blog des Lauréats**.
 
-Vous allez créer l'**Itération 1** du **diagramme de classes statique** dans `docs/conception/uml-classes-iteration-1.md`.
+Vous allez apprendre la différence entre **vue statique** et **vue dynamique**, puis créer l'**Itération 1** du **diagramme de classes statique**.
 
 ## 2. Fichiers de départ (à compléter)
-- Appuyez-vous sur les fonctionnalités définies dans `docs/analyse/uml-cas-sprint-1-iteration-1.md` pour lister les données d'un article.
+- Appuyez-vous sur les fonctionnalités décrites dans `docs/analyse/uml-cas-sprint-1-iteration-1.md` pour identifier les données métier à modéliser.
 
 ## 3. Notions Essentielles
 
-### 3.1 Le diagramme de classes statique en phase Conception
-En phase **Conception**, le **diagramme de classes statique** décrit les **entités métier** du projet et leurs attributs.
-- Ici, le Blog a besoin d'une seule entité métier au Sprint 1 : **`Article`**.
-- Comme vu dans `T.311.211`, ce diagramme reste **100 % statique** : n'y placez pas les classes techniques de service (`ArticleService`), car les échanges dynamiques entre composants relèvent du diagramme de séquence.
-- Le fichier est rangé dans `docs/conception/` et nommé **`uml-classes-iteration-1.md`** *(quand l'entité `Category` arrivera plus tard, vous créerez `uml-classes-iteration-2.md` sans toucher `iteration-1`)*.
+### 3.1 Vue statique (Diagramme de classes) vs Vue dynamique (Diagramme de séquence)
+En Conception UML, on sépare deux vues différentes :
+- **Vue statique — Diagramme de classes :** montre les **entités métier** du domaine et leurs attributs, indépendamment du temps. On **ne dessine pas** de « diagramme de classes dynamique » ni de classes techniques de service dedans.
+- **Vue dynamique — Diagramme de séquence :** montre dans le temps l'ordre des messages échangés entre les composants de l'application *(ex. Contrôleur ➔ Service ➔ Modèle ➔ Vue)*.
 
-### 3.2 Syntaxe Mermaid (`classDiagram`)
-En Markdown, on déclare une classe avec le bloc `classDiagram` et ses attributs `+type nom` :
+```mermaid
+flowchart LR
+    C["Conception UML"] --> S["Vue Statique : Diagramme de classes (entités et données)"]
+    C --> D["Vue Dynamique : Diagramme de séquence (échanges de messages)"]
+```
+
+### 3.2 Syntaxe d'une classe sur un exemple simplifié (`classDiagram`)
+Un **diagramme de classes** déclare chaque entité métier avec son nom et la liste de ses attributs (`+type nom`).
+
+**Exemple simplifié (Bibliothèque) :**
 
 ```mermaid
 classDiagram
-    class Article {
+    class Livre {
         +int id
-        +string title
+        +string titre
+        +string auteur
+        +boolean disponible
     }
 ```
 
 ## 4. Pratique & Réalisation Guidée
 
-1. **Étape 1 — Identifier les attributs de `Article` :**
-   D'après le Sprint 1, un article contient : `id`, `title`, `slug`, `excerpt`, `content`, `author_name`, `reading_time`, `is_published` et `published_at`.
-2. **Étape 2 — Créer `docs/conception/uml-classes-iteration-1.md` :**
-   Ajoutez l'en-tête (**Phase : Conception**, **Itération 1**), puis tracez la classe `Article` et ses règles structurelles (voir [uml-classes-iteration-1.md]({{ site.depot_imitation_url }}/blob/main/sprint-01/docs/conception/uml-classes-iteration-1.md)) :
+1. **Étape 1 — Identifier les attributs de `Article` pour le Sprint 1 :**
+   À partir des cas `UC1.1` et `UC1.2`, relevez les données d'un article : `id`, `title`, `slug`, `excerpt`, `content`, `author_name`, `reading_time`, `is_published` et `published_at`.
+2. **Étape 2 — Créer le livrable de Conception `docs/conception/uml-classes-iteration-1.md` :**
+   Comme ce diagramme relève de la **Conception**, créez le fichier dans `docs/conception/` avec le suffixe `-iteration-1.md` *(numéro d'itération = Sprint 1 ; au Sprint 2 vous créerez `uml-classes-iteration-2.md` sans toucher `iteration-1`)*. Tracez uniquement la classe statique `Article` (voir [uml-classes-iteration-1.md]({{ site.depot_imitation_url }}/blob/main/sprint-01/docs/conception/uml-classes-iteration-1.md)) :
 
 ```mermaid
 classDiagram
@@ -66,7 +75,7 @@ classDiagram
 ```
 
 3. **Étape 3 — Vérifier le rendu dans VS Code :**
-   Prévisualisez le schéma `classDiagram` pour vérifier qu'il s'affiche sans erreur et qu'il ne contient aucune classe de service.
+   Prévisualisez `uml-classes-iteration-1.md` pour vérifier qu'il s'affiche sans erreur et qu'il reste 100 % statique (aucune classe de service).
 
 ## 5. Livrable attendu
 - **Fichier créé :** `docs/conception/uml-classes-iteration-1.md`
@@ -75,5 +84,6 @@ classDiagram
 ## 6. Glossaire
 - **Conception :** sous-phase de la modélisation qui définit la structure des données et des composants du système.
 - **Diagramme de classes statique :** schéma UML décrivant les entités métier, leurs attributs et leurs relations structurelles.
-- **Entité métier :** objet central du domaine (ex. `Article`) qui porte les données de l'application.
-- **Attribut :** propriété d'une classe avec son type (ex. `+string title`).
+- **Diagramme de séquence dynamique :** schéma UML montrant dans le temps les messages échangés entre les composants.
+- **Entité métier :** objet central du domaine qui porte les données de l'application.
+- **Attribut :** propriété d'une classe avec son type (ex. `+string titre`).

@@ -1,7 +1,7 @@
 ---
 layout: tuto
-title: "Comprendre la modélisation itérative (Analyse, Conception et vue statique)"
-sous_titre: "Distinguer Analyse et Conception, numéroter les itérations par diagramme et séparer vue statique et vue dynamique"
+title: "Comprendre la modélisation itérative (Analyse et Conception)"
+sous_titre: "Distinguer Analyse et Conception, et gérer les itérations par numéro de Sprint"
 slug: "conception-iterative-vues-uml"
 slug_domaine: "uml"
 slug_ua: "modelisation-uml-contexte-uc"
@@ -19,51 +19,55 @@ branche: "sprint1"
 Avant de dessiner les schémas du **Blog des Lauréats**, vous devez comprendre comment organiser votre travail de **modélisation** au fil des sprints.
 
 Ce tutoriel vous explique :
-- le rôle de la phase **Modélisation** (*Analyse* puis *Conception*) et du langage **UML**,
-- comment gérer les **itérations** de chaque diagramme sans tout réécrire,
-- la différence entre un **diagramme de classes statique** et un **diagramme de séquence dynamique**.
+- la différence entre **Analyse** et **Conception** dans la phase **Modélisation**,
+- le rôle du langage **UML**,
+- comment gérer les **itérations** avec la règle « **numéro d'itération = numéro de Sprint** ».
 
 ## 3. Notions Essentielles
 
 ### 3.1 Phase « Modélisation » (Analyse + Conception) et rôle de l'UML
 **UML** (*Unified Modeling Language*) n'est **pas** une méthode de conception : c'est un **langage visuel** utilisé pour dessiner des schémas clairs.
-La phase **Modélisation** regroupe deux activités :
-- **Analyse (ce que fait l'application et pour qui) :**
-  - *Diagramme de contexte* : montre les acteurs autour du système.
-  - *Diagrammes de cas d'utilisation* : listent les actions des acteurs.
-- **Conception (comment l'application est structurée) :**
-  - *Diagramme de classes statique* : décrit les entités métier et leurs données.
-  - *Diagramme de séquence dynamique* : décrit les échanges de messages entre composants (quand un flux est complexe).
+La phase **Modélisation** regroupe deux activités complémentaires :
+- **Analyse (comprendre le besoin) :** qui utilise l'application et quelles actions sont attendues ? *(Diagramme de contexte, Diagrammes de cas d'utilisation)*.
+- **Conception (organiser la solution) :** comment structurer les données et les composants internes ? *(Diagramme de classes, Diagramme de séquence)*.
 
-### 3.2 Modélisation itérative : des itérations propres à chaque diagramme
-Dans un projet agile, on avance de façon **itérative et incrémentale**. Attention à trois règles importantes :
+```mermaid
+flowchart LR
+    MOD["Phase Modélisation (langage UML)"] --> ANA["Analyse : Acteurs & Besoins"]
+    MOD --> CON["Conception : Structure & Fonctionnement"]
+```
+
+### 3.2 Modélisation itérative : numéro d'itération = numéro de Sprint
+Dans un projet agile, chaque sprint ajoute de nouvelles fonctionnalités. On fait donc évoluer les diagrammes de façon **itérative et incrémentale** selon trois règles simples :
 1. **Numéro d'itération = Numéro de Sprint :** `Sprint 1` ➔ `Itération 1`, `Sprint 2` ➔ `Itération 2`, `Sprint 3` ➔ `Itération 3`…
-2. **Création uniquement si modification dans le Sprint :** si un diagramme ne change pas dans le Sprint 2, on ne crée pas de fichier `iteration-2`. S'il change ensuite au Sprint 3, on crée directement le fichier **`...-iteration-3.md`** sans créer `iteration-2`, et sans supprimer `iteration-1`.
-3. **Aucun diagramme n'est marqué « Terminé » :** un diagramme peut toujours évoluer si un futur sprint l'exige. Mais s'il ne change pas dans un sprint, on ne crée aucun fichier ni tutoriel pour lui.
+2. **Création uniquement si le diagramme change :** si un diagramme ne change pas au Sprint 2, on ne crée pas de version pour l'Itération 2. S'il change ensuite au Sprint 3, on passe directement à l'**Itération 3** tout en gardant l'**Itération 1**.
+3. **Aucun diagramme n'est marqué « Terminé » :** un diagramme peut toujours évoluer si un futur sprint apporte un nouveau besoin.
 
-### 3.3 Vue statique (Classes) vs Vue dynamique (Séquence)
-- **Diagramme de classes statique :** représente uniquement les **entités métier** du domaine (ex. `Article`) et leurs attributs. On **ne dessine pas** de « diagramme de classes dynamique ».
-- **Diagramme de séquence dynamique :** sert à montrer dans le temps comment les composants s'échangent des messages (Contrôleur ➔ Service ➔ Modèle ➔ Vue).
+**Exemple simplifié (projet Bibliothèque) :**
+- *Sprint 1 (Itération 1) :* on crée le diagramme des acteurs (*Lecteur*, *Bibliothécaire*).
+- *Sprint 2 :* on ajoute seulement une recherche par catégorie pour le *Lecteur* ➔ aucun nouvel acteur, donc le diagramme des acteurs reste à l'**Itération 1** (rien à créer au Sprint 2).
+- *Sprint 3 (Itération 3) :* un *Fournisseur* externe apparaît ➔ on crée directement l'**Itération 3** du diagramme des acteurs sans créer d'Itération 2.
+
+```mermaid
+flowchart LR
+    S1["Sprint 1 : Itération 1 créée"] --> S2["Sprint 2 : Inchangé (pas d'Itération 2)"]
+    S2 --> S3["Sprint 3 : Modifié -> Itération 3 créée"]
+```
 
 ## 4. Pratique & Réalisation Guidée
 
-1. **Étape 1 — Classer les diagrammes du Sprint 1 :**
-   Pour chaque besoin du Sprint 1, vérifiez s'il appartient à l'**Analyse** ou à la **Conception** :
+1. **Étape 1 — Classer les questions du Sprint 1 :**
+   Pour le **Blog des Lauréats**, vérifiez si chaque question relève de l'**Analyse** ou de la **Conception** :
    - Qui utilise le Blog ? ➔ **Analyse** (*Diagramme de contexte — Itération 1*).
    - Que fait le Visiteur au Sprint 1 ? ➔ **Analyse** (*Cas d'utilisation — Itération 1*).
-   - Quelles données porte un `Article` ? ➔ **Conception statique** (*Diagramme de classes — Itération 1*).
-2. **Étape 2 — Anticiper une évolution sans créer d'itération inutile :**
-   Imaginez que le *Diagramme de contexte* ne change pas au Sprint 2, mais qu'un nouvel acteur externe arrive au Sprint 3 :
-   - Au Sprint 2, vous gardez `uml-contexte-iteration-1.md` tel quel (**pas** de fichier `iteration-2`).
-   - Au Sprint 3, vous créez directement **`uml-contexte-iteration-3.md`** (numéro d'itération = Sprint 3) tout en conservant `uml-contexte-iteration-1.md`.
-   - Pour le *Diagramme de classes* qui évolue au Sprint 2, vous créez `uml-classes-iteration-2.md` tout en gardant `uml-classes-iteration-1.md`.
+   - Quelles données porte un article ? ➔ **Conception** (*Diagramme de classes — Itération 1*).
+2. **Étape 2 — Appliquer la règle des itérations sur le Blog :**
+   Vérifiez mentalement le cas suivant : si le diagramme de contexte ne change pas au Sprint 2, vous ne créez pas de version `Itération 2`. Si un nouvel acteur externe arrive plus tard au Sprint 5, vous créerez directement l'**Itération 5** en conservant l'**Itération 1**.
 
 ## 5. Livrable attendu
-- **Validation des notions :** vous savez distinguer **Analyse** et **Conception**, gérer les numéros d'**itération** par diagramme et séparer la vue **statique** de la vue **dynamique**.
+- **Validation des notions :** vous savez distinguer **Analyse** et **Conception**, expliquer le rôle d'**UML** et appliquer la règle **numéro d'itération = numéro de Sprint**.
 
 ## 6. Glossaire
-- **Modélisation :** phase regroupant l'**Analyse** (besoins, acteurs) et la **Conception** (structure des données et échanges).
+- **Modélisation :** phase regroupant l'**Analyse** (besoins, acteurs) et la **Conception** (structure des données et composants).
 - **UML :** langage graphique standard utilisé pour représenter l'analyse et la conception d'un logiciel.
-- **Itération de diagramme :** version numérotée d'un schéma (`iteration-1`, `iteration-2`…) créée uniquement lorsque ce schéma évolue.
-- **Diagramme de classes statique :** schéma qui décrit les entités métier et leurs relations structurelles sans logique dynamique.
-- **Diagramme de séquence dynamique :** schéma qui montre l'ordre des messages échangés entre les composants d'une application.
+- **Itération de diagramme :** version numérotée selon le Sprint (`Itération 1`, `Itération 2`…) créée uniquement lorsque le diagramme évolue.

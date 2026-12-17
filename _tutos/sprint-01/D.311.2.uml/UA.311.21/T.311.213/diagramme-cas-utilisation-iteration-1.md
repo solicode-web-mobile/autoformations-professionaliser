@@ -17,30 +17,47 @@ livrable_sprint: "docs/analyse/uml-cas-visiteur-iteration-1.md"
 ---
 
 ## 1. Contexte & Objectif
-Dans `T.311.212`, vous avez créé l'**Itération 1** du diagramme de contexte (`docs/analyse/uml-contexte-iteration-1.md`).
+Vous avez délimité les acteurs externes du **Blog des Lauréats** dans l'Itération 1 du diagramme de contexte (`T.311.212`).
 
-Vous allez maintenant poursuivre la phase **Analyse** en créant l'**Itération 1** des **diagrammes de cas d'utilisation** pour les fonctionnalités du Sprint 1, organisés **par Acteur** et **par Sprint**.
+Vous allez maintenant poursuivre la phase **Analyse** en modélisant les **cas d'utilisation** du Sprint 1 selon deux vues : **par Acteur** et **par Sprint**.
 
 ## 2. Fichiers de départ (à compléter)
 - Appuyez-vous sur `docs/analyse/uml-contexte-iteration-1.md` *(qui reste inchangé)* et sur le périmètre fonctionnel du Sprint 1 (`sprints/sprint-1.md`).
 
 ## 3. Notions Essentielles
 
-### 3.1 Pourquoi deux vues : par Acteur et par Sprint ?
-Un **cas d'utilisation** (*use case*) représente une action concrète qu'un acteur réalise avec le système.
-Pour garder des diagrammes lisibles quand le projet grandit, on utilise deux fichiers complémentaires dans `docs/analyse/` :
-1. **Un diagramme par Acteur (`uml-cas-visiteur-iteration-1.md`) :** rassemble toutes les actions d'un même acteur. Au Sprint 2, on gardera `iteration-1` intact et on créera `uml-cas-visiteur-iteration-2.md` pour ses nouvelles actions.
-2. **Un diagramme par Sprint (`uml-cas-sprint-1-iteration-1.md`) :** montre uniquement les fonctionnalités à développer dans le Sprint en cours.
+### 3.1 Cas d'utilisation : vue par Acteur et vue par Sprint
+Un **cas d'utilisation** (*use case*) décrit une action précise qu'un acteur réalise avec le système pour obtenir un résultat.
+Pour garder des schémas clairs au fil des sprints, on sépare deux vues :
+1. **Diagramme par Acteur :** regroupe les actions d'un seul acteur. À chaque sprint où cet acteur gagne de nouvelles actions, on crée une nouvelle itération sans effacer la précédente.
+2. **Diagramme par Sprint :** regroupe uniquement les fonctionnalités à développer pendant le sprint en cours.
 
-### 3.2 Relation `extend` et syntaxe Mermaid (`usecase-beta`)
-- Dans `usecase-beta`, chaque cas d'utilisation s'écrit entre parenthèses : `UC1_1("UC1.1 : ...")` à l'intérieur d'un bloc `systemBoundary`.
-- Un lien simple entre acteur et cas s'écrit `Visiteur -- UC1_1`.
-- La relation **`extend`** (`UC1_2 ..> : extend UC1_1`) montre qu'un cas complète un autre cas (on ouvre un article complet depuis la liste des articles).
+### 3.2 Relation `extend` sur un exemple simplifié
+Quand un cas optionnel complète un cas principal, on utilise la relation **`extend`**.
+
+**Exemple simplifié (Bibliothèque) :**
+Le *Lecteur* peut *Rechercher un livre*, et depuis un résultat il peut *Consulter la fiche du livre* (`extend`).
+
+```mermaid
+usecase-beta
+actor Lecteur("Lecteur")
+
+systemBoundary "Cas d'utilisation : Lecteur (Exemple)"
+    UC_A("Rechercher un livre")
+    UC_B("Consulter la fiche du livre")
+end
+
+Lecteur -- UC_A
+Lecteur -- UC_B
+UC_B ..> : extend UC_A
+```
+
+En syntaxe Mermaid `usecase-beta`, les cas s'écrivent entre parenthèses `(...)` dans un bloc `systemBoundary`, reliés à l'acteur par `--`.
 
 ## 4. Pratique & Réalisation Guidée
 
-1. **Étape 1 — Créer `docs/analyse/uml-cas-visiteur-iteration-1.md` :**
-   Tracez le diagramme des cas de l'acteur `Visiteur` pour le périmètre du Sprint 1 (voir [uml-cas-visiteur-iteration-1.md]({{ site.depot_imitation_url }}/blob/main/sprint-01/docs/analyse/uml-cas-visiteur-iteration-1.md)) :
+1. **Étape 1 — Créer la vue par Acteur `docs/analyse/uml-cas-visiteur-iteration-1.md` :**
+   Placez ce livrable d'Analyse dans `docs/analyse/` avec le suffixe `-iteration-1.md`, puis modélisez les deux actions du `Visiteur` au Sprint 1 (voir [uml-cas-visiteur-iteration-1.md]({{ site.depot_imitation_url }}/blob/main/sprint-01/docs/analyse/uml-cas-visiteur-iteration-1.md)) :
 
 ```mermaid
 usecase-beta
@@ -56,10 +73,10 @@ Visiteur -- UC1_2
 UC1_2 ..> : extend UC1_1
 ```
 
-2. **Étape 2 — Créer `docs/analyse/uml-cas-sprint-1-iteration-1.md` :**
-   Créez le fichier dédié au périmètre actif du Sprint 1 avec le même bloc dans un `systemBoundary "Périmètre : Sprint 1"` (voir [uml-cas-sprint-1-iteration-1.md]({{ site.depot_imitation_url }}/blob/main/sprint-01/docs/analyse/uml-cas-sprint-1-iteration-1.md)).
+2. **Étape 2 — Créer la vue du Sprint `docs/analyse/uml-cas-sprint-1-iteration-1.md` :**
+   Créez le fichier dédié au périmètre fonctionnel à développer au Sprint 1 avec un `systemBoundary "Périmètre : Sprint 1"` (voir [uml-cas-sprint-1-iteration-1.md]({{ site.depot_imitation_url }}/blob/main/sprint-01/docs/analyse/uml-cas-sprint-1-iteration-1.md)).
 3. **Étape 3 — Vérifier le rendu dans VS Code :**
-   Prévisualisez les deux fichiers et vérifiez qu'ils portent bien `-iteration-1.md` dans `docs/analyse/`.
+   Prévisualisez les deux schémas et vérifiez la présence de `-iteration-1.md` dans leurs noms.
 
 ## 5. Livrable attendu
 - **Fichiers créés :**
@@ -68,6 +85,6 @@ UC1_2 ..> : extend UC1_1
 
 ## 6. Glossaire
 - **Cas d'utilisation :** action précise réalisée par un acteur pour obtenir un résultat du système.
-- **Diagramme par Acteur :** vue regroupant tous les cas d'utilisation d'un même acteur à une itération donnée.
+- **Diagramme par Acteur :** vue regroupant les cas d'utilisation d'un même acteur à une itération donnée.
 - **Diagramme par Sprint :** vue regroupant uniquement les cas d'utilisation à développer pendant un sprint précis.
 - **Relation `extend` :** lien qui indique qu'un cas d'utilisation étend ou complète un autre cas de base.
