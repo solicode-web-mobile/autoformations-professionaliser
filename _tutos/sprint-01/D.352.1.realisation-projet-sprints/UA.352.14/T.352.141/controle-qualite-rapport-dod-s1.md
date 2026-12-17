@@ -6,9 +6,9 @@ slug: "controle-qualite-rapport-dod-s1"
 slug_domaine: "realisation-projet-sprints"
 slug_ua: "cloture-sprint1"
 permalink: /tutos/controle-qualite-rapport-dod-s1/
-tuto_id: "T.352.121"
+tuto_id: "T.352.141"
 version: "normal"
-ua: "UA.352.12"
+ua: "UA.352.14"
 type: "tuto-tache"
 etape: 1140
 nav_order: 1

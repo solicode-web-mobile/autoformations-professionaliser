@@ -1,12 +1,12 @@
 ---
 title: "Préparer l'espace de travail et présenter le projet (Sprint 0)"
 layout: ua
-code: "UA.351.21"
+code: "UA.352.11"
 slug: "cadrage-initial"
 type: "ua-tache"
 ordre: 1
-competence: "C.351"
-domaine: "D.351.2"
+competence: "C.352"
+domaine: "D.352.1"
 objectif: >
   Créer l'espace de travail du projet sur Git, rédiger un document simple pour présenter le projet et ses objectifs, et lister les outils techniques qui seront utilisés.
 description: >

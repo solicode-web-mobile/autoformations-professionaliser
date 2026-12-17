@@ -6,9 +6,9 @@ slug: "discovery-s2-review-retrospective-s1"
 slug_domaine: "realisation-projet-sprints"
 slug_ua: "cloture-sprint1"
 permalink: /tutos/discovery-s2-review-retrospective-s1/
-tuto_id: "T.352.122"
+tuto_id: "T.352.142"
 version: "normal"
-ua: "UA.352.12"
+ua: "UA.352.14"
 type: "tuto-tache"
 etape: 1141
 nav_order: 2

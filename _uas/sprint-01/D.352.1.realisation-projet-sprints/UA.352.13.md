@@ -1,7 +1,7 @@
 ---
 title: "Planifier le Sprint 1 et analyser US-01"
 layout: ua
-code: "UA.352.11"
+code: "UA.352.13"
 slug: "cadrage-execution-sprint1"
 type: "ua-tache"
 ordre: 1

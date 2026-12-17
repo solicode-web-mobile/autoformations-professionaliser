@@ -3,12 +3,12 @@ layout: tuto
 title: "Présenter le Sprint 0 et faire le bilan"
 sous_titre: "Valider les livrables en Sprint Review 0 et rédiger le bilan de rétrospective"
 slug: "valider-increment-revue-retrospective"
-slug_domaine: "realisation-projet"
-slug_ua: "UA.351.22"
+slug_domaine: "realisation-projet-sprints"
+slug_ua: "UA.352.12"
 permalink: "/tutos/valider-increment-revue-retrospective/"
-tuto_id: "T.351.221"
+tuto_id: "T.352.121"
 version: "normal"
-ua: "UA.351.22"
+ua: "UA.352.12"
 type: "tuto-tache"
 etape: 120
 nav_order: 1

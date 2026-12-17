@@ -29,13 +29,13 @@ description: |
   4. **Présenter le travail :** démontrer le résultat obtenu et préparer la suite du projet.
 
 uas:
-  - "UA.351.21"
+  - "UA.352.11"
   - "UA.351.11"
   - "UA.311.11"
   - "UA.311.12"
   - "UA.321.11"
   - "UA.331.11"
-  - "UA.351.22"
+  - "UA.352.12"
 
 prototype:
   - "Prototype 0"

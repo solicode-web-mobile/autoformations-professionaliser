@@ -3,12 +3,12 @@ layout: tuto
 title: "Initialiser le dépôt Git et l'espace projet vitrine"
 sous_titre: "Configurer l'espace de travail local, le suivi de version Git et la documentation vitrine du projet"
 slug: "initialiser-depot-git"
-slug_domaine: "realisation-projet"
-slug_ua: "UA.351.21"
+slug_domaine: "realisation-projet-sprints"
+slug_ua: "UA.352.11"
 permalink: "/tutos/initialiser-depot-git/"
-tuto_id: "T.351.211"
+tuto_id: "T.352.111"
 version: "normal"
-ua: "UA.351.21"
+ua: "UA.352.11"
 type: "tuto-tache"
 etape: 1
 nav_order: 1

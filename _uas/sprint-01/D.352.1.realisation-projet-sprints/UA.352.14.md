@@ -1,7 +1,7 @@
 ---
 title: "Contrôler la qualité (DoD) et clôturer le Sprint 1"
 layout: ua
-code: "UA.352.12"
+code: "UA.352.14"
 slug: "cloture-sprint1"
 type: "ua-tache"
 ordre: 8

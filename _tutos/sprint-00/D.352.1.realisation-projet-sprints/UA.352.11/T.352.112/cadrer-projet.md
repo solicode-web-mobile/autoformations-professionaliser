@@ -3,12 +3,12 @@ layout: tuto
 title: "Cadrer le projet et définir le périmètre (In-Scope / Out-of-Scope)"
 sous_titre: "Présenter le projet, fixer des objectifs clairs (SMART) et délimiter ce qui sera réalisé"
 slug: "cadrer-projet"
-slug_domaine: "realisation-projet"
-slug_ua: "UA.351.21"
+slug_domaine: "realisation-projet-sprints"
+slug_ua: "UA.352.11"
 permalink: "/tutos/cadrer-projet/"
-tuto_id: "T.351.212"
+tuto_id: "T.352.112"
 version: "normal"
-ua: "UA.351.21"
+ua: "UA.352.11"
 type: "tuto-tache"
 etape: 2
 nav_order: 2

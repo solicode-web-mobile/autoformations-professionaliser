@@ -3,12 +3,12 @@ layout: tuto
 title: "Découvrir et présenter le rôle de chaque outil de la stack technique"
 sous_titre: "Comprendre le rôle simple de chaque outil du projet : PHP, Laravel, MySQL, Tailwind CSS, Preline UI, Alpine.js, PHPUnit et Git"
 slug: "presenter-stack-technique"
-slug_domaine: "realisation-projet"
-slug_ua: "UA.351.21"
+slug_domaine: "realisation-projet-sprints"
+slug_ua: "UA.352.11"
 permalink: "/tutos/presenter-stack-technique/"
-tuto_id: "T.351.213"
+tuto_id: "T.352.113"
 version: "normal"
-ua: "UA.351.21"
+ua: "UA.352.11"
 type: "tuto-tache"
 etape: 3
 nav_order: 3

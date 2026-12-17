@@ -1,12 +1,12 @@
 ---
 title: "Revue et clôture de Sprint 0"
 layout: ua
-code: "UA.351.22"
+code: "UA.352.12"
 slug: "validation-soutenance"
 type: "ua-tache"
 ordre: 8
-competence: "C.351"
-domaine: "D.351.2"
+competence: "C.352"
+domaine: "D.352.1"
 objectif: >
   Présenter les livrables et la maquette du Sprint 0 au formateur (Product Owner), valider le travail réalisé, puis faire le bilan pour préparer le Sprint 1.
 description: >

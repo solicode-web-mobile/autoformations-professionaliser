@@ -6,9 +6,9 @@ slug: "decoupage-user-story-taches"
 slug_domaine: "realisation-projet-sprints"
 slug_ua: "cadrage-execution-sprint1"
 permalink: /tutos/decoupage-user-story-taches/
-tuto_id: "T.352.111"
+tuto_id: "T.352.131"
 version: "normal"
-ua: "UA.352.11"
+ua: "UA.352.13"
 type: "tuto-tache"
 etape: 1000
 nav_order: 1
